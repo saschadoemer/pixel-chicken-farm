@@ -8,7 +8,7 @@ Ein Feel-Good-Spiel für den Browser: deine eigene kleine, bunte Hühnerfarm, dr
 
 Irgendwo zwischen Sonnenblumen und einem bunt bemalten Bus liegt eine kleine Farm, die nur dir gehört. Morgens öffnest du den Stall, mittags schaust du bei deinen Hühnern vorbei, abends rufst du sie herein. Jeder Besuch dauert ein, zwei Minuten und lässt dich mit einem Lächeln zurück.
 
-Pixel Chicken Farm ist eine **Happy Farm**: Hippie-Charakter, kräftige Farben, Wimpelketten, Windspiele, Traumfänger an der Stalltür. Das Bild der Farm ist voller kleiner Details, die man erst nach und nach entdeckt – ein Igel, der abends vorbeischaut, ein Huhn, das im Staub badet, ein Marienkäfer auf dem Zaun.
+Pixel Chicken Farm ist eine **Happy Farm**: Hippie-Charakter, kräftige Farben, Wimpelketten, Windspiele, Traumfänger an der Stalltür. Das Bild der Farm ist voller kleiner Details, die man erst nach und nach entdeckt – ein Igel, der abends vorbeischaut, ein Huhn, das im Staub badet, ein Marienkäfer auf dem Zaun. Dazu gackert es leise, der Hahn kräht zur Begrüßung, und eine ruhige Melodie begleitet den Tag.
 
 Es gibt nichts zu gewinnen und nichts zu verlieren. Es gibt nur deine Farm, deine Hühner und einen Hahn, der sich freut, wenn du kommst.
 
@@ -83,6 +83,7 @@ Zum Spielen braucht es nur einen Nutzernamen. Das Passwort erzeugt das Spiel sel
 | Spielregeln | eigenes, reines Modul; der Server führt es verbindlich aus |
 | Darstellung | Pixel-Art-Diorama auf Canvas, Texte und Bedienung als HTML |
 | Grafik | im Projekt als Pixel-Daten erzeugt, einzeln austauschbar |
+| Ton und Musik | im Projekt erzeugt und im Browser gespielt, einzeln austauschbar |
 | Inhalte | Rassen, Ereignisse, Details und Texte als Datenpakete |
 | Server | ein Dienst auf Google Cloud Run |
 | Daten | Firestore, EU-Region |
@@ -91,5 +92,5 @@ Ein Prüfprogramm stellt sicher, dass kein Paket die Feel-Good-Versprechen brich
 
 ## Dokumente
 
-- [Design-Dokument](docs/superpowers/specs/2026-12-02-pixel-chicken-farm-design.md) – Regeln, Inhalte, Architektur, Tests im Einzelnen
-- [Roadmap](docs/ROADMAP.md) – die sechs Etappen bis zum ersten Themen-Paket
+- [Roadmap](docs/ROADMAP.md) – was geplant ist: sieben Meilensteine vom Regelwerk bis zum ersten Themen-Paket
+- [Design-Dokument](docs/superpowers/specs/2026-12-02-pixel-chicken-farm-design.md) – Regeln, Inhalte, Architektur, Tests und technische Etappen im Einzelnen

@@ -2,7 +2,7 @@
 
 Stand: 2026-12-02 · Status: Entwurf zur Durchsicht
 
-Dieses Dokument beschreibt, was gebaut wird und warum. Die Vision in Kurzform steht in der [README](../../../README.md), die Reihenfolge der Umsetzung in der [Roadmap](../../ROADMAP.md).
+Dieses Dokument beschreibt, was gebaut wird und warum. Die Vision in Kurzform steht in der [README](../../../README.md), der fachliche Ausblick für Spieler in der [Roadmap](../../ROADMAP.md). Wie die Meilensteine der Roadmap technisch umgesetzt werden, steht in Abschnitt 9.
 
 Alle Zahlenwerte in Abschnitt 2 sind Startwerte. Sie werden in Etappe 1 mit der Langzeit-Simulation überprüft und bei Bedarf angepasst; die Feel-Good-Grenzen aus Abschnitt 5.3 sind dagegen fest.
 
@@ -213,6 +213,24 @@ Jeder Level-Aufstieg setzt ein Detail aus dem Vorrat an eine vom Generator gewä
 - **Sprites:** liegen als Pixel-Daten mit Farbnummern im Projekt. Farbpaletten und Aufsätze (Kamm, Haube, Federfüße) machen daraus Rassen und Varianten. Jedes Sprite lässt sich später einzeln durch eine gezeichnete Fassung ersetzen.
 - **Zugänglichkeit:** Jede Aufgabe ist zusätzlich als normale Schaltfläche erreichbar und per Tastatur bedienbar. Laune wird nie nur über Farbe gezeigt. Wer im System reduzierte Bewegung eingestellt hat, bekommt ruhigere Animationen.
 
+### 4.5 Ton und Musik
+
+Ton gehört zur ersten runden Fassung des Spiels. Er macht die Farm lebendiger, ist aber nie nötig, um zu spielen.
+
+- **Musik:** ruhige, fröhliche Stücke in Endlosschleife, je eines für Morgen, Mittag und Abend. Beim Wechsel der Session blendet die Musik über.
+- **Hühner und Hahn:** Gackern beim Antippen und zwischendurch, der Hahn kräht zur Begrüßung.
+- **Aufgaben:** ein eigenes Geräusch für jede Routine-Aufgabe, etwa Stalltür, Futter, Wasser und das Ei im Korb.
+- **Umgebung:** Vogelgezwitscher am Morgen, Grillen am Abend, Regen und Wind passend zum Wetter.
+- **Signale:** kurze Melodien für Ereignis-Karten, Level-Aufstieg, geschaffte Challenge und Paket-Postkarte.
+
+Regeln:
+
+- **Start:** Ton beginnt erst nach dem ersten Tipp des Spielers, weil Browser es vorher nicht erlauben. Musik und Geräusche sind dann eingeschaltet.
+- **Regler:** Musik und Geräusche sind getrennt in der Lautstärke regelbar und abschaltbar. Die Einstellung wird pro Gerät im Browser gespeichert, nicht im Konto.
+- **Hintergrund:** Ist der Tab nicht sichtbar, pausiert der Ton.
+- **Keine Information nur über Ton:** Alles, was ein Geräusch mitteilt, ist auch im Bild oder als Text zu sehen.
+- **Herkunft:** Musik und Geräusche entstehen im Projekt und werden im Browser erzeugt: Musik als Notenfolgen im Chiptune-Stil, Geräusche als kurze Klangbeschreibungen. Wie bei den Sprites lässt sich jedes Stück später einzeln durch eine aufgenommene Datei ersetzen.
+
 ## 5. Inhalte
 
 ### 5.1 Paket-Format
@@ -224,6 +242,7 @@ Ein Paket ist ein Ordner mit:
 - **Steckbrief:** Kennung, Version, Aktivierungsdatum.
 - **Inhalte:** Datendateien für Rassen, Eigenheiten, Ereignisse, Details und Challenges.
 - **Grafik:** Pixel-Daten und Farbpaletten.
+- **Ton:** Notenfolgen und Klangbeschreibungen; optional, ein Paket ohne eigenen Ton nutzt den des Grundspiels.
 - **Texte:** eine Datei pro Sprache. Inhalte verweisen nur auf Textschlüssel und enthalten selbst keinen sichtbaren Text.
 
 ### 5.2 Wirkungen
@@ -249,7 +268,7 @@ Diese Grenzen stehen an einer Stelle im Regel-Modul. Das Prüfprogramm weist jed
 - Kein Ereignis entfernt Hühner, Level, Details oder Abzeichen.
 - Das Gewicht der schönen Ereignisse im Stapel beträgt mindestens 50 %.
 
-Das Prüfprogramm kontrolliert außerdem, dass jeder Textschlüssel in allen Sprachen vorhanden ist und jede referenzierte Grafik existiert.
+Das Prüfprogramm kontrolliert außerdem, dass jeder Textschlüssel in allen Sprachen vorhanden ist und jede referenzierte Grafik und jeder referenzierte Ton existiert.
 
 ### 5.4 Auslieferung von Paketen
 
@@ -285,9 +304,9 @@ Ein Repository, durchgängig TypeScript.
 | Inhalte | `packages/content` | Pakete, Sprachdateien, Prüfprogramm | – |
 | Farm-Generator | `packages/farmgen` | Macht aus Zufallszahl und Generator-Version Anordnung, Farben und Details | Inhalte |
 | Server | `apps/server` | Konto, Spielstand, führt die Regeln aus, speichert, liefert die Website aus | Regeln, Inhalte |
-| Web-App | `apps/web` | Zeichnet das Diorama auf Canvas, zeigt Texte und Bedienung als HTML, spricht mit dem Server | Regeln, Farm-Generator, Inhalte |
+| Web-App | `apps/web` | Zeichnet das Diorama auf Canvas, zeigt Texte und Bedienung als HTML, spielt Ton und Musik, spricht mit dem Server | Regeln, Farm-Generator, Inhalte |
 
-Werkzeuge: Vite für die Web-App, Hono auf Node für den Server, Vitest für Tests, Playwright für Browser-Durchläufe.
+Werkzeuge: Vite für die Web-App, Hono auf Node für den Server, Vitest für Tests, Playwright für Browser-Durchläufe. Ton entsteht über die Web-Audio-Schnittstelle des Browsers, ohne zusätzliche Bibliothek.
 
 ### 6.2 Schnittstelle der Regeln
 
@@ -410,14 +429,131 @@ Grundsatz: Gespeichert wird nur bei Erfolg.
 - **Farm-Generator:** Gleiche Zufallszahl und Version ergeben dieselbe Farm; tausend Zufallsfarmen ohne Überlappungen und ohne Bausteine außerhalb des Bildes.
 - **Server:** Abläufe gegen den Firestore-Emulator: Registrierung, Anmeldung, Bremse, Aktion, doppelt gesendete Aktion, Versionskonflikt, Tagesgrenze, Zeitzonenwechsel, neues Passwort, Löschen.
 - **Web-App:** wenige Durchläufe im echten Browser in beiden Sprachen, etwa Registrierung bis zur ersten erledigten Morgen-Session.
+- **Ton:** Jeder im Inhalt referenzierte Ton lässt sich erzeugen. Ein Browser-Durchlauf mit abgeschaltetem Ton besteht unverändert, und die Regler-Einstellung bleibt nach dem Neuladen erhalten. Ob Musik und Geräusche gut klingen, entscheidet ein Mensch beim Probehören.
 
 ## 9. Etappen
 
-Das Projekt wird in sechs Etappen umgesetzt, jede mit eigenem Umsetzungsplan und vorzeigbarem Ergebnis: Spielkern, Look-Probe, Server und Konto, spielbare Web-App, Happy-Farm-Ausbau, erstes Themen-Paket. Die Einzelheiten stehen in der [Roadmap](../../ROADMAP.md).
+Das Projekt wird in sieben Etappen umgesetzt. Jede entspricht einem Meilenstein der [Roadmap](../../ROADMAP.md), bekommt einen eigenen Umsetzungsplan unter `docs/superpowers/plans/` und endet mit einem vorzeigbaren Ergebnis. Die Etappen bauen aufeinander auf; nur die Look-Probe ist unabhängig und kann parallel zu Etappe 1 oder 3 laufen.
+
+### Etappe 1: Spielkern
+
+Roadmap-Meilenstein „Die Spielregeln stehen".
+
+**Umfang:**
+- Projektgerüst mit `packages/rules` und `packages/content` (6.1)
+- Farm-Tag, Sessions, Routine-Aufgaben, Laune, Eier, Nest, Level, Wetter (2.1–2.6)
+- Ereignisse mit Vorwarnung, Wirkungen und Feel-Good-Grenzen (2.7, 5.2, 5.3)
+- Abwesenheit und Nachholen (2.8)
+- Hühner, Eigenheiten, Herde, Ferienwiese, Challenges (3, 5.5)
+- Paket-Format und Prüfprogramm (5.1, 5.3)
+- Grundspiel-Inhalte als Daten: 8 Rassen, 10 Eigenheiten, ein erster Ereignis-Stapel, etwa 15 Challenges, Texte in Deutsch und Englisch
+- Langzeit-Simulation (8)
+
+**Fertig, wenn:**
+- alle Regeln durch Einzeltests abgedeckt sind,
+- die Langzeit-Simulation alle Bedingungen aus Abschnitt 8 einhält,
+- das Prüfprogramm das Grundspiel annimmt und ein absichtlich zu hartes Test-Ereignis abweist,
+- die Startwerte aus Abschnitt 2 bestätigt oder begründet angepasst sind.
+
+### Etappe 2: Look-Probe
+
+Roadmap-Meilenstein „Ein erster Blick auf die Farm". Sie klärt früh das größte Risiko der Vision: ob die im Projekt erzeugte Pixel-Art genug Charme hat.
+
+**Umfang:**
+- Format für Sprites als Pixel-Daten mit Farbpaletten (4.4)
+- ein fest aufgebautes Diorama: Stall, Zaun, Baum, bunter Bus, Hahn, zwei Hühner verschiedener Rassen, fünf Farm-Details
+- einfache Animationen: Picken, Laufen, Blinzeln
+- zwei Stimmungen: Morgen und Abend
+
+**Fertig, wenn:**
+- das Diorama auf Handy und Desktop scharf und ganzzahlig vergrößert dargestellt wird,
+- die Größe des Pixel-Rasters festgelegt ist,
+- eine Entscheidung zum Stil vorliegt: weiter so, nachschärfen oder gezeichnete Grafiken einplanen.
+
+Der Code der Look-Probe ist ein Versuch. Was davon in Etappe 5 weiterlebt, wird dort entschieden.
+
+### Etappe 3: Server und Konto
+
+Roadmap-Meilenstein „Deine Farm gehört dir". Voraussetzung: Etappe 1.
+
+**Umfang:**
+- `apps/server` mit allen Aufrufen aus 6.5
+- Konto: Nutzername, generiertes Passwort, Sitzung, Anmeldebremse, neues Passwort, Löschen (6.7)
+- Spielstand in Firestore mit Versionszähler und Aktionskennungen (6.6)
+- Zeit: Server-Uhr, Zeitzone, Tagesgrenze (6.4)
+- Farm-Zufallszahl und Neu-Würfeln beim Start (4.1)
+- Fehlerfälle auf Server-Seite (7)
+- Google-Cloud-Projekt: Cloud Run, Firestore, Secret Manager, automatische Auslieferung (6.8)
+
+**Fertig, wenn:**
+- die Server-Tests gegen den Firestore-Emulator bestehen,
+- der Dienst in der Google Cloud läuft und automatisch aus dem Hauptzweig ausgeliefert wird,
+- sich über die Schnittstelle ein Konto anlegen und ein vollständiger Farm-Tag spielen lässt.
+
+### Etappe 4: Spielbare Web-App
+
+Roadmap-Meilenstein „Die erste spielbare Farm". Voraussetzung: Etappe 3.
+
+**Umfang:**
+- `apps/web` mit Platzhalter-Grafik
+- Registrierung mit Farm-Auswahl, Passwort-Anzeige und Farm-Brief; Anmeldung; Einstellungen
+- alle Abläufe: drei Sessions, Ereignis-Karten, Level-Aufstieg, Ferienwiese, Album, Challenges
+- beide Sprachen, umschaltbar (5.6)
+- Fehlerfälle auf Seite der Web-App, Ladebildschirm (7)
+- Zugänglichkeit: Schaltflächen, Tastatur, reduzierte Bewegung (4.4)
+
+**Fertig, wenn:**
+- die Browser-Durchläufe in beiden Sprachen bestehen,
+- ein Mensch auf Handy und Desktop mehrere Tage am Stück spielen kann, ohne an eine Lücke zu stoßen.
+
+### Etappe 5: Happy-Farm-Ausbau
+
+Roadmap-Meilenstein „Die Happy Farm blüht auf". Voraussetzung: Etappen 2 und 4.
+
+**Umfang:**
+- `packages/farmgen`: Anordnung, Farbpaletten, Darstellung von Farm-Name und Hahn (4.1)
+- alle Sprites: 8 Rassen, Hahn, Bausteine, etwa 40 Farm-Details
+- Verhalten der Hühner nach Eigenheit, Antipp-Reaktionen, Entdeckungen (4.3)
+- Tageszeiten und Wetter im Bild
+- Animationen für Aufgaben, Ereignisse, Level-Aufstieg und Aufblühen
+
+**Fertig, wenn:**
+- gleiche Zufallszahl dieselbe Farm ergibt und tausend Zufallsfarmen fehlerfrei erzeugt werden,
+- jede Rasse, jede Eigenheit und jedes Detail im Bild erkennbar ist,
+- die Platzhalter-Grafik vollständig ersetzt ist.
+
+### Etappe 6: Ton und Musik
+
+Roadmap-Meilenstein „Ton und Musik". Voraussetzung: Etappe 5. Mit dieser Etappe ist die erste runde Fassung fertig.
+
+**Umfang:**
+- Klangerzeugung im Browser für Notenfolgen und Klangbeschreibungen (4.5)
+- Format für Ton im Paket, Prüfung durch das Prüfprogramm (5.1, 5.3)
+- drei Musikstücke für Morgen, Mittag und Abend mit Überblendung
+- Geräusche für Hühner, Hahn, alle Routine-Aufgaben, Umgebung und Signale
+- Regler für Musik und Geräusche, Speicherung pro Gerät, Pause im Hintergrund
+
+**Fertig, wenn:**
+- jede Aufgabe, jedes Ereignis und jeder Level-Aufstieg hörbar ist,
+- das Spiel mit abgeschaltetem Ton unverändert spielbar ist,
+- eine Entscheidung zum Klang vorliegt: weiter so, nachschärfen oder aufgenommene Stücke einplanen.
+
+### Etappe 7: Erstes Themen-Paket
+
+Roadmap-Meilenstein „Das erste Themen-Paket". Voraussetzung: Etappe 6.
+
+**Umfang:**
+- ein kleines Paket: eine bis zwei Rassen, etwa fünf Ereignisse, eine bis drei Challenges, einige Farm-Details, Texte in beiden Sprachen
+- Aktivierung zum Datum und Postkarte vom Hahn (5.4)
+- kurze Anleitung „So entsteht ein Paket" im Repository
+
+**Fertig, wenn:**
+- das Paket nur aus Inhaltsdateien besteht,
+- das Prüfprogramm es annimmt,
+- bestehende Spielstände es nach der Aktivierung ohne Umwandlung erhalten.
 
 ## 10. Nicht in der ersten Fassung
 
-- Ton und Musik
 - Jahreszeiten
 - Passwort zurücksetzen
 - Weitere Sprachen und Schriften mit anderer Schreibrichtung
@@ -444,5 +580,6 @@ Das Projekt wird in sechs Etappen umgesetzt, jede mit eigenem Umsetzungsplan und
 | Sprachen | Deutsch und Englisch | selbst prüfbar, erweiterbar |
 | Darstellung | Pixel-Art-Diorama auf einem Bildschirm | funktioniert auf Handy und Desktop |
 | Grafik | im Projekt erzeugt, einzeln austauschbar | keine Lizenzfragen, ideal für Zufallsfarmen |
+| Ton und Musik | Teil der ersten runden Fassung; im Projekt erzeugt, einzeln austauschbar | gehört zum Spielgefühl; gleicher Weg wie bei der Grafik |
 | Hosting | Google Cloud, eigenes Projekt, EU-Region | Vorgabe; Datenstandort EU |
 | Architektur | TypeScript durchgängig, Server führt die Regeln aus | Regeln nur einmal vorhanden und gut testbar |

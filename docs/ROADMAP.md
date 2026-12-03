@@ -2,146 +2,140 @@
 
 Stand: 2026-12-02
 
-Der Weg von der Vision zum spielbaren Spiel in sechs Etappen. Jede Etappe bekommt einen eigenen Umsetzungsplan unter `docs/superpowers/plans/` und endet mit einem Ergebnis, das man vorzeigen kann. Was gebaut wird, steht im [Design-Dokument](superpowers/specs/2026-12-02-pixel-chicken-farm-design.md); die Abschnittsnummern unten verweisen dorthin.
+Diese Roadmap zeigt, was für Pixel Chicken Farm geplant ist und in welcher Reihenfolge es kommt. Sie nennt bewusst keine Termine: Jeder Meilenstein ist fertig, wenn er sich gut anfühlt.
+
+Worum es im Spiel geht, steht in der [README](../README.md).
 
 ## Überblick
 
-| Etappe | Ergebnis | Stand |
+| Meilenstein | Was du davon hast | Stand |
 |---|---|---|
-| 1. Spielkern | Das Spiel ist in Tests vollständig spielbar und ausbalanciert | offen |
-| 2. Look-Probe | Ein Diorama zeigt, ob der Pixel-Stil trägt | offen |
-| 3. Server und Konto | Ein Konto lässt sich anlegen, ein Tag über die Schnittstelle spielen | offen |
-| 4. Spielbare Web-App | Erste Version, die man im Browser wirklich spielt | offen |
-| 5. Happy-Farm-Ausbau | Die Farm sieht aus wie in der Vision | offen |
-| 6. Erstes Themen-Paket | Der Nachschub-Weg ist bewiesen | offen |
+| 1. Die Spielregeln stehen | Eine Farm, die sich fair und freundlich anfühlt | geplant |
+| 2. Ein erster Blick auf die Farm | Das erste Bild der Happy Farm | geplant |
+| 3. Deine Farm gehört dir | Eigene Farm, eigener Zugang, auf jedem Gerät | geplant |
+| 4. Die erste spielbare Farm | Drei Besuche am Tag, im Browser spielbar | geplant |
+| 5. Die Happy Farm blüht auf | Die Farm in voller Pracht | geplant |
+| 6. Ton und Musik | Die Farm bekommt ihre Stimme | geplant |
+| 7. Das erste Themen-Paket | Neue Hühner, Ereignisse und Challenges | geplant |
 
-Die Etappen bauen aufeinander auf. Nur die Look-Probe ist unabhängig und kann parallel zu Etappe 1 oder 3 laufen.
+Mit Meilenstein 6 ist das Spiel als rundes Paket fertig. Ab Meilenstein 7 wächst es über Themen-Pakete weiter.
 
-## Etappe 1: Spielkern
+## 1. Die Spielregeln stehen
 
-**Ziel:** Die Regeln des Spiels existieren als eigenständiges, getestetes Modul – ohne Grafik, ohne Server.
+Alles, was den Alltag auf der Farm ausmacht, wird festgelegt und ausbalanciert, noch ganz ohne Bild.
 
-**Umfang:**
-- Projektgerüst mit den Bausteinen `packages/rules` und `packages/content` (Design 6.1)
-- Farm-Tag, Sessions, Routine-Aufgaben, Laune, Eier, Nest, Level, Wetter (Design 2.1–2.6)
-- Ereignisse mit Vorwarnung, Wirkungen und Feel-Good-Grenzen (Design 2.7, 5.2, 5.3)
-- Abwesenheit und Nachholen (Design 2.8)
-- Hühner, Eigenheiten, Herde, Ferienwiese, Challenges (Design 3, 5.5)
-- Paket-Format und Prüfprogramm (Design 5.1, 5.3)
-- Grundspiel-Inhalte als Daten: 8 Rassen, 10 Eigenheiten, ein erster Ereignis-Stapel, etwa 15 Challenges, Texte in Deutsch und Englisch
-- Langzeit-Simulation über ein Jahr für mehrere Spielertypen (Design 8)
+**Was entsteht:**
+- der Tagesablauf mit Morgen, Mittag und Abend und ihren Aufgaben
+- die Laune der Hühner und wie sie auf gute Pflege reagiert
+- Eier, Nest und der Weg von Level zu Level
+- Ereignisse von Regenbogen bis Fuchs, immer mit Vorwarnung und zwei freundlichen Antworten
+- die ersten 8 Rassen, 10 Eigenheiten und etwa 15 Challenges
+- die Ferienwiese für alle Hühner, die gerade nicht auf der Farm leben
+- alle Texte auf Deutsch und Englisch
 
-**Fertig, wenn:**
-- alle Regeln durch Einzeltests abgedeckt sind,
-- die Langzeit-Simulation alle Feel-Good-Bedingungen einhält,
-- das Prüfprogramm das Grundspiel annimmt und ein absichtlich zu hartes Test-Ereignis abweist,
-- die Startwerte aus Design-Abschnitt 2 bestätigt oder begründet angepasst sind.
+**Geschafft, wenn** ein ganzes Farm-Jahr im Zeitraffer durchgespielt ist – einmal für fleißige Spieler, einmal für Wochenend-Spieler, einmal mit zwei Wochen Urlaub – und dabei jedes unserer Versprechen hält: Kein Huhn geht verloren, Pausen kosten nur ein wenig Laune, und nach zwei Besuchen ist alles wieder gut.
 
-## Etappe 2: Look-Probe
+## 2. Ein erster Blick auf die Farm
 
-**Ziel:** Früh klären, ob die im Projekt erzeugte Pixel-Art genug Charme für die „Happy Farm" hat. Das ist das größte Risiko der Vision.
+Ein Probebild zeigt, wie die Happy Farm aussehen wird.
 
-**Umfang:**
-- Format für Sprites als Pixel-Daten mit Farbpaletten (Design 4.4)
-- Ein fest aufgebautes Diorama: Stall, Zaun, Baum, bunter Bus, der Hahn, zwei Hühner verschiedener Rassen, fünf Farm-Details
-- Einfache Animationen: Picken, Laufen, Blinzeln
-- Zwei Stimmungen: Morgen und Abend
-- Darstellung auf Handy und Desktop
+**Was entsteht:**
+- eine kleine Szene mit Stall, Zaun, Baum und buntem Bus
+- der Hahn und zwei Hühner verschiedener Rassen, die picken, laufen und blinzeln
+- einige liebevolle Details wie Wimpelkette und Windspiel
+- die Farm am Morgen und am Abend
 
-**Fertig, wenn:**
-- das Diorama auf Handy und Desktop scharf und ganzzahlig vergrößert dargestellt wird,
-- die Größe des Pixel-Rasters festgelegt ist,
-- eine Entscheidung zum Stil vorliegt: weiter so, Stil nachschärfen, oder doch gezeichnete Grafiken einplanen.
+**Geschafft, wenn** das Bild auf Handy und großem Bildschirm gut aussieht und klar ist, ob der Stil so bleibt oder nachgeschärft wird.
 
-Der Code der Look-Probe ist ein Versuch. Was davon in Etappe 5 weiterlebt, wird dort entschieden.
+## 3. Deine Farm gehört dir
 
-## Etappe 3: Server und Konto
+Jeder Spieler bekommt seine eigene Farm und einen eigenen Zugang.
 
-**Ziel:** Der Spielkern läuft hinter einer Schnittstelle in der Google Cloud, mit Konto und dauerhaftem Spielstand.
+**Was entsteht:**
+- Anmeldung nur mit Nutzernamen; das Passwort erzeugt das Spiel und zeigt es einmal an
+- eine zufällig erzeugte Farm für jeden Spieler – wer mag, schaut sich bis zu drei andere an, bevor er sich entscheidet
+- der Spielstand ist sicher gespeichert und auf jedem Gerät derselbe
+- ein „Farm-Brief" zum Aufbewahren der Zugangsdaten
+- die Möglichkeit, Farm und Konto jederzeit vollständig zu löschen
 
-**Voraussetzung:** Etappe 1
+**Geschafft, wenn** sich eine Farm anlegen lässt und ihr Tag verlässlich nach der Uhrzeit ihres Spielers läuft, egal wo auf der Welt.
 
-**Umfang:**
-- Baustein `apps/server` mit allen Aufrufen aus Design 6.5
-- Konto: Nutzername, generiertes Passwort, Sitzung, Anmeldebremse, neues Passwort, Löschen (Design 6.7)
-- Spielstand in Firestore mit Versionszähler und Aktionskennungen (Design 6.6)
-- Zeit: Server-Uhr, Zeitzone, Tagesgrenze (Design 6.4)
-- Farm-Zufallszahl und Neu-Würfeln beim Start (Design 4.1)
-- Fehlerfälle auf Server-Seite (Design 7)
-- Einrichtung des Google-Cloud-Projekts: Cloud Run, Firestore, Secret Manager, automatische Auslieferung (Design 6.8)
+## 4. Die erste spielbare Farm
 
-**Fertig, wenn:**
-- die Server-Tests gegen den Firestore-Emulator bestehen,
-- der Dienst in der Google Cloud läuft und automatisch aus dem Hauptzweig ausgeliefert wird,
-- sich über die Schnittstelle ein Konto anlegen und ein vollständiger Farm-Tag spielen lässt.
+Das ganze Spiel ist im Browser spielbar, noch in schlichter Optik.
 
-## Etappe 4: Spielbare Web-App
+**Was entsteht:**
+- die drei Besuche am Tag mit allen Aufgaben
+- Ereignis-Karten mit ihren Entscheidungen
+- Level-Aufstieg mit der Auswahl aus drei Hühnern
+- Hühner benennen, besuchen und mit der Ferienwiese tauschen
+- das Album mit allen Hühnern, Rassen und Abzeichen
+- Challenges zum Auswählen
+- Deutsch und Englisch, jederzeit umschaltbar
+- Bedienung per Fingertipp, Maus oder Tastatur
 
-**Ziel:** Das ganze Spiel ist im Browser spielbar, noch mit einfacher Platzhalter-Grafik.
+**Geschafft, wenn** man auf Handy und großem Bildschirm mehrere Tage am Stück spielen kann, ohne an eine Lücke zu stoßen.
 
-**Voraussetzung:** Etappe 3
+## 5. Die Happy Farm blüht auf
 
-**Umfang:**
-- Baustein `apps/web`
-- Registrierung mit Farm-Auswahl, Passwort-Anzeige und Farm-Brief; Anmeldung; Einstellungen
-- Alle Abläufe: drei Sessions, Ereignis-Karten, Level-Aufstieg, Ferienwiese, Album, Challenges
-- Beide Sprachen, umschaltbar (Design 5.6)
-- Fehlerfälle auf Seite der Web-App, Ladebildschirm (Design 7)
-- Zugänglichkeit: Schaltflächen, Tastatur, reduzierte Bewegung (Design 4.4)
+Die Farm bekommt ihr endgültiges Aussehen.
 
-**Fertig, wenn:**
-- die Browser-Durchläufe in beiden Sprachen bestehen,
-- ein Mensch auf Handy und Desktop mehrere Tage am Stück spielen kann, ohne an eine Lücke zu stoßen.
+**Was entsteht:**
+- jede Farm sieht anders aus: eigene Anordnung, eigene Farben, eigener Name, eigener Hahn
+- alle Rassen sind auf einen Blick zu unterscheiden
+- Hühner zeigen ihre Eigenheit: Das verschlafene döst, das mutige stellt sich vor die anderen
+- etwa 40 Farm-Details, die mit jedem Level dazukommen
+- Tageszeiten und Wetter tauchen die Farm in wechselndes Licht
+- kleine Entdeckungen wie der Igel am Abend
+- Animationen für jede Aufgabe, jedes Ereignis und jeden Level-Aufstieg
 
-## Etappe 5: Happy-Farm-Ausbau
+**Geschafft, wenn** die schlichte Optik vollständig ersetzt ist und die Farm aussieht wie in der Vision beschrieben.
 
-**Ziel:** Die Farm sieht aus und fühlt sich an wie in der Vision.
+## 6. Ton und Musik
 
-**Voraussetzung:** Etappen 2 und 4
+Die Farm bekommt ihre Stimme. Damit ist das Spiel ein rundes Paket.
 
-**Umfang:**
-- Baustein `packages/farmgen`: Anordnung, Farbpaletten, Farm-Name, Hahn (Design 4.1)
-- Alle Sprites: 8 Rassen, Hahn, Bausteine, etwa 40 Farm-Details
-- Verhalten der Hühner nach Eigenheit, Antipp-Reaktionen, Entdeckungen (Design 4.3)
-- Tageszeiten und Wetter im Bild
-- Animationen für Aufgaben, Ereignisse, Level-Aufstieg und Aufblühen
+**Was entsteht:**
+- ruhige, fröhliche Musik mit eigener Stimmung für Morgen, Mittag und Abend
+- die Hühner gackern, der Hahn kräht zur Begrüßung
+- Geräusche für jede Aufgabe: die Stalltür, das Futter, das Ei im Korb
+- Umgebung: Vogelgezwitscher am Morgen, Grillen am Abend, Regen und Wind je nach Wetter
+- kleine Melodien für Ereignisse und Level-Aufstieg
+- Musik und Geräusche sind getrennt regelbar und abschaltbar
 
-**Fertig, wenn:**
-- gleiche Zufallszahl dieselbe Farm ergibt und tausend Zufallsfarmen fehlerfrei erzeugt werden,
-- jede Rasse, jede Eigenheit und jedes Detail im Bild erkennbar ist,
-- die Platzhalter-Grafik vollständig ersetzt ist.
+**Geschafft, wenn** die Farm mit Ton lebendiger wirkt und ohne Ton genauso gut spielbar bleibt.
 
-## Etappe 6: Erstes Themen-Paket
+## 7. Das erste Themen-Paket
 
-**Ziel:** Beweisen, dass neuer Inhalt ohne Änderung am Spiel-Code ausgeliefert werden kann.
+Das erste Paket mit neuen Inhalten erscheint – kostenlos und für alle.
 
-**Voraussetzung:** Etappe 5
+**Was entsteht:**
+- eine bis zwei neue Rassen
+- etwa fünf neue Ereignisse
+- eine bis drei neue Challenges mit Abzeichen
+- neue Farm-Details
+- eine Postkarte vom Hahn, die das Paket ankündigt
 
-**Umfang:**
-- Ein kleines Paket: eine bis zwei Rassen, etwa fünf Ereignisse, eine bis drei Challenges, einige Farm-Details, Texte in beiden Sprachen
-- Aktivierung zum Datum und Postkarte vom Hahn (Design 5.4)
-- Kurze Anleitung „So entsteht ein Paket" im Repository
-
-**Fertig, wenn:**
-- das Paket nur aus Inhaltsdateien besteht,
-- das Prüfprogramm es annimmt,
-- bestehende Spielstände es nach der Aktivierung ohne Umwandlung erhalten.
+**Geschafft, wenn** das Paket bei allen Spielern ankommt, ohne dass sich an ihrer Farm etwas anderes ändert. Pakete bleiben für immer; niemand verpasst etwas.
 
 ## Vor dem öffentlichen Start
 
-Unabhängig von den Etappen, spätestens vor der ersten Einladung fremder Spieler:
+Bevor die ersten fremden Spieler eingeladen werden:
 
-- Datenschutzerklärung und Impressum
-- Prüfung von Cookie-Einstufung, Protokoll-Aufbewahrung und Umgang mit minderjährigen Spielern durch eine fachkundige Person (Design 6.9)
-- Eigene Internet-Adresse für das Spiel
+- Datenschutz und rechtliche Angaben sind von einer fachkundigen Person geprüft
+- das Spiel ist unter einer eigenen Internet-Adresse erreichbar
 
-## Später
+## Ideen für danach
 
-Ideen, die bewusst nicht Teil der ersten Fassung sind (Design 10). Reihenfolge ohne Gewicht:
+Noch nicht eingeplant, in loser Reihenfolge:
 
-- Ton und Musik
-- Jahreszeiten als Paket
+- weitere Themen-Pakete in regelmäßigen Abständen
+- Jahreszeiten, die die Farm verändern
+- weitere Sprachen
 - Passwort zurücksetzen
-- Weitere Sprachen
-- Erinnerungs-Benachrichtigungen
-- Handgezeichnete Sprites als Ersatz für einzelne erzeugte Grafiken
+- freundliche Erinnerungen an den nächsten Besuch, wenn gewünscht
+- handgezeichnete Grafiken für einzelne Hühner und Details
+
+---
+
+Für technisch Interessierte: Wie die Meilensteine umgesetzt werden, steht im [Design-Dokument](superpowers/specs/2026-12-02-pixel-chicken-farm-design.md), Abschnitt 9.
