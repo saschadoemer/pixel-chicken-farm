@@ -1,585 +1,585 @@
 # Pixel Chicken Farm – Design
 
-Stand: 2026-12-02 · Status: Entwurf zur Durchsicht
+As of: 2026-12-02 · Status: draft for review
 
-Dieses Dokument beschreibt, was gebaut wird und warum. Die Vision in Kurzform steht in der [README](../../../README.md), der fachliche Ausblick für Spieler in der [Roadmap](../../ROADMAP.md). Wie die Meilensteine der Roadmap technisch umgesetzt werden, steht in Abschnitt 9.
+This document describes what is being built and why. The vision in short form is in the [README](../../../README.md), the player-facing outlook in the [roadmap](../../ROADMAP.md). How the roadmap's milestones are implemented technically is described in section 9.
 
-Alle Zahlenwerte in Abschnitt 2 sind Startwerte. Sie werden in Etappe 1 mit der Langzeit-Simulation überprüft und bei Bedarf angepasst; die Feel-Good-Grenzen aus Abschnitt 5.3 sind dagegen fest.
+All numeric values in section 2 are starting values. They are checked with the long-run simulation in stage 1 and adjusted if necessary; the feel-good limits from section 5.3, by contrast, are fixed.
 
-## 1. Ziel und Leitplanken
+## 1. Goal and guardrails
 
-Pixel Chicken Farm ist ein rundenbasiertes Feel-Good-Spiel für den Browser. Der Spieler kümmert sich um eine kleine, bunte Hühnerfarm mit Hippie-Charakter. Das Spiel ist endlos spielbar und wächst über kostenlose Themen-Pakete.
+Pixel Chicken Farm is a turn-based feel-good game for the browser. The player looks after a small, colorful chicken farm with hippie character. The game is playable forever and grows through free theme packs.
 
-Leitplanken, an denen jede spätere Entscheidung gemessen wird:
+Guardrails against which every later decision is measured:
 
-1. **Höchstens drei Sessions pro Tag.** Morgen, Mittag, Abend, jede ein bis drei Minuten lang.
-2. **Nichts geht dauerhaft verloren.** Kein Huhn, kein Level, kein Farm-Detail, kein Abzeichen.
-3. **Abwesenheit ist erlaubt.** Wer pausiert, findet eine etwas verschlafene, aber intakte Farm vor und ist nach ein bis zwei Sessions wieder auf dem alten Stand.
-4. **Kein Mangel, kein Zeitdruck.** Kein Shop, keine Währung, keine ablaufenden Inhalte, keine Serien-Boni.
-5. **Einfache Zahlen.** Der Spieler sieht genau zwei Größen: die Laune der Hühner und die gesammelten Eier.
-6. **Abgeschlossene Welt.** Es gibt nur die eigene Farm. Sie wird zufällig erzeugt und verändert sich nur durch die Auswahl der Hühner und durch das Aufblühen mit dem Level.
-7. **Freude am Detail.** Das Bild der Farm ist der Star: viele kleine, liebevolle Einzelheiten zum Entdecken.
+1. **At most three sessions per day.** Morning, midday, evening, each one to three minutes long.
+2. **Nothing is ever lost for good.** No chicken, no level, no farm detail, no badge.
+3. **Absence is allowed.** Whoever takes a break finds a slightly sleepy but intact farm and is back to the old state after one or two sessions.
+4. **No scarcity, no time pressure.** No shop, no currency, no expiring content, no streak bonuses.
+5. **Simple numbers.** The player sees exactly two quantities: the mood of the chickens and the eggs collected.
+6. **A closed world.** There is only the player's own farm. It is generated at random and changes only through the choice of chickens and through blossoming with the level.
+7. **Joy in the details.** The picture of the farm is the star: many small, loving details to discover.
 
-## 2. Spielschleife
+## 2. Game loop
 
-### 2.1 Farm-Tag und Sessions
+### 2.1 Farm day and sessions
 
-Ein Farm-Tag beginnt um 5:00 Uhr Ortszeit des Spielers und endet um 4:59 Uhr des Folgetags.
+A farm day begins at 5:00 a.m. in the player's local time and ends at 4:59 a.m. of the following day.
 
-| Session | Schaltet frei ab | Spielbar bis |
+| Session | Unlocks from | Playable until |
 |---|---|---|
-| Morgen | 5:00 Uhr | Ende des Farm-Tags |
-| Mittag | 11:00 Uhr | Ende des Farm-Tags |
-| Abend | 17:00 Uhr | Ende des Farm-Tags |
+| Morning | 5:00 a.m. | end of the farm day |
+| Midday | 11:00 a.m. | end of the farm day |
+| Evening | 5:00 p.m. | end of the farm day |
 
-Freigeschaltete Sessions werden in ihrer Reihenfolge gespielt. Wer erst um 20 Uhr kommt, spielt Morgen, Mittag und Abend nacheinander. Eine Session gilt als erledigt, wenn ihre drei Routine-Aufgaben getan sind und ein eventuell gezeigtes Ereignis beantwortet ist. Jede Session kann pro Farm-Tag nur einmal gespielt werden.
+Unlocked sessions are played in their order. Whoever only arrives at 8 p.m. plays morning, midday and evening one after the other. A session counts as completed when its three routine tasks are done and any event shown has been answered. Each session can be played only once per farm day.
 
-### 2.2 Routine-Aufgaben
+### 2.2 Routine tasks
 
-Jede Aufgabe ist ein Tipp auf die passende Stelle im Bild und wird mit einer kleinen Animation quittiert. Alle Aufgaben lassen sich immer erledigen; es gibt keinen Vorrat, der ausgehen könnte.
+Every task is a tap on the matching spot in the picture and is acknowledged with a small animation. All tasks can always be completed; there is no supply that could run out.
 
-| Session | Aufgaben |
+| Session | Tasks |
 |---|---|
-| Morgen | Stall öffnen · füttern · Eier sammeln |
-| Mittag | Wasser auffüllen · ein Huhn besuchen · Eier sammeln |
-| Abend | Eier sammeln · Hühner hereinrufen · Stall schließen |
+| Morning | open the coop · feed · collect eggs |
+| Midday | refill the water · visit a chicken · collect eggs |
+| Evening | collect eggs · call the chickens in · close the coop |
 
-### 2.3 Laune
+### 2.3 Mood
 
-Jedes Huhn hat eine von fünf Launen. Sie wird als Symbol mit Textbezeichnung gezeigt, nie als Zahl.
+Every chicken has one of five moods. The mood is shown as a symbol with a text label, never as a number.
 
-| Stufe | Laune |
+| Step | Mood |
 |---|---|
-| 1 | mürrisch |
+| 1 | grumpy |
 | 2 | okay |
-| 3 | zufrieden |
-| 4 | fröhlich |
-| 5 | selig |
+| 3 | content |
+| 4 | cheerful |
+| 5 | blissful |
 
-Regeln:
+Rules:
 
-- **Erledigte Session:** Jedes aktive Huhn steigt um eine Stufe, höchstens bis „fröhlich".
-- **Besuch am Mittag:** Das besuchte Huhn steigt um eine Stufe, bis „selig".
-- **Neuer Farm-Tag:** „selig" fällt auf „fröhlich" zurück, „mürrisch" steigt auf „okay". Beide Extreme halten also höchstens einen Tag.
-- **Verpasster Farm-Tag** (keine einzige Aufgabe erledigt): Jedes Huhn sinkt um eine Stufe, aber nie unter „okay".
-- **Ereignisse:** können die Laune um eine Stufe heben oder senken. Nur ein Ereignis kann ein Huhn „mürrisch" machen.
+- **Completed session:** Every active chicken rises by one step, at most to "cheerful".
+- **Visit at midday:** The visited chicken rises by one step, up to "blissful".
+- **New farm day:** "blissful" falls back to "cheerful", "grumpy" rises to "okay". Both extremes therefore last one day at most.
+- **Missed farm day** (not a single task completed): Every chicken drops by one step, but never below "okay".
+- **Events:** can raise or lower the mood by one step. Only an event can make a chicken "grumpy".
 
-Ein neues Huhn zieht mit „zufrieden" ein, ein von der Ferienwiese zurückgeholtes mit „okay".
+A new chicken moves in "content", one fetched back from the holiday meadow "okay".
 
-### 2.4 Eier und Nest
+### 2.4 Eggs and nest
 
-Beim Freischalten jeder Session legt jedes aktive, nicht versteckte Huhn Eier ins Nest:
+When each session unlocks, every active chicken that is not hiding lays eggs into the nest:
 
-| Laune | Eier pro Session |
+| Mood | Eggs per session |
 |---|---|
-| mürrisch | 1 Ei mit 50 % Wahrscheinlichkeit |
-| okay, zufrieden | 1 Ei |
-| fröhlich | 1 Ei, mit 20 % ein zweites |
-| selig | 1 Ei, mit 40 % ein zweites |
+| grumpy | 1 egg with 50 % probability |
+| okay, content | 1 egg |
+| cheerful | 1 egg, with 20 % a second one |
+| blissful | 1 egg, with 40 % a second one |
 
-Das Nest fasst 6 Eier pro aktivem Huhn (zwei Tage Vorrat). Ist es voll, wird nichts mehr gelegt; es geht also nichts „kaputt". Die Aufgabe „Eier sammeln" überführt alle Nest-Eier in den Level-Balken.
+The nest holds 6 eggs per active chicken (two days' supply). When it is full, nothing more is laid; so nothing "spoils". The task "collect eggs" transfers all nest eggs into the level bar.
 
-### 2.5 Level
+### 2.5 Levels
 
-Jedes gesammelte Ei zählt einen Punkt für den Level-Balken. Gesammelte Eier gehen nie wieder verloren.
+Every collected egg counts one point toward the level bar. Collected eggs are never lost again.
 
-- **Bedarf:** Für den Aufstieg von Level L braucht es `min(12 + 10 · (L − 1), 200)` Eier. Ab Level 20 bleibt der Bedarf bei 200.
-- **Tempo:** Wer alle Sessions spielt, steigt anfangs alle ein bis zwei Tage auf, im Endlosspiel alle vier bis fünf Tage.
-- **Herdenplätze:** `min(3 + ⌊L / 2⌋, 12)`. Die Herde startet mit 3 Plätzen und erreicht mit Level 18 das Maximum von 12.
+- **Requirement:** Advancing from level L takes `min(12 + 10 · (L − 1), 200)` eggs. From level 20 on the requirement stays at 200.
+- **Pace:** Whoever plays all sessions levels up every one to two days at first, and every four to five days in the endless game.
+- **Flock slots:** `min(3 + ⌊L / 2⌋, 12)`. The flock starts with 3 slots and reaches the maximum of 12 at level 18.
 
-Ablauf eines Aufstiegs:
+How a level-up proceeds:
 
-1. Der Spieler wählt eines von drei angebotenen Hühnern. Rasse und Eigenheit sind gewürfelt, der Name ist ein Vorschlag.
-2. Ist kein Platz frei, zieht entweder ein Huhn der Herde auf die Ferienwiese oder das neue Huhn geht direkt dorthin.
-3. Ein neues Farm-Detail erscheint (Abschnitt 4.2).
-4. Erreicht der Spieler ein Freischalt-Level, kommt eine neue Rasse in den Topf (Abschnitt 3.2).
+1. The player chooses one of three chickens on offer. Breed and quirk are rolled, the name is a suggestion.
+2. If no slot is free, either a chicken of the flock moves to the holiday meadow or the new chicken goes there directly.
+3. A new farm detail appears (section 4.2).
+4. If the player reaches an unlock level, a new breed joins the pool (section 3.2).
 
-Eine offene Auswahl verfällt nie. Mehrere Aufstiege auf einmal werden nacheinander abgearbeitet.
+An open choice never expires. Several level-ups at once are worked through one after the other.
 
-### 2.6 Wetter
+### 2.6 Weather
 
-Jeder Farm-Tag hat ein Wetter: sonnig, wolkig, Regen, Hitze oder Wind. Der Server würfelt es zu Tagesbeginn. Das Wetter färbt die Szene und ist Bedingung für Ereignisse; eine eigene Spielwirkung hat es nicht.
+Every farm day has a weather: sunny, cloudy, rain, heat or wind. The server rolls it at the start of the day. The weather tints the scene and is a condition for events; it has no game effect of its own.
 
-### 2.7 Ereignisse
+### 2.7 Events
 
-- **Häufigkeit:** Beim Öffnen einer Session tritt mit einem Drittel Wahrscheinlichkeit ein Ereignis ein, höchstens eines pro Session. Für Sessions an verpassten Tagen wird nichts gewürfelt.
-- **Arten:** „schön" (Regenbogen, Schmetterlingsschwarm, Wanderzirkus) und „Belastung" (Fuchs, Kojote, Hitzewelle, Tornado). Mindestens die Hälfte des Gewichts im Ereignis-Stapel ist „schön".
-- **Form:** Jedes Ereignis ist eine Karte mit zwei Antworten. Beide sind in Ordnung und unterscheiden sich nur leicht. Eine der beiden ist als milder Standard markiert.
-- **Thema:** Jede Belastung trägt ein Thema – Regen, Hitze, Wind oder Raubtier. Darauf beziehen sich die Besonderheiten der Rassen und Eigenheiten (Abschnitte 3.2 und 3.3).
-- **Belastungen kommen mit Vorwarnung:** Der Hahn kündigt sie in einer Session an, die Entscheidung folgt in der nächsten Session desselben Farm-Tags und gilt als deren Ereignis. Belastungen beginnen deshalb nur morgens oder mittags. Pro Farm-Tag gibt es höchstens eine.
-- **Unbeantwortet:** Wird ein Ereignis bis zum Ende des Farm-Tags nicht beantwortet oder die Session mit der Entscheidung nicht mehr geöffnet, greift der milde Standard.
-- **Schlimmster Ausgang:** siehe Feel-Good-Grenzen in Abschnitt 5.3.
+- **Frequency:** When a session is opened, an event occurs with a probability of one third, at most one per session. Nothing is rolled for sessions on missed days.
+- **Kinds:** "pleasant" (rainbow, swarm of butterflies, traveling circus) and "hardship" (fox, coyote, heat wave, tornado). At least half of the weight in the event deck is "pleasant".
+- **Form:** Every event is a card with two answers. Both are fine and differ only slightly. One of the two is marked as the mild default.
+- **Theme:** Every hardship carries a theme – rain, heat, wind or predator. The special traits of breeds and quirks refer to it (sections 3.2 and 3.3).
+- **Hardships come with advance warning:** The rooster announces them in one session, the decision follows in the next session of the same farm day and counts as that session's event. Hardships therefore begin only in the morning or at midday. There is at most one per farm day.
+- **Unanswered:** If an event is not answered by the end of the farm day, or the session with the decision is no longer opened, the mild default applies.
+- **Worst outcome:** see the feel-good limits in section 5.3.
 
-### 2.8 Abwesenheit
+### 2.8 Absence
 
-Während der Spieler weg ist, rechnet der Server nichts. Beim nächsten Besuch wird nachgeholt:
+While the player is away, the server calculates nothing. At the next visit it catches up:
 
-- Pro vollständig verpasstem Farm-Tag sinkt die Laune um eine Stufe, nie unter „okay".
-- Eier werden nachgelegt, bis das Nest voll ist.
-- Nach drei oder mehr verpassten Tagen begrüßt der Hahn den Spieler mit einer herzlichen Willkommens-Karte.
+- For every completely missed farm day the mood drops by one step, never below "okay".
+- Eggs are laid retroactively until the nest is full.
+- After three or more missed days the rooster greets the player with a warm welcome card.
 
-Ausgehend von „okay" bringen zwei erledigte Sessions die Herde wieder auf „fröhlich".
+Starting from "okay", two completed sessions bring the flock back to "cheerful".
 
-## 3. Hühner
+## 3. Chickens
 
-### 3.1 Merkmale
+### 3.1 Attributes
 
-| Merkmal | Beschreibung |
+| Attribute | Description |
 |---|---|
-| Name | Vorschlag aus der Namensliste der Spielsprache, jederzeit änderbar |
-| Rasse | Aussehen, Eierfarbe und eine kleine Besonderheit |
-| Eigenheit | Charakterzug mit sichtbarem Verhalten und einer kleinen Regel |
-| Laune | fünf Stufen (Abschnitt 2.3) |
-| Geschichte | Einzugstag, Zahl der gelegten Eier, die letzten 30 erlebten Ereignisse |
+| Name | suggestion from the name list of the game language, changeable at any time |
+| Breed | look, egg color and a small special trait |
+| Quirk | character trait with visible behavior and a small rule |
+| Mood | five steps (section 2.3) |
+| Story | move-in day, number of eggs laid, the last 30 events experienced |
 
-### 3.2 Rassen im Grundspiel
+### 3.2 Breeds in the base game
 
-| Rasse | Verfügbar ab | Eierfarbe | Besonderheit |
+| Breed | Available from | Egg color | Special trait |
 |---|---|---|---|
-| Sussex | Start | cremefarben | Regen-Ereignisse senken ihre Laune nicht |
-| Leghorn | Start | weiß | Hitze-Ereignisse senken ihre Laune nicht |
-| Orpington | Start | hellbraun | Wind-Ereignisse senken ihre Laune nicht |
-| Marans | Level 3 | dunkelbraun | „Schokoladen-Eier" im Nest sichtbar |
-| Seidenhuhn | Level 6 | cremefarben | Flauschgefieder, eigene Streichel-Animation |
-| Araucana | Level 9 | grünblau | farbige Eier im Nest sichtbar |
-| Brahma | Level 12 | braun | Raubtier-Ereignisse senken ihre Laune nicht |
-| Paduaner | Level 15 | weiß | Federhaube, eigene Animationen |
+| Sussex | start | cream | rain events do not lower its mood |
+| Leghorn | start | white | heat events do not lower its mood |
+| Orpington | start | light brown | wind events do not lower its mood |
+| Marans | level 3 | dark brown | "chocolate eggs" visible in the nest |
+| Silkie | level 6 | cream | fluffy plumage, its own petting animation |
+| Araucana | level 9 | green-blue | colored eggs visible in the nest |
+| Brahma | level 12 | brown | predator events do not lower its mood |
+| Padovana | level 15 | white | feather crest, its own animations |
 
-Die Dreier-Auswahl beim Aufstieg wird aus allen freigeschalteten Rassen gezogen. Rassen aus Paketen bringen ihr eigenes Freischalt-Level mit.
+The choice of three at a level-up is drawn from all unlocked breeds. Breeds from packs bring their own unlock level.
 
-### 3.3 Eigenheiten im Grundspiel
+### 3.3 Quirks in the base game
 
-Alle Eigenheiten wirken neutral oder positiv.
+All quirks have a neutral or positive effect.
 
-| Eigenheit | Verhalten im Bild | Regel |
+| Quirk | Behavior in the picture | Rule |
 |---|---|---|
-| verschlafen | döst, kommt morgens als Letzte | Zweites Ei: morgens nie, abends doppelte Chance |
-| Frühaufsteher | steht schon am Tor | Zweites Ei: morgens doppelte Chance, abends nie |
-| mutig | stellt sich vor die anderen | versteckt sich nie |
-| verfressen | steht zuerst am Trog | Füttern hebt die Laune sofort um eine Stufe (bis „fröhlich") |
-| verschmust | läuft dem Spieler entgegen | Ein Besuch hebt die Laune um zwei Stufen |
-| gelassen | bleibt bei Wetter einfach sitzen | Wetter-Ereignisse senken die Laune nicht |
-| Frohnatur | hüpft gelegentlich | wird nie „mürrisch" |
-| neugierig | untersucht jedes neue Detail | löst häufiger Entdeckungen im Bild aus (ohne Spielwirkung) |
-| verträumt | schaut den Wolken nach | bleibt über den Tageswechsel „selig" |
-| abenteuerlustig | streift am Zaun entlang | bringt mittags mit 10 % ein Fund-Ei mit |
+| sleepy | dozes, is the last to come out in the morning | Second egg: never in the morning, double chance in the evening |
+| early bird | is already standing at the gate | Second egg: double chance in the morning, never in the evening |
+| brave | stands in front of the others | never hides |
+| greedy | is first at the trough | Feeding raises the mood by one step immediately (up to "cheerful") |
+| cuddly | runs toward the player | A visit raises the mood by two steps |
+| laid-back | simply stays put in any weather | Weather events do not lower the mood |
+| happy-go-lucky | hops now and then | never becomes "grumpy" |
+| curious | inspects every new detail | triggers discoveries in the picture more often (no game effect) |
+| dreamy | watches the clouds | stays "blissful" across the change of day |
+| adventurous | roams along the fence | brings back a found egg at midday with 10 % |
 
-Die Regelarten (Ei-Chance, Versteck-Schutz, Laune-Bonus, Laune-Schutz, Fund-Ei, rein kosmetisch) sind im Regel-Modul fest eingebaut. Welche Eigenheit welche Regelart nutzt, steht im Inhalt.
+The rule types (egg chance, hiding protection, mood bonus, mood protection, found egg, purely cosmetic) are built into the rules module. Which quirk uses which rule type is defined in the content.
 
-### 3.4 Herde, Ferienwiese und Album
+### 3.4 Flock, holiday meadow and album
 
-- **Herde:** die aktiven Hühner auf der Farm, höchstens so viele wie Herdenplätze.
-- **Ferienwiese:** fasst beliebig viele Hühner. Sie legen dort keine Eier und haben keine Laune. Tauschen ist jederzeit und kostenlos möglich.
-- **Album:** zeigt alle Hühner mit ihrer Geschichte, alle entdeckten Rassen und alle Abzeichen.
+- **Flock:** the active chickens on the farm, at most as many as there are flock slots.
+- **Holiday meadow:** holds any number of chickens. They lay no eggs there and have no mood. Swapping is possible at any time and free of charge.
+- **Album:** shows all chickens with their story, all discovered breeds and all badges.
 
-### 3.5 Der Hahn
+### 3.5 The rooster
 
-Jede Farm hat einen eigenen, zufällig erzeugten Hahn. Er zählt nicht zur Herde, legt nichts und hat keine Laune. Er begrüßt den Spieler, überbringt Vorwarnungen und Paket-Postkarten und ist das Gesicht des Ladebildschirms.
+Every farm has its own, randomly generated rooster. He does not count toward the flock, lays nothing and has no mood. He greets the player, delivers advance warnings and pack postcards and is the face of the loading screen.
 
 ## 4. Farm
 
-### 4.1 Erzeugung
+### 4.1 Generation
 
-Bei der Kontoerstellung zieht der Server eine Zufallszahl. Aus ihr und der Versionsnummer des Generators entsteht die ganze Farm; gespeichert werden nur diese beiden Werte. Dadurch sieht die Farm auf jedem Gerät gleich aus, und spätere Generator-Versionen verändern bestehende Farmen nicht.
+When the account is created, the server draws a random number. From it and the version number of the generator the whole farm arises; only these two values are stored. As a result the farm looks the same on every device, and later generator versions do not change existing farms.
 
-Was variiert:
+What varies:
 
-- **Anordnung** der festen Bausteine: Stall, Auslauf, Gemüsebeet, Teich oder Bach, Baum, bunter Bus oder Bauwagen, Zaun.
-- **Farben:** Farbpalette der Farm, Anstrich des Stalls, Muster auf dem Bus.
-- **Start-Details:** drei bis fünf aus dem Detail-Vorrat.
-- **Farm-Name:** aus zwei Wortlisten zusammengesetzt (zum Beispiel „Sonnenblumenhof"). Gespeichert werden die beiden Wortschlüssel, damit der Name in jeder Sprache passt.
-- **Hahn und Starthühner:** ein Hahn und drei Hühner aus den Start-Rassen.
+- **Layout** of the fixed building blocks: coop, run, vegetable patch, pond or stream, tree, colorful bus or wagon, fence.
+- **Colors:** color palette of the farm, paint of the coop, pattern on the bus.
+- **Starting details:** three to five from the detail supply.
+- **Farm name:** composed from two word lists (for example "Sunflower Yard", in German "Sonnenblumenhof"). The two word keys are stored so that the name fits in every language.
+- **Rooster and starting chickens:** one rooster and three chickens from the starting breeds.
 
-Die Arbeit teilt sich auf: Das Regel-Modul erzeugt aus der Zufallszahl den Anfangszustand (Starthühner, Hahn, Start-Details, Farm-Name). Der Farm-Generator macht aus Zufallszahl und Zustand das Bild.
+The work is divided: the rules module creates the initial state from the random number (starting chickens, rooster, starting details, farm name). The farm generator turns random number and state into the picture.
 
-Beim Start darf der Spieler bis zu dreimal eine andere Farm ansehen. Mit der Bestätigung steht die Farm fest.
+At the start the player may look at a different farm up to three times. With the confirmation the farm is fixed.
 
-### 4.2 Aufblühen
+### 4.2 Blossoming
 
-Jeder Level-Aufstieg setzt ein Detail aus dem Vorrat an eine vom Generator gewählte, passende Stelle. Das Grundspiel bringt etwa 40 Details mit: Wimpelketten, Windspiel, Traumfänger, bemalte Steine, Lampions, Hängematte, Vogelhäuschen, Blumenbeete, Peace-Zeichen an der Stalltür, Regenbogenfahne und weitere. Pakete und Challenges füllen den Vorrat nach. Ist er einmal leer, bringt ein Aufstieg nur das neue Huhn, bis das nächste Paket Details liefert.
+Every level-up places a detail from the supply at a suitable spot chosen by the generator. The base game ships about 40 details: bunting, wind chime, dreamcatcher, painted stones, paper lanterns, hammock, birdhouse, flower beds, peace sign on the coop door, rainbow flag and more. Packs and challenges refill the supply. Once it is empty, a level-up brings only the new chicken until the next pack delivers details.
 
-### 4.3 Leben im Bild
+### 4.3 Life in the picture
 
-- **Hühner:** picken, scharren, baden im Staub, sitzen abends auf der Stange und zeigen ihre Eigenheit.
-- **Antippen:** Ein angetipptes Huhn gackert und zeigt Name und Laune.
-- **Entdeckungen:** seltene Momente ohne Spielwirkung, etwa ein Igel am Abend oder ein Marienkäfer auf dem Zaun.
-- **Stimmung:** Tageszeit und Wetter färben die Szene.
+- **Chickens:** peck, scratch, take dust baths, sit on the perch in the evening and show their quirk.
+- **Tapping:** A tapped chicken clucks and shows its name and mood.
+- **Discoveries:** rare moments without game effect, such as a hedgehog in the evening or a ladybug on the fence.
+- **Atmosphere:** Time of day and weather tint the scene.
 
-### 4.4 Darstellung
+### 4.4 Rendering
 
-- **Diorama:** Die ganze Farm passt auf einen Bildschirm, leicht schräg von oben gesehen.
-- **Pixel-Raster:** Die Szene hat eine feste logische Größe (Startwert 256 × 192 Pixel, wird in der Look-Probe bestätigt) und wird ganzzahlig vergrößert.
-- **Layout:** Auf dem Handy liegt die Bedienung unter dem Bild, auf breiten Bildschirmen daneben.
-- **Sprites:** liegen als Pixel-Daten mit Farbnummern im Projekt. Farbpaletten und Aufsätze (Kamm, Haube, Federfüße) machen daraus Rassen und Varianten. Jedes Sprite lässt sich später einzeln durch eine gezeichnete Fassung ersetzen.
-- **Zugänglichkeit:** Jede Aufgabe ist zusätzlich als normale Schaltfläche erreichbar und per Tastatur bedienbar. Laune wird nie nur über Farbe gezeigt. Wer im System reduzierte Bewegung eingestellt hat, bekommt ruhigere Animationen.
+- **Diorama:** The whole farm fits on one screen, seen slightly at an angle from above.
+- **Pixel grid:** The scene has a fixed logical size (starting value 256 × 192 pixels, to be confirmed in the look probe) and is scaled up by whole numbers.
+- **Layout:** On a phone the controls sit below the picture, on wide screens beside it.
+- **Sprites:** live in the project as pixel data with color numbers. Color palettes and attachments (comb, crest, feathered feet) turn them into breeds and variants. Every sprite can later be replaced individually by a drawn version.
+- **Accessibility:** Every task is additionally reachable as a normal button and operable by keyboard. Mood is never shown through color alone. Players who have set reduced motion in their system get calmer animations.
 
-### 4.5 Ton und Musik
+### 4.5 Sound and music
 
-Ton gehört zur ersten runden Fassung des Spiels. Er macht die Farm lebendiger, ist aber nie nötig, um zu spielen.
+Sound belongs to the first rounded version of the game. It makes the farm more alive but is never needed in order to play.
 
-- **Musik:** ruhige, fröhliche Stücke in Endlosschleife, je eines für Morgen, Mittag und Abend. Beim Wechsel der Session blendet die Musik über.
-- **Hühner und Hahn:** Gackern beim Antippen und zwischendurch, der Hahn kräht zur Begrüßung.
-- **Aufgaben:** ein eigenes Geräusch für jede Routine-Aufgabe, etwa Stalltür, Futter, Wasser und das Ei im Korb.
-- **Umgebung:** Vogelgezwitscher am Morgen, Grillen am Abend, Regen und Wind passend zum Wetter.
-- **Signale:** kurze Melodien für Ereignis-Karten, Level-Aufstieg, geschaffte Challenge und Paket-Postkarte.
+- **Music:** calm, cheerful pieces in an endless loop, one each for morning, midday and evening. When the session changes, the music crossfades.
+- **Chickens and rooster:** clucking when tapped and in between, the rooster crows in greeting.
+- **Tasks:** a sound of its own for every routine task, such as coop door, feed, water and the egg in the basket.
+- **Ambience:** birdsong in the morning, crickets in the evening, rain and wind to match the weather.
+- **Signals:** short melodies for event cards, level-up, completed challenge and pack postcard.
 
-Regeln:
+Rules:
 
-- **Start:** Ton beginnt erst nach dem ersten Tipp des Spielers, weil Browser es vorher nicht erlauben. Musik und Geräusche sind dann eingeschaltet.
-- **Regler:** Musik und Geräusche sind getrennt in der Lautstärke regelbar und abschaltbar. Die Einstellung wird pro Gerät im Browser gespeichert, nicht im Konto.
-- **Hintergrund:** Ist der Tab nicht sichtbar, pausiert der Ton.
-- **Keine Information nur über Ton:** Alles, was ein Geräusch mitteilt, ist auch im Bild oder als Text zu sehen.
-- **Herkunft:** Musik und Geräusche entstehen im Projekt und werden im Browser erzeugt: Musik als Notenfolgen im Chiptune-Stil, Geräusche als kurze Klangbeschreibungen. Wie bei den Sprites lässt sich jedes Stück später einzeln durch eine aufgenommene Datei ersetzen.
+- **Start:** Sound begins only after the player's first tap, because browsers do not allow it earlier. Music and sounds are then switched on.
+- **Controls:** Music and sounds can be adjusted in volume and switched off separately. The setting is stored per device in the browser, not in the account.
+- **Background:** When the tab is not visible, the sound pauses.
+- **No information through sound alone:** Everything a sound communicates can also be seen in the picture or as text.
+- **Origin:** Music and sounds are created in the project and generated in the browser: music as note sequences in chiptune style, sounds as short sound descriptions. As with the sprites, every piece can later be replaced individually by a recorded file.
 
-## 5. Inhalte
+## 5. Content
 
-### 5.1 Paket-Format
+### 5.1 Pack format
 
-Rassen, Eigenheiten, Ereignisse, Farm-Details, Challenges und Namenslisten sind Daten, kein Code. Das Grundspiel ist selbst das erste Paket.
+Breeds, quirks, events, farm details, challenges and name lists are data, not code. The base game is itself the first pack.
 
-Ein Paket ist ein Ordner mit:
+A pack is a folder with:
 
-- **Steckbrief:** Kennung, Version, Aktivierungsdatum.
-- **Inhalte:** Datendateien für Rassen, Eigenheiten, Ereignisse, Details und Challenges.
-- **Grafik:** Pixel-Daten und Farbpaletten.
-- **Ton:** Notenfolgen und Klangbeschreibungen; optional, ein Paket ohne eigenen Ton nutzt den des Grundspiels.
-- **Texte:** eine Datei pro Sprache. Inhalte verweisen nur auf Textschlüssel und enthalten selbst keinen sichtbaren Text.
+- **Manifest:** identifier, version, activation date.
+- **Content:** data files for breeds, quirks, events, details and challenges.
+- **Graphics:** pixel data and color palettes.
+- **Sound:** note sequences and sound descriptions; optional, a pack without its own sound uses that of the base game.
+- **Texts:** one file per language. Content refers only to text keys and contains no visible text itself.
 
-### 5.2 Wirkungen
+### 5.2 Effects
 
-Ereignis-Antworten setzen sich aus einem festen Vorrat von Wirkungen zusammen:
+Event answers are composed from a fixed supply of effects:
 
-| Wirkung | Bedeutung |
+| Effect | Meaning |
 |---|---|
-| Laune | ein Huhn oder alle Hühner eine Stufe rauf oder runter |
-| Eier | bis zu 3 Eier ins Nest oder bis zu 3 Eier aus dem Nest |
-| Verstecken | ein Huhn versteckt sich für höchstens drei Sessions |
-| Moment | eine kleine Szene im Bild ohne Spielwirkung |
+| Mood | one chicken or all chickens one step up or down |
+| Eggs | up to 3 eggs into the nest or up to 3 eggs out of the nest |
+| Hiding | one chicken hides for at most three sessions |
+| Moment | a small scene in the picture without game effect |
 
-Ein neues Ereignis braucht keinen Code. Nur eine neue Wirkungsart bräuchte eine Erweiterung des Regel-Moduls.
+A new event needs no code. Only a new kind of effect would need an extension of the rules module.
 
-### 5.3 Feel-Good-Grenzen
+### 5.3 Feel-good limits
 
-Diese Grenzen stehen an einer Stelle im Regel-Modul. Das Prüfprogramm weist jedes Paket ab, das sie verletzt, und das Regel-Modul erzwingt sie zusätzlich zur Laufzeit.
+These limits live in one place in the rules module. The validator rejects every pack that violates them, and the rules module additionally enforces them at runtime.
 
-- Ein Ereignis senkt die Laune eines Huhns um höchstens eine Stufe.
-- Höchstens ein Huhn versteckt sich, und höchstens für drei Sessions. Ein verstecktes Huhn legt keine Eier und kann nicht besucht werden. Seine Laune ändert sich in dieser Zeit nicht; es kehrt mit seiner alten Laune zurück.
-- Ein Ereignis nimmt höchstens 3 Eier aus dem Nest. Bereits gesammelte Eier sind unantastbar.
-- Kein Ereignis entfernt Hühner, Level, Details oder Abzeichen.
-- Das Gewicht der schönen Ereignisse im Stapel beträgt mindestens 50 %.
+- An event lowers the mood of a chicken by at most one step.
+- At most one chicken hides, and for at most three sessions. A hiding chicken lays no eggs and cannot be visited. Its mood does not change during this time; it returns with its old mood.
+- An event takes at most 3 eggs out of the nest. Eggs already collected are untouchable.
+- No event removes chickens, levels, details or badges.
+- The weight of the pleasant events in the deck is at least 50 %.
 
-Das Prüfprogramm kontrolliert außerdem, dass jeder Textschlüssel in allen Sprachen vorhanden ist und jede referenzierte Grafik und jeder referenzierte Ton existiert.
+The validator also checks that every text key is present in all languages and that every referenced graphic and every referenced sound exists.
 
-### 5.4 Auslieferung von Paketen
+### 5.4 Delivery of packs
 
-Ein Paket wird mit einer Auslieferung des Spiels bereitgestellt und ab seinem Aktivierungsdatum für alle Spieler aktiv. Es bleibt für immer; Pakete entfernen nie Inhalte. Beim ersten Besuch nach der Aktivierung überbringt der Hahn eine Postkarte. Die Inhalte fließen in die vorhandenen Töpfe: Rassen in die Level-Auswahl, Details in den Aufblüh-Vorrat, Ereignisse in den Ereignis-Stapel, Challenges in den Challenge-Vorrat.
+A pack is provided with a release of the game and becomes active for all players from its activation date. It stays forever; packs never remove content. At the first visit after activation the rooster delivers a postcard. The content flows into the existing pools: breeds into the level choice, details into the blossoming supply, events into the event deck, challenges into the challenge supply.
 
 ### 5.5 Challenges
 
-Challenges sind kleine freiwillige Ziele über mehrere Tage, zum Beispiel „Sammle 30 Eier", „Erlebe drei Regenbogen" oder „Habe fünf Hühner gleichzeitig selig".
+Challenges are small voluntary goals spanning several days, for example "Collect 30 eggs", "Experience three rainbows" or "Have five chickens blissful at the same time".
 
-- **Eine zur Zeit:** Es ist immer genau eine Challenge aktiv. Ist sie geschafft, wählt der Spieler die nächste aus zwei Vorschlägen.
-- **Keine Frist:** Challenges laufen nie ab, Fortschritt geht nie verloren.
-- **Lohn:** ein Abzeichen im Album und ein besonderes Farm-Detail.
-- **Einmalig:** Jede Challenge wird einmal geschafft. Sind alle erledigt, ruht die Anzeige bis zum nächsten Paket.
-- **Menge:** Das Grundspiel bringt etwa 15 mit, jedes Paket ein bis drei.
+- **One at a time:** Exactly one challenge is active at any time. When it is completed, the player chooses the next one from two suggestions.
+- **No deadline:** Challenges never expire, progress is never lost.
+- **Reward:** a badge in the album and a special farm detail.
+- **One-time:** Every challenge is completed once. When all are done, the display rests until the next pack.
+- **Amount:** The base game ships about 15, every pack one to three.
 
-### 5.6 Sprachen
+### 5.6 Languages
 
-- **Start:** Deutsch und Englisch.
-- **Auswahl:** wird aus dem Browser erkannt, ist umschaltbar und im Konto gespeichert. Fehlt ein Text, greift Englisch.
-- **Formate:** Texte nutzen das ICU-Nachrichtenformat für Mehrzahlformen; Zahlen und Datum formatiert der Browser passend zur Sprache.
-- **Layout:** verträgt Texte, die ein Drittel länger sind als die englische Fassung.
-- **Erweiterung:** Eine neue Sprache bedeutet neue Textdateien und neue Namenslisten, keinen Code.
+- **Launch:** German and English.
+- **Selection:** is detected from the browser, can be switched and is stored in the account. If a text is missing, English is used.
+- **Formats:** Texts use the ICU message format for plural forms; numbers and dates are formatted by the browser to suit the language.
+- **Layout:** copes with texts that are a third longer than the English version.
+- **Extension:** A new language means new text files and new name lists, no code.
 
-## 6. Architektur
+## 6. Architecture
 
-### 6.1 Bausteine
+### 6.1 Building blocks
 
-Ein Repository, durchgängig TypeScript.
+One repository, TypeScript throughout.
 
-| Baustein | Ort | Aufgabe | Hängt ab von |
+| Building block | Location | Responsibility | Depends on |
 |---|---|---|---|
-| Regeln | `packages/rules` | Berechnet aus Zustand, Aktion und Zeitpunkt den neuen Zustand. Kennt weder Netzwerk noch Datenbank noch Uhr. | Inhalte |
-| Inhalte | `packages/content` | Pakete, Sprachdateien, Prüfprogramm | – |
-| Farm-Generator | `packages/farmgen` | Macht aus Zufallszahl und Generator-Version Anordnung, Farben und Details | Inhalte |
-| Server | `apps/server` | Konto, Spielstand, führt die Regeln aus, speichert, liefert die Website aus | Regeln, Inhalte |
-| Web-App | `apps/web` | Zeichnet das Diorama auf Canvas, zeigt Texte und Bedienung als HTML, spielt Ton und Musik, spricht mit dem Server | Regeln, Farm-Generator, Inhalte |
+| Rules | `packages/rules` | Computes the new state from state, action and point in time. Knows neither network nor database nor clock. | Content |
+| Content | `packages/content` | Packs, language files, validator | – |
+| Farm generator | `packages/farmgen` | Turns random number and generator version into layout, colors and details | Content |
+| Server | `apps/server` | Account, game state, runs the rules, stores, serves the website | Rules, Content |
+| Web app | `apps/web` | Draws the diorama on canvas, shows texts and controls as HTML, plays sound and music, talks to the server | Rules, Farm generator, Content |
 
-Werkzeuge: Vite für die Web-App, Hono auf Node für den Server, Vitest für Tests, Playwright für Browser-Durchläufe. Ton entsteht über die Web-Audio-Schnittstelle des Browsers, ohne zusätzliche Bibliothek.
+Tools: Vite for the web app, Hono on Node for the server, Vitest for tests, Playwright for browser runs. Sound is produced through the browser's Web Audio API, without an additional library.
 
-### 6.2 Schnittstelle der Regeln
+### 6.2 Interface of the rules
 
-Das Regel-Modul bietet drei reine Funktionen:
+The rules module offers three pure functions:
 
 ```ts
-// Erzeugt den Anfangszustand einer neuen Farm.
+// Creates the initial state of a new farm.
 createFarm(seed: number, context: RuleContext): FarmState
 
-// Holt nach, was seit dem letzten Besuch geschehen ist.
+// Catches up on what has happened since the last visit.
 advance(state: FarmState, context: RuleContext): RuleResult
 
-// Führt eine Aktion des Spielers aus.
+// Performs an action of the player.
 apply(state: FarmState, action: Action, context: RuleContext): RuleResult
 
 type RuleContext = { now: Date; timeZone: string; content: Content }
 type RuleResult = { state: FarmState; happenings: Happening[] }
 ```
 
-Der Stand des Zufallsgenerators ist Teil von `FarmState`. Gleiche Eingaben ergeben damit immer gleiche Ausgaben. `happenings` beschreibt, was passiert ist (Ei gelegt, Laune gestiegen, Ereignis erschienen), damit die Web-App es animieren kann.
+The state of the random number generator is part of `FarmState`. Identical inputs therefore always produce identical outputs. `happenings` describes what happened (egg laid, mood risen, event appeared) so that the web app can animate it.
 
-Aktionen: Stall öffnen, füttern, Eier sammeln, Wasser auffüllen, Huhn besuchen, hereinrufen, Stall schließen, Ereignis beantworten, Huhn wählen, Hühner tauschen, Huhn umbenennen, Challenge wählen.
+Actions: open the coop, feed, collect eggs, refill the water, visit a chicken, call in, close the coop, answer an event, choose a chicken, swap chickens, rename a chicken, choose a challenge.
 
-### 6.3 Ablauf einer Aktion
+### 6.3 Flow of an action
 
-1. Der Spieler tippt auf eine Aufgabe. Die Web-App spielt sofort die Animation.
-2. Die Web-App schickt die Aktion mit einer eindeutigen Kennung an den Server.
-3. Der Server lädt die Farm, ruft `advance` und dann `apply` mit seiner eigenen Uhrzeit auf und speichert.
-4. Der Server antwortet mit neuem Zustand und `happenings`. Die Web-App gleicht ab; der Server-Zustand gilt.
+1. The player taps a task. The web app plays the animation immediately.
+2. The web app sends the action with a unique identifier to the server.
+3. The server loads the farm, calls `advance` and then `apply` with its own clock time, and stores.
+4. The server responds with the new state and `happenings`. The web app reconciles; the server state wins.
 
-Jede Aufgabe ist eine eigene Anfrage. Ein geschlossener Tab kostet nie Fortschritt.
+Every task is a request of its own. A closed tab never costs progress.
 
-### 6.4 Zeit
+### 6.4 Time
 
-- **Server-Uhr:** Sie allein bestimmt Farm-Tag und Session-Fenster.
-- **Zeitzone:** Der Browser meldet sie als IANA-Namen, sie wird im Konto gespeichert.
-- **Wechsel der Zeitzone:** wird vorgemerkt und gilt ab dem nächsten Farm-Tag.
-- **Nur vorwärts:** Ein neuer Farm-Tag beginnt nur, wenn sein Datum nach dem des laufenden liegt. So lässt sich keine Session doppelt spielen.
-- **Zufall:** Der Server würfelt; Neuladen würfelt nichts neu.
+- **Server clock:** It alone determines farm day and session windows.
+- **Time zone:** The browser reports it as an IANA name, it is stored in the account.
+- **Change of time zone:** is noted and takes effect from the next farm day.
+- **Forward only:** A new farm day begins only when its date lies after that of the current one. That way no session can be played twice.
+- **Randomness:** The server rolls; reloading rolls nothing anew.
 
-### 6.5 Schnittstelle des Servers
+### 6.5 Interface of the server
 
-| Aufruf | Zweck |
+| Call | Purpose |
 |---|---|
-| `POST /api/accounts` | Konto anlegen; liefert das Passwort einmalig |
-| `POST /api/session` | Anmelden |
-| `DELETE /api/session` | Abmelden |
-| `GET /api/farm` | Farm laden (holt vorher nach) |
-| `POST /api/farm/reroll` | Beim Start eine andere Farm ansehen |
-| `POST /api/farm/confirm` | Farm bestätigen |
-| `POST /api/farm/actions` | Aktion ausführen |
-| `PATCH /api/account` | Sprache oder Zeitzone ändern |
-| `POST /api/account/password` | Neues Passwort erzeugen (nur angemeldet) |
-| `DELETE /api/account` | Konto und Farm löschen |
-| `GET /api/health` | Betriebsprüfung |
+| `POST /api/accounts` | create an account; returns the password once |
+| `POST /api/session` | sign in |
+| `DELETE /api/session` | sign out |
+| `GET /api/farm` | load the farm (catches up first) |
+| `POST /api/farm/reroll` | look at a different farm at the start |
+| `POST /api/farm/confirm` | confirm the farm |
+| `POST /api/farm/actions` | perform an action |
+| `PATCH /api/account` | change language or time zone |
+| `POST /api/account/password` | generate a new password (signed in only) |
+| `DELETE /api/account` | delete account and farm |
+| `GET /api/health` | health check |
 
-Alle übrigen Pfade liefern die Web-App aus.
+All other paths serve the web app.
 
-### 6.6 Daten in Firestore
+### 6.6 Data in Firestore
 
-| Sammlung | Inhalt |
+| Collection | Content |
 |---|---|
-| `usernames/{nutzername}` | Verweis auf das Konto; sichert die Eindeutigkeit des Nutzernamens |
-| `accounts/{kontoId}` | Nutzername, Passwort-Hash, Sprache, Zeitzone, vorgemerkte Zeitzone, Sitzungsversion, Anlagedatum |
-| `farms/{kontoId}` | Formatnummer, Versionszähler, Zufallszahl, Generator-Version, Level, Eier, Nest, Herde, Details, freigeschaltete Rassen, Wetter, Farm-Tag, Stand der Sessions, offene Ereignisse und Auswahlen, Challenge, Abzeichen, Zufallsstand, die letzten 20 Aktionskennungen |
-| `farms/{kontoId}/meadow/{huhnId}` | Hühner auf der Ferienwiese |
+| `usernames/{username}` | reference to the account; ensures the uniqueness of the username |
+| `accounts/{accountId}` | username, password hash, language, time zone, pending time zone, session version, creation date |
+| `farms/{accountId}` | format number, version counter, random number, generator version, level, eggs, nest, flock, details, unlocked breeds, weather, farm day, state of the sessions, open events and choices, challenge, badges, random state, the last 20 action identifiers |
+| `farms/{accountId}/meadow/{chickenId}` | chickens on the holiday meadow |
 
-Jede Speicherung der Farm läuft in einer Transaktion und prüft den Versionszähler. Die Ferienwiese ist eine eigene Sammlung, weil sie endlos wächst.
+Every save of the farm runs in a transaction and checks the version counter. The holiday meadow is a collection of its own because it grows without end.
 
-### 6.7 Konto
+### 6.7 Account
 
-- **Nutzername:** 3 bis 20 Zeichen aus Buchstaben, Ziffern, Binde- und Unterstrich; eindeutig ohne Beachtung von Groß- und Kleinschreibung. Bei der Registrierung steht der Hinweis, keinen echten Namen zu verwenden.
-- **Passwort:** Der Server erzeugt 16 Zeichen aus einem Alphabet ohne verwechselbare Zeichen, in vier Blöcken dargestellt. Es wird genau einmal angezeigt und nur als Argon2id-Hash gespeichert.
-- **Sitzung:** ein signiertes Cookie (HttpOnly, Secure, SameSite=Lax), 180 Tage gültig und bei Nutzung verlängert. Es enthält Konto und Sitzungsversion.
-- **Schutz:** Fehlgeschlagene Anmeldungen werden pro Nutzername gezählt und mit wachsender Wartezeit gebremst.
-- **Absicherung gegen Passwortverlust:** Das Anmeldeformular ist passwortmanager-tauglich. Nach der Registrierung kann der Spieler einen „Farm-Brief" mit seinen Zugangsdaten herunterladen; er entsteht im Browser. Wer angemeldet ist, kann ein neues Passwort erzeugen; das erhöht die Sitzungsversion und meldet alle anderen Geräte ab.
-- **Kein Zurücksetzen:** Ohne Passwort und ohne angemeldetes Gerät ist die Farm in der ersten Fassung nicht wiederherstellbar. Das ist bewusst so entschieden und wird bei der Registrierung klar gesagt.
-- **Löschen:** „Farm und Konto löschen" entfernt alle Daten des Kontos.
+- **Username:** 3 to 20 characters from letters, digits, hyphen and underscore; unique regardless of upper and lower case. At sign-up there is a note not to use a real name.
+- **Password:** The server generates 16 characters from an alphabet without easily confused characters, displayed in four blocks. It is shown exactly once and stored only as an Argon2id hash.
+- **Session:** a signed cookie (HttpOnly, Secure, SameSite=Lax), valid for 180 days and extended on use. It contains account and session version.
+- **Protection:** Failed sign-ins are counted per username and slowed down with a growing waiting time.
+- **Safeguard against password loss:** The sign-in form works with password managers. After sign-up the player can download a "farm letter" with their access details; it is created in the browser. Whoever is signed in can generate a new password; that raises the session version and signs out all other devices.
+- **No reset:** Without a password and without a signed-in device, the farm cannot be recovered in the first version. This is a deliberate decision and is stated clearly at sign-up.
+- **Deletion:** "Delete farm and account" removes all data of the account.
 
-### 6.8 Betrieb
+### 6.8 Operations
 
-- **Google Cloud:** ein eigenes Projekt mit einem Cloud-Run-Dienst und Firestore, beide in der Region `europe-west3` (Frankfurt).
-- **Ein Dienst:** Der Server liefert Schnittstelle und Web-App vom selben Ursprung aus.
-- **Geheimnisse:** Der Signierschlüssel für Cookies liegt im Secret Manager.
-- **Auslieferung:** automatisch aus dem Hauptzweig über Cloud Build, nachdem alle Tests bestanden sind.
-- **Kosten ohne Spieler:** Der Dienst fährt auf null herunter. Die erste Anfrage nach einer Pause kann ein bis zwei Sekunden dauern; die Web-App zeigt so lange den Ladebildschirm mit dem Hahn.
-- **Lokal:** Entwicklung und Tests laufen gegen den Firestore-Emulator.
+- **Google Cloud:** a dedicated project with one Cloud Run service and Firestore, both in the region `europe-west3` (Frankfurt).
+- **One service:** The server serves API and web app from the same origin.
+- **Secrets:** The signing key for cookies lives in Secret Manager.
+- **Deployment:** automatic from the main branch via Cloud Build, after all tests have passed.
+- **Cost without players:** The service scales down to zero. The first request after a pause can take one to two seconds; the web app shows the loading screen with the rooster for that long.
+- **Local:** Development and tests run against the Firestore emulator.
 
-### 6.9 Datenschutz
+### 6.9 Data protection
 
-- **Gespeichert werden:** Nutzername, Passwort-Hash, Sprache, Zeitzone, Spielstand und Zeitstempel. Dazu kommen technische Protokolle der Plattform, die IP-Adressen enthalten können.
-- **Nicht enthalten:** E-Mail-Adressen, Analyse-Werkzeuge, Werbung, Skripte oder Schriften von Drittanbietern.
-- **Rechtliche Prüfung:** Auch Nutzernamen und Protokolle sind personenbezogene Daten im Sinne der DSGVO. Vor dem öffentlichen Start müssen Datenschutzerklärung, Impressum, die Einstufung des Cookies, Protokoll-Aufbewahrung und der Umgang mit minderjährigen Spielern von einer fachkundigen Person geprüft werden. Dieses Dokument ersetzt diese Prüfung nicht.
+- **Stored:** username, password hash, language, time zone, game state and timestamps. In addition there are technical logs of the platform, which may contain IP addresses.
+- **Not included:** email addresses, analytics tools, advertising, scripts or fonts from third parties.
+- **Legal review:** Usernames and logs are also personal data within the meaning of the GDPR. Before the public launch, privacy policy, legal notice, the classification of the cookie, log retention and the handling of underage players must be reviewed by a qualified person. This document does not replace that review.
 
-## 7. Fehlerfälle
+## 7. Error cases
 
-Grundsatz: Gespeichert wird nur bei Erfolg.
+Principle: data is stored only on success.
 
-| Fall | Verhalten |
+| Case | Behavior |
 |---|---|
-| Netz weg | Freundlicher Hinweis („Der Hahn erreicht den Hof gerade nicht"), automatischer neuer Versuch. Die Aktionskennung verhindert, dass eine wiederholte Aktion doppelt zählt. |
-| Zwei Geräte gleichzeitig | Der Versionszähler passt nicht; das zweite Gerät lädt still den aktuellen Stand und zeigt ihn an. |
-| Tab über die Tagesgrenze offen | Der Server meldet den neuen Farm-Tag; die Web-App wechselt mit einer kurzen Morgen-Animation hinüber. |
-| Aktion passt nicht zum Zustand | Der Server lehnt ab und schickt den aktuellen Zustand; die Web-App zeigt ihn ohne Fehlermeldung. |
-| Nutzername vergeben | Hinweis mit zwei freien Vorschlägen. |
-| Anmeldung falsch oder gebremst | Klare, freundliche Meldung mit Wartezeit. |
-| Serverfehler | Allgemeiner Hinweis, nichts geht verloren, neuer Versuch möglich. |
-| Älterer Spielstand | Die Formatnummer löst beim Laden eine schrittweise Umwandlung aus. |
+| Network gone | Friendly note ("The rooster can't reach the farm right now"), automatic retry. The action identifier prevents a repeated action from counting twice. |
+| Two devices at once | The version counter does not match; the second device silently loads the current state and shows it. |
+| Tab open across the day boundary | The server reports the new farm day; the web app switches over with a short morning animation. |
+| Action does not fit the state | The server rejects it and sends the current state; the web app shows it without an error message. |
+| Username taken | Note with two free suggestions. |
+| Sign-in wrong or slowed down | Clear, friendly message with the waiting time. |
+| Server error | General note, nothing is lost, retry possible. |
+| Older game state | The format number triggers a step-by-step conversion on loading. |
 
 ## 8. Tests
 
-- **Regeln:** schnelle Einzeltests für jede Regel; der größte Teil der Tests.
-- **Langzeit-Simulation:** ein Jahr Spielzeit für mehrere Spielertypen (täglich alle Sessions, nur abends, nur am Wochenende, zwei Wochen Pause). Harte Bedingungen:
-  - Kein Huhn geht verloren, gesammelte Eier und Level sinken nie.
-  - Abwesenheit drückt die Laune nie unter „okay".
-  - Nach einer Pause genügen zwei erledigte Sessions bis „fröhlich".
-  - Das Level-Tempo des täglichen Spielers liegt im Endlosspiel bei vier bis fünf Tagen.
-  - Höchstens eine Belastung pro Farm-Tag, höchstens ein Ereignis pro Session.
-- **Inhalte:** Das Prüfprogramm läuft in den Tests über alle Pakete.
-- **Farm-Generator:** Gleiche Zufallszahl und Version ergeben dieselbe Farm; tausend Zufallsfarmen ohne Überlappungen und ohne Bausteine außerhalb des Bildes.
-- **Server:** Abläufe gegen den Firestore-Emulator: Registrierung, Anmeldung, Bremse, Aktion, doppelt gesendete Aktion, Versionskonflikt, Tagesgrenze, Zeitzonenwechsel, neues Passwort, Löschen.
-- **Web-App:** wenige Durchläufe im echten Browser in beiden Sprachen, etwa Registrierung bis zur ersten erledigten Morgen-Session.
-- **Ton:** Jeder im Inhalt referenzierte Ton lässt sich erzeugen. Ein Browser-Durchlauf mit abgeschaltetem Ton besteht unverändert, und die Regler-Einstellung bleibt nach dem Neuladen erhalten. Ob Musik und Geräusche gut klingen, entscheidet ein Mensch beim Probehören.
+- **Rules:** fast unit tests for every rule; the largest share of the tests.
+- **Long-run simulation:** one year of play for several player types (all sessions daily, evenings only, weekends only, two-week break). Hard conditions:
+  - No chicken is lost, collected eggs and level never decrease.
+  - Absence never pushes the mood below "okay".
+  - After a break, two completed sessions are enough to reach "cheerful".
+  - The level pace of the daily player is four to five days in the endless game.
+  - At most one hardship per farm day, at most one event per session.
+- **Content:** The validator runs over all packs in the tests.
+- **Farm generator:** The same random number and version produce the same farm; a thousand random farms without overlaps and without building blocks outside the picture.
+- **Server:** flows against the Firestore emulator: sign-up, sign-in, slow-down, action, action sent twice, version conflict, day boundary, time zone change, new password, deletion.
+- **Web app:** a few runs in a real browser in both languages, for example sign-up through to the first completed morning session.
+- **Sound:** Every sound referenced in the content can be generated. A browser run with sound switched off passes unchanged, and the control setting survives a reload. Whether music and sounds sound good is decided by a human listening.
 
-## 9. Etappen
+## 9. Stages
 
-Das Projekt wird in sieben Etappen umgesetzt. Jede entspricht einem Meilenstein der [Roadmap](../../ROADMAP.md), bekommt einen eigenen Umsetzungsplan unter `docs/superpowers/plans/` und endet mit einem vorzeigbaren Ergebnis. Die Etappen bauen aufeinander auf; nur die Look-Probe ist unabhängig und kann parallel zu Etappe 1 oder 3 laufen.
+The project is implemented in seven stages. Each corresponds to a milestone of the [roadmap](../../ROADMAP.md), gets its own implementation plan under `docs/superpowers/plans/` and ends with a presentable result. The stages build on one another; only the look probe is independent and can run in parallel to stage 1 or 3.
 
-### Etappe 1: Spielkern
+### Stage 1: Game core
 
-Roadmap-Meilenstein „Die Spielregeln stehen".
+Roadmap milestone "The rules of the game are set".
 
-**Umfang:**
-- Projektgerüst mit `packages/rules` und `packages/content` (6.1)
-- Farm-Tag, Sessions, Routine-Aufgaben, Laune, Eier, Nest, Level, Wetter (2.1–2.6)
-- Ereignisse mit Vorwarnung, Wirkungen und Feel-Good-Grenzen (2.7, 5.2, 5.3)
-- Abwesenheit und Nachholen (2.8)
-- Hühner, Eigenheiten, Herde, Ferienwiese, Challenges (3, 5.5)
-- Paket-Format und Prüfprogramm (5.1, 5.3)
-- Grundspiel-Inhalte als Daten: 8 Rassen, 10 Eigenheiten, ein erster Ereignis-Stapel, etwa 15 Challenges, Texte in Deutsch und Englisch
-- Langzeit-Simulation (8)
+**Scope:**
+- project scaffold with `packages/rules` and `packages/content` (6.1)
+- farm day, sessions, routine tasks, mood, eggs, nest, levels, weather (2.1–2.6)
+- events with advance warning, effects and feel-good limits (2.7, 5.2, 5.3)
+- absence and catching up (2.8)
+- chickens, quirks, flock, holiday meadow, challenges (3, 5.5)
+- pack format and validator (5.1, 5.3)
+- base game content as data: 8 breeds, 10 quirks, a first event deck, about 15 challenges, texts in German and English
+- long-run simulation (8)
 
-**Fertig, wenn:**
-- alle Regeln durch Einzeltests abgedeckt sind,
-- die Langzeit-Simulation alle Bedingungen aus Abschnitt 8 einhält,
-- das Prüfprogramm das Grundspiel annimmt und ein absichtlich zu hartes Test-Ereignis abweist,
-- die Startwerte aus Abschnitt 2 bestätigt oder begründet angepasst sind.
+**Done when:**
+- all rules are covered by unit tests,
+- the long-run simulation meets all conditions from section 8,
+- the validator accepts the base game and rejects a deliberately too harsh test event,
+- the starting values from section 2 are confirmed or adjusted with reasons.
 
-### Etappe 2: Look-Probe
+### Stage 2: Look probe
 
-Roadmap-Meilenstein „Ein erster Blick auf die Farm". Sie klärt früh das größte Risiko der Vision: ob die im Projekt erzeugte Pixel-Art genug Charme hat.
+Roadmap milestone "A first look at the farm". It clarifies the biggest risk of the vision early: whether the pixel art generated in the project has enough charm.
 
-**Umfang:**
-- Format für Sprites als Pixel-Daten mit Farbpaletten (4.4)
-- ein fest aufgebautes Diorama: Stall, Zaun, Baum, bunter Bus, Hahn, zwei Hühner verschiedener Rassen, fünf Farm-Details
-- einfache Animationen: Picken, Laufen, Blinzeln
-- zwei Stimmungen: Morgen und Abend
+**Scope:**
+- format for sprites as pixel data with color palettes (4.4)
+- a fixed diorama: coop, fence, tree, colorful bus, rooster, two chickens of different breeds, five farm details
+- simple animations: pecking, walking, blinking
+- two atmospheres: morning and evening
 
-**Fertig, wenn:**
-- das Diorama auf Handy und Desktop scharf und ganzzahlig vergrößert dargestellt wird,
-- die Größe des Pixel-Rasters festgelegt ist,
-- eine Entscheidung zum Stil vorliegt: weiter so, nachschärfen oder gezeichnete Grafiken einplanen.
+**Done when:**
+- the diorama is displayed crisply and scaled by whole numbers on phone and desktop,
+- the size of the pixel grid is fixed,
+- a decision on the style has been made: carry on, sharpen, or plan for drawn graphics.
 
-Der Code der Look-Probe ist ein Versuch. Was davon in Etappe 5 weiterlebt, wird dort entschieden.
+The code of the look probe is an experiment. What of it lives on in stage 5 is decided there.
 
-### Etappe 3: Server und Konto
+### Stage 3: Server and account
 
-Roadmap-Meilenstein „Deine Farm gehört dir". Voraussetzung: Etappe 1.
+Roadmap milestone "Your farm is yours". Prerequisite: stage 1.
 
-**Umfang:**
-- `apps/server` mit allen Aufrufen aus 6.5
-- Konto: Nutzername, generiertes Passwort, Sitzung, Anmeldebremse, neues Passwort, Löschen (6.7)
-- Spielstand in Firestore mit Versionszähler und Aktionskennungen (6.6)
-- Zeit: Server-Uhr, Zeitzone, Tagesgrenze (6.4)
-- Farm-Zufallszahl und Neu-Würfeln beim Start (4.1)
-- Fehlerfälle auf Server-Seite (7)
-- Google-Cloud-Projekt: Cloud Run, Firestore, Secret Manager, automatische Auslieferung (6.8)
+**Scope:**
+- `apps/server` with all calls from 6.5
+- account: username, generated password, session, sign-in slow-down, new password, deletion (6.7)
+- game state in Firestore with version counter and action identifiers (6.6)
+- time: server clock, time zone, day boundary (6.4)
+- farm random number and re-rolling at the start (4.1)
+- error cases on the server side (7)
+- Google Cloud project: Cloud Run, Firestore, Secret Manager, automatic deployment (6.8)
 
-**Fertig, wenn:**
-- die Server-Tests gegen den Firestore-Emulator bestehen,
-- der Dienst in der Google Cloud läuft und automatisch aus dem Hauptzweig ausgeliefert wird,
-- sich über die Schnittstelle ein Konto anlegen und ein vollständiger Farm-Tag spielen lässt.
+**Done when:**
+- the server tests pass against the Firestore emulator,
+- the service runs in Google Cloud and is deployed automatically from the main branch,
+- an account can be created and a complete farm day can be played through the API.
 
-### Etappe 4: Spielbare Web-App
+### Stage 4: Playable web app
 
-Roadmap-Meilenstein „Die erste spielbare Farm". Voraussetzung: Etappe 3.
+Roadmap milestone "The first playable farm". Prerequisite: stage 3.
 
-**Umfang:**
-- `apps/web` mit Platzhalter-Grafik
-- Registrierung mit Farm-Auswahl, Passwort-Anzeige und Farm-Brief; Anmeldung; Einstellungen
-- alle Abläufe: drei Sessions, Ereignis-Karten, Level-Aufstieg, Ferienwiese, Album, Challenges
-- beide Sprachen, umschaltbar (5.6)
-- Fehlerfälle auf Seite der Web-App, Ladebildschirm (7)
-- Zugänglichkeit: Schaltflächen, Tastatur, reduzierte Bewegung (4.4)
+**Scope:**
+- `apps/web` with placeholder graphics
+- sign-up with farm choice, password display and farm letter; sign-in; settings
+- all flows: three sessions, event cards, level-up, holiday meadow, album, challenges
+- both languages, switchable (5.6)
+- error cases on the web app side, loading screen (7)
+- accessibility: buttons, keyboard, reduced motion (4.4)
 
-**Fertig, wenn:**
-- die Browser-Durchläufe in beiden Sprachen bestehen,
-- ein Mensch auf Handy und Desktop mehrere Tage am Stück spielen kann, ohne an eine Lücke zu stoßen.
+**Done when:**
+- the browser runs pass in both languages,
+- a human can play for several days in a row on phone and desktop without running into a gap.
 
-### Etappe 5: Happy-Farm-Ausbau
+### Stage 5: Happy Farm build-out
 
-Roadmap-Meilenstein „Die Happy Farm blüht auf". Voraussetzung: Etappen 2 und 4.
+Roadmap milestone "The Happy Farm blossoms". Prerequisite: stages 2 and 4.
 
-**Umfang:**
-- `packages/farmgen`: Anordnung, Farbpaletten, Darstellung von Farm-Name und Hahn (4.1)
-- alle Sprites: 8 Rassen, Hahn, Bausteine, etwa 40 Farm-Details
-- Verhalten der Hühner nach Eigenheit, Antipp-Reaktionen, Entdeckungen (4.3)
-- Tageszeiten und Wetter im Bild
-- Animationen für Aufgaben, Ereignisse, Level-Aufstieg und Aufblühen
+**Scope:**
+- `packages/farmgen`: layout, color palettes, rendering of farm name and rooster (4.1)
+- all sprites: 8 breeds, rooster, building blocks, about 40 farm details
+- behavior of the chickens by quirk, tap reactions, discoveries (4.3)
+- times of day and weather in the picture
+- animations for tasks, events, level-up and blossoming
 
-**Fertig, wenn:**
-- gleiche Zufallszahl dieselbe Farm ergibt und tausend Zufallsfarmen fehlerfrei erzeugt werden,
-- jede Rasse, jede Eigenheit und jedes Detail im Bild erkennbar ist,
-- die Platzhalter-Grafik vollständig ersetzt ist.
+**Done when:**
+- the same random number produces the same farm and a thousand random farms are generated without errors,
+- every breed, every quirk and every detail is recognizable in the picture,
+- the placeholder graphics have been replaced completely.
 
-### Etappe 6: Ton und Musik
+### Stage 6: Sound and music
 
-Roadmap-Meilenstein „Ton und Musik". Voraussetzung: Etappe 5. Mit dieser Etappe ist die erste runde Fassung fertig.
+Roadmap milestone "Sound and music". Prerequisite: stage 5. With this stage the first rounded version is done.
 
-**Umfang:**
-- Klangerzeugung im Browser für Notenfolgen und Klangbeschreibungen (4.5)
-- Format für Ton im Paket, Prüfung durch das Prüfprogramm (5.1, 5.3)
-- drei Musikstücke für Morgen, Mittag und Abend mit Überblendung
-- Geräusche für Hühner, Hahn, alle Routine-Aufgaben, Umgebung und Signale
-- Regler für Musik und Geräusche, Speicherung pro Gerät, Pause im Hintergrund
+**Scope:**
+- sound generation in the browser for note sequences and sound descriptions (4.5)
+- format for sound in the pack, checking by the validator (5.1, 5.3)
+- three pieces of music for morning, midday and evening with crossfading
+- sounds for chickens, rooster, all routine tasks, ambience and signals
+- controls for music and sounds, storage per device, pause in the background
 
-**Fertig, wenn:**
-- jede Aufgabe, jedes Ereignis und jeder Level-Aufstieg hörbar ist,
-- das Spiel mit abgeschaltetem Ton unverändert spielbar ist,
-- eine Entscheidung zum Klang vorliegt: weiter so, nachschärfen oder aufgenommene Stücke einplanen.
+**Done when:**
+- every task, every event and every level-up is audible,
+- the game is playable unchanged with sound switched off,
+- a decision on the sound has been made: carry on, sharpen, or plan for recorded pieces.
 
-### Etappe 7: Erstes Themen-Paket
+### Stage 7: First theme pack
 
-Roadmap-Meilenstein „Das erste Themen-Paket". Voraussetzung: Etappe 6.
+Roadmap milestone "The first theme pack". Prerequisite: stage 6.
 
-**Umfang:**
-- ein kleines Paket: eine bis zwei Rassen, etwa fünf Ereignisse, eine bis drei Challenges, einige Farm-Details, Texte in beiden Sprachen
-- Aktivierung zum Datum und Postkarte vom Hahn (5.4)
-- kurze Anleitung „So entsteht ein Paket" im Repository
+**Scope:**
+- a small pack: one or two breeds, about five events, one to three challenges, a few farm details, texts in both languages
+- activation on the date and postcard from the rooster (5.4)
+- a short guide "How a pack is made" in the repository
 
-**Fertig, wenn:**
-- das Paket nur aus Inhaltsdateien besteht,
-- das Prüfprogramm es annimmt,
-- bestehende Spielstände es nach der Aktivierung ohne Umwandlung erhalten.
+**Done when:**
+- the pack consists only of content files,
+- the validator accepts it,
+- existing game states receive it after activation without conversion.
 
-## 10. Nicht in der ersten Fassung
+## 10. Not in the first version
 
-- Jahreszeiten
-- Passwort zurücksetzen
-- Weitere Sprachen und Schriften mit anderer Schreibrichtung
-- Kostenpflichtige Pakete
-- Erinnerungs-Benachrichtigungen
-- Andere Spieler, Ranglisten, Besuche fremder Farmen
-- Bauen, Dekorieren oder Umstellen durch den Spieler
+- seasons
+- password reset
+- further languages and scripts with a different writing direction
+- paid packs
+- reminder notifications
+- other players, leaderboards, visits to other farms
+- building, decorating or rearranging by the player
 
-## 11. Entscheidungen
+## 11. Decisions
 
-| Thema | Entscheidung | Grund |
+| Topic | Decision | Reason |
 |---|---|---|
-| Rundentakt | Sessions schalten nach Ortszeit frei, bleiben bis Tagesende nachholbar | Tagesrhythmus ohne Strafe für den Alltag |
-| Session | Routine ohne Mangel plus höchstens eine Entscheidung | entspannt, aber nie reines Abklicken |
-| Zahlen | Laune und Eier, kein Shop | einfache Statistiken, nichts kann „pleitegehen" |
-| Level-Lohn | Rassen, Herdenplätze, Aufblühen | Fortschritt ohne Bauen |
-| Hühner | Individuen mit Namen und Charakter | Bindung und Detailfreude |
-| Verluste | nie dauerhaft | Feel-Good |
-| Volle Herde | Tausch mit der Ferienwiese | kleine Herde, endlose Sammlung |
-| Abwesenheit | sanftes Absinken mit Boden | spürbar, nie bestrafend |
-| Pakete | kostenlos, dauerhaft, reine Inhalte | kein Bezahlsystem, kein Verpassensdruck |
-| Spielstand | Konto und Server von Anfang an | geräteübergreifend, verlässliche Serverzeit |
-| Anmeldung | Nutzername und einmal angezeigtes generiertes Passwort, kein Zurücksetzen | keine E-Mail-Adresse nötig |
-| Sprachen | Deutsch und Englisch | selbst prüfbar, erweiterbar |
-| Darstellung | Pixel-Art-Diorama auf einem Bildschirm | funktioniert auf Handy und Desktop |
-| Grafik | im Projekt erzeugt, einzeln austauschbar | keine Lizenzfragen, ideal für Zufallsfarmen |
-| Ton und Musik | Teil der ersten runden Fassung; im Projekt erzeugt, einzeln austauschbar | gehört zum Spielgefühl; gleicher Weg wie bei der Grafik |
-| Hosting | Google Cloud, eigenes Projekt, EU-Region | Vorgabe; Datenstandort EU |
-| Architektur | TypeScript durchgängig, Server führt die Regeln aus | Regeln nur einmal vorhanden und gut testbar |
+| Turn rhythm | Sessions unlock by local time and can be caught up until the end of the day | daily rhythm without punishing everyday life |
+| Session | routine without scarcity plus at most one decision | relaxed, but never mere clicking through |
+| Numbers | mood and eggs, no shop | simple statistics, nothing can "go broke" |
+| Level reward | breeds, flock slots, blossoming | progress without building |
+| Chickens | individuals with names and character | attachment and joy in the details |
+| Losses | never permanent | feel-good |
+| Full flock | swap with the holiday meadow | small flock, endless collection |
+| Absence | gentle decline with a floor | noticeable, never punishing |
+| Packs | free, permanent, pure content | no payment system, no fear of missing out |
+| Game state | account and server from the start | across devices, reliable server time |
+| Sign-in | username and a generated password shown once, no reset | no email address needed |
+| Languages | German and English | can be checked by ourselves, extensible |
+| Rendering | pixel-art diorama on one screen | works on phone and desktop |
+| Graphics | generated in the project, individually replaceable | no licensing questions, ideal for random farms |
+| Sound and music | part of the first rounded version; generated in the project, individually replaceable | belongs to the feel of the game; same path as for the graphics |
+| Hosting | Google Cloud, dedicated project, EU region | requirement; data location EU |
+| Architecture | TypeScript throughout, the server runs the rules | rules exist only once and are easy to test |
