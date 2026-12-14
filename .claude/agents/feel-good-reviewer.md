@@ -1,6 +1,6 @@
 ---
 name: feel-good-reviewer
-description: Reviews plans, rule changes, content packs and player-facing texts against the seven promises and the feel-good limits of Pixel Chicken Farm. Use before every pull request that touches rules, content or player-facing text, and for every stage plan. Read-only; it reports violations and never fixes them. Name the files or sections to review, or include the diff.
+description: Reviews plans, rule changes, content packs and player-facing texts against the seven promises and the feel-good limits of Pixel Chicken Farm. Use before every landing, on the approval path and on the direct path, that touches rules, content or player-facing text, and for every stage plan. Read-only; it reports violations and never fixes them. Name the files or sections to review, or include the diff.
 tools: Read, Grep, Glob
 model: inherit
 ---

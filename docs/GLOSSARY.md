@@ -1,6 +1,6 @@
 # Glossary
 
-The binding terms of Pixel Chicken Farm. Use the English term in documents, identifiers, comments and the English language file, and the German term in the German language file. When a new domain term appears, add it here in the same pull request.
+The binding terms of Pixel Chicken Farm. Use the English term in documents, identifiers, comments and the English language file, and the German term in the German language file. When a new domain term appears, add it here in the same change.
 
 What the terms mean in detail is defined in the [design document](superpowers/specs/2026-12-02-pixel-chicken-farm-design.md); the section is given in the last column.
 
@@ -108,7 +108,12 @@ Breeds whose names differ between the languages: Silkie (Seidenhuhn), Padovana (
 |---|---|---|---|
 | milestone | Meilenstein | a step of the roadmap, described for players | Roadmap |
 | stage | Etappe | the technical implementation of a milestone | 9 |
-| slice | Abschnitt | a part of a stage that is one pull request | Harness |
+| slice | Abschnitt | a part of a stage that lands on `main` as one unit | Harness |
+| approval path | Freigabeweg | landing by a pull request that the user merges | Harness |
+| direct path | Direktweg | landing by the landing script after a green check run, without a pull request | Harness |
+| protected class | Schutzklasse | a kind of change that always takes the approval path | Harness |
+| landing script | Lande-Skript | the only way a session advances `main`; follows with stage 1 | Harness |
+| landing audit | Nachkontrolle | the check at the close of a stage that every protected change came from a pull request the user merged; follows with stage 1 | Harness |
 | rules module | Regel-Modul | `packages/rules`, pure functions | 6.1, 6.2 |
 | validator | Prüfprogramm | checks every pack against limits, texts and assets | 5.3 |
 | long-run simulation | Langzeit-Simulation | one year of play for several player types | 8 |
