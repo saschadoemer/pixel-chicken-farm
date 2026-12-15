@@ -1,96 +1,96 @@
 # Pixel Chicken Farm
 
-Ein Feel-Good-Spiel für den Browser: deine eigene kleine, bunte Hühnerfarm, drei kurze Besuche am Tag, endlos spielbar.
+A feel-good game for the browser: your own small, colorful chicken farm, three short visits a day, playable forever.
 
-> **Stand:** Die Vision und das Design stehen. Die Umsetzung hat noch nicht begonnen – siehe [Roadmap](docs/ROADMAP.md).
+> **Status:** The vision and the design are in place. Implementation has not started yet – see the [roadmap](docs/ROADMAP.md).
 
-## Die Vision
+## The vision
 
-Irgendwo zwischen Sonnenblumen und einem bunt bemalten Bus liegt eine kleine Farm, die nur dir gehört. Morgens öffnest du den Stall, mittags schaust du bei deinen Hühnern vorbei, abends rufst du sie herein. Jeder Besuch dauert ein, zwei Minuten und lässt dich mit einem Lächeln zurück.
+Somewhere between sunflowers and a brightly painted bus lies a small farm that belongs only to you. In the morning you open the coop, at midday you look in on your chickens, in the evening you call them inside. Each visit takes a minute or two and leaves you with a smile.
 
-Pixel Chicken Farm ist eine **Happy Farm**: Hippie-Charakter, kräftige Farben, Wimpelketten, Windspiele, Traumfänger an der Stalltür. Das Bild der Farm ist voller kleiner Details, die man erst nach und nach entdeckt – ein Igel, der abends vorbeischaut, ein Huhn, das im Staub badet, ein Marienkäfer auf dem Zaun. Dazu gackert es leise, der Hahn kräht zur Begrüßung, und eine ruhige Melodie begleitet den Tag.
+Pixel Chicken Farm is a **Happy Farm**: hippie character, bold colors, bunting, wind chimes, a dreamcatcher on the coop door. The picture of the farm is full of small details that you only discover bit by bit – a hedgehog that drops by in the evening, a chicken taking a dust bath, a ladybug on the fence. There is quiet clucking, the rooster crows to greet you, and a calm melody accompanies the day.
 
-Es gibt nichts zu gewinnen und nichts zu verlieren. Es gibt nur deine Farm, deine Hühner und einen Hahn, der sich freut, wenn du kommst.
+There is nothing to win and nothing to lose. There is only your farm, your chickens and a rooster who is glad when you come.
 
-## Unsere Versprechen an die Spieler
+## Our promises to the players
 
-An diesen sieben Sätzen wird jede Entscheidung im Projekt gemessen:
+Every decision in the project is measured against these seven sentences:
 
-1. **Drei Besuche am Tag reichen.** Morgen, Mittag, Abend. Mehr gibt es nicht zu tun, und das Spiel will auch nicht mehr von dir.
-2. **Nichts geht dauerhaft verloren.** Kein Huhn stirbt oder verschwindet. Kein Level, kein Detail, kein Abzeichen wird dir je wieder genommen.
-3. **Pausen sind erlaubt.** Nach einer Woche Urlaub sind deine Hühner etwas verschlafen, mehr nicht. Ein, zwei Besuche, und alles ist wie vorher.
-4. **Kein Mangel, kein Zeitdruck.** Kein Shop, keine Währung, keine ablaufenden Angebote, keine Serien, die reißen können.
-5. **Zwei Zahlen genügen.** Die Laune deiner Hühner und die Eier, die du sammelst.
-6. **Deine Farm ist deine Welt.** Keine Ranglisten, keine Nachbarn, kein Vergleich.
-7. **Das Auge spielt mit.** Jedes neue Level lässt die Farm ein Stück weiter aufblühen.
+1. **Three visits a day are enough.** Morning, midday, evening. There is nothing more to do, and the game doesn't want more from you.
+2. **Nothing is ever lost for good.** No chicken dies or disappears. No level, no detail, no badge is ever taken away from you.
+3. **Breaks are allowed.** After a week's vacation your chickens are a little sleepy, nothing more. A visit or two, and everything is as it was.
+4. **No scarcity, no time pressure.** No shop, no currency, no expiring offers, no streaks that can break.
+5. **Two numbers are enough.** The mood of your chickens and the eggs you collect.
+6. **Your farm is your world.** No leaderboards, no neighbors, no comparison.
+7. **A feast for the eyes.** Every new level makes the farm blossom a little more.
 
-## Ein Tag auf der Farm
+## A day on the farm
 
-Der Farm-Tag richtet sich nach deiner Uhrzeit. Verpasste Besuche holst du am selben Tag einfach nach.
+The farm day follows your local time. Visits you missed can simply be caught up on the same day.
 
-| Besuch | Ab | Was du tust |
+| Visit | From | What you do |
 |---|---|---|
-| Morgen | 5 Uhr | Stall öffnen, füttern, Eier sammeln |
-| Mittag | 11 Uhr | Wasser auffüllen, ein Huhn besuchen, Eier sammeln |
-| Abend | 17 Uhr | Eier sammeln, Hühner hereinrufen, Stall schließen |
+| Morning | 5 a.m. | Open the coop, feed, collect eggs |
+| Midday | 11 a.m. | Refill the water, visit a chicken, collect eggs |
+| Evening | 5 p.m. | Collect eggs, call the chickens in, close the coop |
 
-Zur Routine kommt ab und zu ein **Ereignis**: ein Regenbogen über dem Stall, ein Wanderzirkus am Zaun – oder Fuchsspuren, vor denen der Hahn dich rechtzeitig warnt. Jedes Ereignis stellt dich vor eine kleine Entscheidung mit zwei Antworten, von denen keine falsch ist. Auch Fuchs, Kojote, Hitze und Tornado bleiben mild: Schlimmstenfalls versteckt sich ein Huhn für einen Tag oder ein paar Eier fehlen im Nest.
+Now and then the routine is joined by an **event**: a rainbow over the coop, a traveling circus at the fence – or fox tracks that the rooster warns you about in good time. Every event puts a small decision in front of you with two answers, neither of which is wrong. Fox, coyote, heat and tornado stay mild as well: at worst a chicken hides for a day or a few eggs are missing from the nest.
 
-## Die Hühner
+## The chickens
 
-Jedes Huhn ist ein Individuum. Es hat
+Every chicken is an individual. It has
 
-- einen **Namen**, den du ihm gibst,
-- eine **Rasse** mit eigenem Aussehen und eigener Eierfarbe – vom Sussex über das flauschige Seidenhuhn bis zum Araucana mit grünblauen Eiern,
-- eine **Eigenheit** wie verschlafen, mutig, verfressen oder verträumt, die man an seinem Verhalten erkennt,
-- eine **Laune** von mürrisch bis selig,
-- eine **Geschichte**, die im Album nachzulesen ist.
+- a **name** that you give it,
+- a **breed** with its own look and its own egg color – from the Sussex to the fluffy Silkie to the Araucana with its green-blue eggs,
+- a **quirk** such as sleepy, brave, greedy or dreamy, which shows in its behavior,
+- a **mood** from grumpy to blissful,
+- a **story** that you can read in the album.
 
-Gut gelaunte Hühner legen mehr Eier. Mehr musst du über das Spielsystem nicht wissen.
+Chickens in a good mood lay more eggs. That is all you need to know about the game system.
 
-## Die Farm
+## The farm
 
-Jede Farm wird beim Start **per Zufall erzeugt**: Wo Stall, Teich, Gemüsebeet und der bunte Bus stehen, welche Farben sie tragen, wie die Farm heißt und welcher Hahn dort wohnt. Keine zwei Farmen sind gleich.
+Every farm is **generated at random** when you start: where the coop, the pond, the vegetable patch and the colorful bus stand, which colors they wear, what the farm is called and which rooster lives there. No two farms are alike.
 
-Umbauen kannst du sie nicht. Sie verändert sich auf zwei Wegen: durch die **Hühner, die du auswählst**, und dadurch, dass sie mit jedem Level **von selbst aufblüht** – hier eine Hängematte, dort ein paar Lampions.
+You cannot rebuild it. It changes in two ways: through the **chickens you choose**, and by **blossoming on its own** with every level – a hammock here, a few paper lanterns there.
 
-## Wachsen ohne Ende
+## Growing without end
 
-- **Level:** Gesammelte Eier füllen den Level-Balken. Bei jedem Aufstieg wählst du eines von drei neuen Hühnern, und die Farm bekommt ein neues Detail.
-- **Rassen:** Mit den Leveln kommen nach und nach neue Rassen in die Auswahl.
-- **Ferienwiese:** Die Herde auf der Farm bleibt überschaubar, höchstens zwölf Hühner. Alle anderen machen Urlaub auf der Ferienwiese und lassen sich jederzeit zurücktauschen. So wächst deine Sammlung endlos.
-- **Challenges:** Kleine freiwillige Ziele ohne Frist, etwa „Erlebe drei Regenbogen". Als Lohn gibt es ein Abzeichen und ein besonderes Farm-Detail.
-- **Themen-Pakete:** Regelmäßig kommen kostenlose Pakete mit neuen Rassen, Ereignissen, Details und Challenges dazu. Sie bleiben für immer; niemand verpasst etwas.
+- **Levels:** Collected eggs fill the level bar. At every level-up you choose one of three new chickens, and the farm gains a new detail.
+- **Breeds:** New breeds join the selection little by little as you level up.
+- **Holiday meadow:** The flock on the farm stays manageable, twelve chickens at most. All the others are on vacation on the holiday meadow and can be swapped back at any time. That way your collection grows without end.
+- **Challenges:** Small voluntary goals without a deadline, such as "Experience three rainbows". The reward is a badge and a special farm detail.
+- **Theme packs:** Free packs with new breeds, events, details and challenges arrive regularly. They stay forever; nobody misses anything.
 
-## Für Spieler in aller Welt
+## For players all over the world
 
-Das Spiel startet auf Deutsch und Englisch und ist so gebaut, dass jede weitere Sprache nur eine Übersetzung ist. Der Farm-Tag folgt der Ortszeit jedes Spielers.
+The game launches in German and English and is built so that every further language is only a translation. The farm day follows each player's local time.
 
-Zum Spielen braucht es nur einen Nutzernamen. Das Passwort erzeugt das Spiel selbst und zeigt es einmal an; eine E-Mail-Adresse wird nicht verlangt.
+All you need to play is a username. The game generates the password itself and shows it once; no email address is required.
 
-## Was das Spiel bewusst nicht ist
+## What the game deliberately is not
 
-- kein Aufbauspiel – es wird nichts gebaut, gekauft oder umgestellt
-- kein Wirtschaftsspiel – es gibt keine Währung und keinen Handel
-- kein Wettbewerb – es gibt keine anderen Spieler
-- kein Zeitfresser – nach drei Besuchen ist der Tag getan
+- not a building game – nothing is built, bought or rearranged
+- not an economy game – there is no currency and no trading
+- not a competition – there are no other players
+- not a time sink – after three visits the day is done
 
-## Technik in Kürze
+## Technology in brief
 
-| Bereich | Entscheidung |
+| Area | Decision |
 |---|---|
-| Sprache | TypeScript, durchgängig |
-| Spielregeln | eigenes, reines Modul; der Server führt es verbindlich aus |
-| Darstellung | Pixel-Art-Diorama auf Canvas, Texte und Bedienung als HTML |
-| Grafik | im Projekt als Pixel-Daten erzeugt, einzeln austauschbar |
-| Ton und Musik | im Projekt erzeugt und im Browser gespielt, einzeln austauschbar |
-| Inhalte | Rassen, Ereignisse, Details und Texte als Datenpakete |
-| Server | ein Dienst auf Google Cloud Run |
-| Daten | Firestore, EU-Region |
+| Language | TypeScript throughout |
+| Game rules | a separate, pure module; the server runs it authoritatively |
+| Rendering | pixel-art diorama on canvas, texts and controls as HTML |
+| Graphics | generated in the project as pixel data, individually replaceable |
+| Sound and music | generated in the project and played in the browser, individually replaceable |
+| Content | breeds, events, details and texts as data packs |
+| Server | one service on Google Cloud Run |
+| Data | Firestore, EU region |
 
-Ein Prüfprogramm stellt sicher, dass kein Paket die Feel-Good-Versprechen bricht: Ereignisse, die zu hart wären, werden gar nicht erst angenommen.
+A validator makes sure that no pack breaks the feel-good promises: events that would be too harsh are not accepted in the first place.
 
-## Dokumente
+## Documents
 
-- [Roadmap](docs/ROADMAP.md) – was geplant ist: sieben Meilensteine vom Regelwerk bis zum ersten Themen-Paket
-- [Design-Dokument](docs/superpowers/specs/2026-12-02-pixel-chicken-farm-design.md) – Regeln, Inhalte, Architektur, Tests und technische Etappen im Einzelnen
+- [Roadmap](docs/ROADMAP.md) – what is planned: seven milestones from the rule set to the first theme pack
+- [Design document](docs/superpowers/specs/2026-12-02-pixel-chicken-farm-design.md) – rules, content, architecture, tests and technical stages in detail

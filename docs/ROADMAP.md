@@ -1,141 +1,141 @@
 # Roadmap
 
-Stand: 2026-12-02
+As of: 2026-12-02
 
-Diese Roadmap zeigt, was für Pixel Chicken Farm geplant ist und in welcher Reihenfolge es kommt. Sie nennt bewusst keine Termine: Jeder Meilenstein ist fertig, wenn er sich gut anfühlt.
+This roadmap shows what is planned for Pixel Chicken Farm and in which order it arrives. It deliberately names no dates: every milestone is done when it feels good.
 
-Worum es im Spiel geht, steht in der [README](../README.md).
+What the game is about is described in the [README](../README.md).
 
-## Überblick
+## Overview
 
-| Meilenstein | Was du davon hast | Stand |
+| Milestone | What you get out of it | Status |
 |---|---|---|
-| 1. Die Spielregeln stehen | Eine Farm, die sich fair und freundlich anfühlt | geplant |
-| 2. Ein erster Blick auf die Farm | Das erste Bild der Happy Farm | geplant |
-| 3. Deine Farm gehört dir | Eigene Farm, eigener Zugang, auf jedem Gerät | geplant |
-| 4. Die erste spielbare Farm | Drei Besuche am Tag, im Browser spielbar | geplant |
-| 5. Die Happy Farm blüht auf | Die Farm in voller Pracht | geplant |
-| 6. Ton und Musik | Die Farm bekommt ihre Stimme | geplant |
-| 7. Das erste Themen-Paket | Neue Hühner, Ereignisse und Challenges | geplant |
+| 1. The rules of the game are set | A farm that feels fair and friendly | planned |
+| 2. A first look at the farm | The first picture of the Happy Farm | planned |
+| 3. Your farm is yours | Your own farm, your own access, on every device | planned |
+| 4. The first playable farm | Three visits a day, playable in the browser | planned |
+| 5. The Happy Farm blossoms | The farm in all its glory | planned |
+| 6. Sound and music | The farm finds its voice | planned |
+| 7. The first theme pack | New chickens, events and challenges | planned |
 
-Mit Meilenstein 6 ist das Spiel als rundes Paket fertig. Ab Meilenstein 7 wächst es über Themen-Pakete weiter.
+With milestone 6 the game is complete as a rounded package. From milestone 7 on it keeps growing through theme packs.
 
-## 1. Die Spielregeln stehen
+## 1. The rules of the game are set
 
-Alles, was den Alltag auf der Farm ausmacht, wird festgelegt und ausbalanciert, noch ganz ohne Bild.
+Everything that makes up everyday life on the farm is defined and balanced, still entirely without a picture.
 
-**Was entsteht:**
-- der Tagesablauf mit Morgen, Mittag und Abend und ihren Aufgaben
-- die Laune der Hühner und wie sie auf gute Pflege reagiert
-- Eier, Nest und der Weg von Level zu Level
-- Ereignisse von Regenbogen bis Fuchs, immer mit Vorwarnung und zwei freundlichen Antworten
-- die ersten 8 Rassen, 10 Eigenheiten und etwa 15 Challenges
-- die Ferienwiese für alle Hühner, die gerade nicht auf der Farm leben
-- alle Texte auf Deutsch und Englisch
+**What gets built:**
+- the daily routine with morning, midday and evening and their tasks
+- the mood of the chickens and how it responds to good care
+- eggs, nest and the path from level to level
+- events from rainbow to fox, always with advance warning and two friendly answers
+- the first 8 breeds, 10 quirks and about 15 challenges
+- the holiday meadow for all chickens that are not living on the farm right now
+- all texts in German and English
 
-**Geschafft, wenn** ein ganzes Farm-Jahr im Zeitraffer durchgespielt ist – einmal für fleißige Spieler, einmal für Wochenend-Spieler, einmal mit zwei Wochen Urlaub – und dabei jedes unserer Versprechen hält: Kein Huhn geht verloren, Pausen kosten nur ein wenig Laune, und nach zwei Besuchen ist alles wieder gut.
+**Done when** a whole farm year has been played through in fast-forward – once for diligent players, once for weekend players, once with two weeks of vacation – and every one of our promises holds throughout: no chicken is lost, breaks cost only a little mood, and after two visits everything is fine again.
 
-## 2. Ein erster Blick auf die Farm
+## 2. A first look at the farm
 
-Ein Probebild zeigt, wie die Happy Farm aussehen wird.
+A sample picture shows what the Happy Farm will look like.
 
-**Was entsteht:**
-- eine kleine Szene mit Stall, Zaun, Baum und buntem Bus
-- der Hahn und zwei Hühner verschiedener Rassen, die picken, laufen und blinzeln
-- einige liebevolle Details wie Wimpelkette und Windspiel
-- die Farm am Morgen und am Abend
+**What gets built:**
+- a small scene with coop, fence, tree and colorful bus
+- the rooster and two chickens of different breeds that peck, walk and blink
+- a few loving details such as bunting and a wind chime
+- the farm in the morning and in the evening
 
-**Geschafft, wenn** das Bild auf Handy und großem Bildschirm gut aussieht und klar ist, ob der Stil so bleibt oder nachgeschärft wird.
+**Done when** the picture looks good on a phone and on a large screen and it is clear whether the style stays as it is or gets sharpened.
 
-## 3. Deine Farm gehört dir
+## 3. Your farm is yours
 
-Jeder Spieler bekommt seine eigene Farm und einen eigenen Zugang.
+Every player gets their own farm and their own access.
 
-**Was entsteht:**
-- Anmeldung nur mit Nutzernamen; das Passwort erzeugt das Spiel und zeigt es einmal an
-- eine zufällig erzeugte Farm für jeden Spieler – wer mag, schaut sich bis zu drei andere an, bevor er sich entscheidet
-- der Spielstand ist sicher gespeichert und auf jedem Gerät derselbe
-- ein „Farm-Brief" zum Aufbewahren der Zugangsdaten
-- die Möglichkeit, Farm und Konto jederzeit vollständig zu löschen
+**What gets built:**
+- sign-up with a username only; the game generates the password and shows it once
+- a randomly generated farm for every player – those who like can look at up to three others before deciding
+- the game state is stored safely and is the same on every device
+- a "farm letter" for keeping the access details
+- the option to delete farm and account completely at any time
 
-**Geschafft, wenn** sich eine Farm anlegen lässt und ihr Tag verlässlich nach der Uhrzeit ihres Spielers läuft, egal wo auf der Welt.
+**Done when** a farm can be created and its day runs reliably by its player's clock, wherever in the world.
 
-## 4. Die erste spielbare Farm
+## 4. The first playable farm
 
-Das ganze Spiel ist im Browser spielbar, noch in schlichter Optik.
+The whole game is playable in the browser, still with plain visuals.
 
-**Was entsteht:**
-- die drei Besuche am Tag mit allen Aufgaben
-- Ereignis-Karten mit ihren Entscheidungen
-- Level-Aufstieg mit der Auswahl aus drei Hühnern
-- Hühner benennen, besuchen und mit der Ferienwiese tauschen
-- das Album mit allen Hühnern, Rassen und Abzeichen
-- Challenges zum Auswählen
-- Deutsch und Englisch, jederzeit umschaltbar
-- Bedienung per Fingertipp, Maus oder Tastatur
+**What gets built:**
+- the three visits a day with all their tasks
+- event cards with their decisions
+- level-up with the choice of three chickens
+- naming chickens, visiting them and swapping them with the holiday meadow
+- the album with all chickens, breeds and badges
+- challenges to choose from
+- German and English, switchable at any time
+- controls by tap, mouse or keyboard
 
-**Geschafft, wenn** man auf Handy und großem Bildschirm mehrere Tage am Stück spielen kann, ohne an eine Lücke zu stoßen.
+**Done when** you can play for several days in a row on a phone and on a large screen without running into a gap.
 
-## 5. Die Happy Farm blüht auf
+## 5. The Happy Farm blossoms
 
-Die Farm bekommt ihr endgültiges Aussehen.
+The farm gets its final look.
 
-**Was entsteht:**
-- jede Farm sieht anders aus: eigene Anordnung, eigene Farben, eigener Name, eigener Hahn
-- alle Rassen sind auf einen Blick zu unterscheiden
-- Hühner zeigen ihre Eigenheit: Das verschlafene döst, das mutige stellt sich vor die anderen
-- etwa 40 Farm-Details, die mit jedem Level dazukommen
-- Tageszeiten und Wetter tauchen die Farm in wechselndes Licht
-- kleine Entdeckungen wie der Igel am Abend
-- Animationen für jede Aufgabe, jedes Ereignis und jeden Level-Aufstieg
+**What gets built:**
+- every farm looks different: its own layout, its own colors, its own name, its own rooster
+- all breeds can be told apart at a glance
+- chickens show their quirk: the sleepy one dozes, the brave one stands in front of the others
+- about 40 farm details that are added with every level
+- times of day and weather bathe the farm in changing light
+- small discoveries such as the hedgehog in the evening
+- animations for every task, every event and every level-up
 
-**Geschafft, wenn** die schlichte Optik vollständig ersetzt ist und die Farm aussieht wie in der Vision beschrieben.
+**Done when** the plain visuals have been replaced completely and the farm looks as described in the vision.
 
-## 6. Ton und Musik
+## 6. Sound and music
 
-Die Farm bekommt ihre Stimme. Damit ist das Spiel ein rundes Paket.
+The farm finds its voice. With that, the game is a rounded package.
 
-**Was entsteht:**
-- ruhige, fröhliche Musik mit eigener Stimmung für Morgen, Mittag und Abend
-- die Hühner gackern, der Hahn kräht zur Begrüßung
-- Geräusche für jede Aufgabe: die Stalltür, das Futter, das Ei im Korb
-- Umgebung: Vogelgezwitscher am Morgen, Grillen am Abend, Regen und Wind je nach Wetter
-- kleine Melodien für Ereignisse und Level-Aufstieg
-- Musik und Geräusche sind getrennt regelbar und abschaltbar
+**What gets built:**
+- calm, cheerful music with its own atmosphere for morning, midday and evening
+- the chickens cluck, the rooster crows in greeting
+- sounds for every task: the coop door, the feed, the egg in the basket
+- ambience: birdsong in the morning, crickets in the evening, rain and wind depending on the weather
+- short melodies for events and level-ups
+- music and sounds can be adjusted and switched off separately
 
-**Geschafft, wenn** die Farm mit Ton lebendiger wirkt und ohne Ton genauso gut spielbar bleibt.
+**Done when** the farm feels more alive with sound and remains just as playable without it.
 
-## 7. Das erste Themen-Paket
+## 7. The first theme pack
 
-Das erste Paket mit neuen Inhalten erscheint – kostenlos und für alle.
+The first pack with new content is released – free and for everyone.
 
-**Was entsteht:**
-- eine bis zwei neue Rassen
-- etwa fünf neue Ereignisse
-- eine bis drei neue Challenges mit Abzeichen
-- neue Farm-Details
-- eine Postkarte vom Hahn, die das Paket ankündigt
+**What gets built:**
+- one or two new breeds
+- about five new events
+- one to three new challenges with badges
+- new farm details
+- a postcard from the rooster announcing the pack
 
-**Geschafft, wenn** das Paket bei allen Spielern ankommt, ohne dass sich an ihrer Farm etwas anderes ändert. Pakete bleiben für immer; niemand verpasst etwas.
+**Done when** the pack reaches all players without anything else about their farm changing. Packs stay forever; nobody misses anything.
 
-## Vor dem öffentlichen Start
+## Before the public launch
 
-Bevor die ersten fremden Spieler eingeladen werden:
+Before the first outside players are invited:
 
-- Datenschutz und rechtliche Angaben sind von einer fachkundigen Person geprüft
-- das Spiel ist unter einer eigenen Internet-Adresse erreichbar
+- data protection and legal notices have been reviewed by a qualified person
+- the game can be reached at its own web address
 
-## Ideen für danach
+## Ideas for afterwards
 
-Noch nicht eingeplant, in loser Reihenfolge:
+Not scheduled yet, in no particular order:
 
-- weitere Themen-Pakete in regelmäßigen Abständen
-- Jahreszeiten, die die Farm verändern
-- weitere Sprachen
-- Passwort zurücksetzen
-- freundliche Erinnerungen an den nächsten Besuch, wenn gewünscht
-- handgezeichnete Grafiken für einzelne Hühner und Details
+- further theme packs at regular intervals
+- seasons that change the farm
+- more languages
+- password reset
+- friendly reminders of the next visit, if wanted
+- hand-drawn graphics for individual chickens and details
 
 ---
 
-Für technisch Interessierte: Wie die Meilensteine umgesetzt werden, steht im [Design-Dokument](superpowers/specs/2026-12-02-pixel-chicken-farm-design.md), Abschnitt 9.
+For the technically curious: how the milestones are implemented is described in the [design document](superpowers/specs/2026-12-02-pixel-chicken-farm-design.md), section 9.
