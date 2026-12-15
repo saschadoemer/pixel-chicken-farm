@@ -74,6 +74,7 @@ Breeds whose names differ between the languages: Silkie (Seidenhuhn), Padovana (
 | hardship | Belastung | the kind of event that costs a little | 2.7 |
 | theme | Thema | rain, heat, wind or predator; what a hardship is about | 2.7 |
 | advance warning | Vorwarnung | the rooster announces a hardship one session ahead | 2.7 |
+| day of rest | Ruhetag | a farm day on which no hardship begins; after an absence the rest lasts until two sessions are completed | 2.7 |
 | mild default | milder Standard | the answer that applies when the player does not answer | 2.7 |
 | event deck | Ereignis-Stapel | all events an occurrence is drawn from | 2.7 |
 | effect | Wirkung | mood, eggs, hiding or moment | 5.2 |
@@ -82,6 +83,7 @@ Breeds whose names differ between the languages: Silkie (Seidenhuhn), Padovana (
 | found egg | Fund-Ei | the egg an adventurous chicken brings back | 3.3 |
 | discovery | Entdeckung | a rare moment in the picture without game effect | 4.3 |
 | challenge | Challenge | a small voluntary goal without a deadline | 5.5 |
+| goal type | Zielart | the kinds of goal a challenge can use | 5.5 |
 | badge | Abzeichen | the reward for a challenge | 5.5 |
 | content pack | Inhaltspaket | a folder of content, graphics, sound and texts | 5.1 |
 | theme pack | Themen-Paket | a content pack released after the base game | 5.4 |
@@ -115,7 +117,7 @@ Breeds whose names differ between the languages: Silkie (Seidenhuhn), Padovana (
 | landing script | Lande-Skript | the only way a session advances `main`; follows with stage 1 | Harness |
 | landing audit | Nachkontrolle | the check at the close of a stage that every protected change came from a pull request the user merged; follows with stage 1 | Harness |
 | rules module | Regel-Modul | `packages/rules`, pure functions | 6.1, 6.2 |
-| validator | Prüfprogramm | checks every pack against limits, texts and assets | 5.3 |
+| validator | Prüfprogramm | checks every pack against limits, texts and assets; the format check of the content building block and the limit check of the rules module together | 5.3 |
 | long-run simulation | Langzeit-Simulation | one year of play for several player types | 8 |
 | look probe | Look-Probe | the early experiment on the visual style | 9 |
 | happening | Happening | what the rules report so the web app can animate it | 6.2 |

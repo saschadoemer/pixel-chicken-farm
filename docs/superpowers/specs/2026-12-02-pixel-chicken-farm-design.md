@@ -4,6 +4,8 @@ As of: 2026-12-02 · Status: draft for review
 
 This document describes what is being built and why. The vision in short form is in the [README](../../../README.md), the player-facing outlook in the [roadmap](../../ROADMAP.md). How the roadmap's milestones are implemented technically is described in section 9.
 
+Revised on 2026-12-15: clarifications from the read-in for stage 1 in sections 2, 3, 4.2, 5, 6 and 9; the reasons are in section 11.
+
 All numeric values in section 2 are starting values. They are checked with the long-run simulation in stage 1 and adjusted if necessary; the feel-good limits from section 5.3, by contrast, are fixed.
 
 ## 1. Goal and guardrails
@@ -34,6 +36,10 @@ A farm day begins at 5:00 a.m. in the player's local time and ends at 4:59 a.m. 
 
 Unlocked sessions are played in their order. Whoever only arrives at 8 p.m. plays morning, midday and evening one after the other. A session counts as completed when its three routine tasks are done and any event shown has been answered. Each session can be played only once per farm day.
 
+The three routine tasks of a session are done in the order of the table in section 2.2. A tap on a later task does nothing and shows no error.
+
+A session is opened as soon as it is unlocked, the previous session of the farm day is completed and the player is present. Its event is rolled at that moment (section 2.7).
+
 ### 2.2 Routine tasks
 
 Every task is a tap on the matching spot in the picture and is acknowledged with a small animation. All tasks can always be completed; there is no supply that could run out.
@@ -62,6 +68,8 @@ Rules:
 - **Visit at midday:** The visited chicken rises by one step, up to "blissful".
 - **New farm day:** "blissful" falls back to "cheerful", "grumpy" rises to "okay". Both extremes therefore last one day at most.
 - **Missed farm day** (not a single task completed): Every chicken drops by one step, but never below "okay".
+- **One step at most:** The two rules above do not add up. After a missed farm day only the drop applies: "blissful" becomes "cheerful", "grumpy" becomes "okay". No chicken loses more than one step at a change of day.
+- **First farm day:** The farm day on which a farm is created never counts as missed.
 - **Events:** can raise or lower the mood by one step. Only an event can make a chicken "grumpy".
 
 A new chicken moves in "content", one fetched back from the holiday meadow "okay".
@@ -98,27 +106,27 @@ An open choice never expires. Several level-ups at once are worked through one a
 
 ### 2.6 Weather
 
-Every farm day has a weather: sunny, cloudy, rain, heat or wind. The server rolls it at the start of the day. The weather tints the scene and is a condition for events; it has no game effect of its own.
+Every farm day has a weather: sunny, cloudy, rain, heat or wind. The server rolls it at the start of the day. The weather tints the scene and is a condition for events; it has no game effect of its own. Starting weights: sunny 35, cloudy 25, rain 15, wind 15, heat 10.
 
 ### 2.7 Events
 
-- **Frequency:** When a session is opened, an event occurs with a probability of one third, at most one per session. Nothing is rolled for sessions on missed days.
-- **Kinds:** "pleasant" (rainbow, swarm of butterflies, traveling circus) and "hardship" (fox, coyote, heat wave, tornado). At least half of the weight in the event deck is "pleasant".
+- **Frequency:** When a session is opened (section 2.1), an event occurs with a probability of one third, at most one per session. Nothing is rolled for sessions on missed days.
+- **Kinds:** "pleasant" (rainbow, swarm of butterflies, traveling circus) and "hardship" (fox, coyote, heat wave, tornado, downpour). A pleasant event has no answer that lowers a mood, takes eggs or hides a chicken. At least half of the weight in the event deck is "pleasant"; this holds for every situation a draw is made from, that is for every weather and every session.
 - **Form:** Every event is a card with two answers. Both are fine and differ only slightly. One of the two is marked as the mild default.
 - **Theme:** Every hardship carries a theme – rain, heat, wind or predator. The special traits of breeds and quirks refer to it (sections 3.2 and 3.3).
-- **Hardships come with advance warning:** The rooster announces them in one session, the decision follows in the next session of the same farm day and counts as that session's event. Hardships therefore begin only in the morning or at midday. There is at most one per farm day.
-- **Unanswered:** If an event is not answered by the end of the farm day, or the session with the decision is no longer opened, the mild default applies.
+- **Hardships come with advance warning:** The rooster announces them in one session, the decision follows in the next session of the same farm day and counts as that session's event. Hardships therefore begin only in the morning or at midday. There is at most one per farm day. The advance warning is the event of the session in which the hardship is rolled; nothing else is rolled for that session. In the evening, and after a hardship on the same farm day, only pleasant events are drawn. There are days of rest on which no hardship begins and only pleasant events are drawn: the first farm day of a farm, a farm day that follows a missed farm day, and a farm day at whose start a hardship took effect through the mild default. After a missed farm day the rest lasts until two sessions have been completed, on whichever farm days.
+- **Unanswered:** If an event is not answered by the end of the farm day, or the session with the decision is no longer opened, the mild default applies. On a missed farm day (section 2.3) a hardship that was shown but not answered lapses without effect; a pleasant event that was shown is still resolved with its mild default.
 - **Worst outcome:** see the feel-good limits in section 5.3.
 
 ### 2.8 Absence
 
-While the player is away, the server calculates nothing. At the next visit it catches up:
+While the player is away, the server calculates nothing. At the next visit it catches up in the order of time, farm day by farm day: first the change of day with the mood rule, then the eggs of every unlocked session with the mood of that moment. Weather is rolled only for the farm day of the visit.
 
 - For every completely missed farm day the mood drops by one step, never below "okay".
 - Eggs are laid retroactively until the nest is full.
 - After three or more missed days the rooster greets the player with a warm welcome card.
 
-Starting from "okay", two completed sessions bring the flock back to "cheerful".
+Starting from "okay", two completed sessions bring the flock back to "cheerful". No hardship begins before these two sessions are completed (section 2.7), so this holds without exception, as long as no further farm day is missed in between.
 
 ## 3. Chickens
 
@@ -130,7 +138,7 @@ Starting from "okay", two completed sessions bring the flock back to "cheerful".
 | Breed | look, egg color and a small special trait |
 | Quirk | character trait with visible behavior and a small rule |
 | Mood | five steps (section 2.3) |
-| Story | move-in day, number of eggs laid, the last 30 events experienced |
+| Story | move-in day, number of eggs laid, the last 30 events experienced (every event resolved while the chicken was in the flock and not hiding) |
 
 ### 3.2 Breeds in the base game
 
@@ -161,7 +169,7 @@ All quirks have a neutral or positive effect.
 | laid-back | simply stays put in any weather | Weather events do not lower the mood |
 | happy-go-lucky | hops now and then | never becomes "grumpy" |
 | curious | inspects every new detail | triggers discoveries in the picture more often (no game effect) |
-| dreamy | watches the clouds | stays "blissful" across the change of day |
+| dreamy | watches the clouds | stays "blissful" across the change of day, but not after a missed farm day |
 | adventurous | roams along the fence | brings back a found egg at midday with 10 % |
 
 The rule types (egg chance, hiding protection, mood bonus, mood protection, found egg, purely cosmetic) are built into the rules module. Which quirk uses which rule type is defined in the content.
@@ -169,7 +177,7 @@ The rule types (egg chance, hiding protection, mood bonus, mood protection, foun
 ### 3.4 Flock, holiday meadow and album
 
 - **Flock:** the active chickens on the farm, at most as many as there are flock slots.
-- **Holiday meadow:** holds any number of chickens. They lay no eggs there and have no mood. Swapping is possible at any time and free of charge.
+- **Holiday meadow:** holds any number of chickens. They lay no eggs there and have no mood. Swapping is possible at any time and free of charge. A swap exchanges a chicken of the flock for one from the holiday meadow or moves a chicken from the holiday meadow to a free slot. The flock never shrinks, and a hiding chicken cannot be swapped. So there is always a chicken to visit.
 - **Album:** shows all chickens with their story, all discovered breeds and all badges.
 
 ### 3.5 The rooster
@@ -197,6 +205,8 @@ At the start the player may look at a different farm up to three times. With the
 ### 4.2 Blossoming
 
 Every level-up places a detail from the supply at a suitable spot chosen by the generator. The base game ships about 40 details: bunting, wind chime, dreamcatcher, painted stones, paper lanterns, hammock, birdhouse, flower beds, peace sign on the coop door, rainbow flag and more. Packs and challenges refill the supply. Once it is empty, a level-up brings only the new chicken until the next pack delivers details.
+
+Stage 1 delivers the first part of the supply as data: the ten details named here and one special detail per challenge. The rest follows in stage 5 together with the pictures.
 
 ### 4.3 Life in the picture
 
@@ -252,8 +262,8 @@ Event answers are composed from a fixed supply of effects:
 | Effect | Meaning |
 |---|---|
 | Mood | one chicken or all chickens one step up or down |
-| Eggs | up to 3 eggs into the nest or up to 3 eggs out of the nest |
-| Hiding | one chicken hides for at most three sessions |
+| Eggs | up to 3 eggs into the nest, as far as it has room, or up to 3 eggs out of the nest, as far as there are any |
+| Hiding | one chicken hides for at most three sessions; the sessions of the calendar count, played or not |
 | Moment | a small scene in the picture without game effect |
 
 A new event needs no code. Only a new kind of effect would need an extension of the rules module.
@@ -268,6 +278,12 @@ These limits live in one place in the rules module. The validator rejects every 
 - No event removes chickens, levels, details or badges.
 - The weight of the pleasant events in the deck is at least 50 %.
 
+How the limits are read:
+
+- **Hiding:** The three sessions are sessions of the calendar. They pass whether the player plays or not, so a chicken is back after one farm day at the latest.
+- **Pleasant share:** The 50 % hold for every situation a draw is made from, that is for every weather and every session, and they are checked for every pack on its own. What counts as pleasant is fixed in section 2.7. At runtime the rules module caps the share of hardships in a draw at one half.
+- **Where the check lives:** The check of a pack against the limits is part of the rules module and sits next to the limits. The validator of the content building block checks format, text keys and references. The validator command runs both, and a pack passes only if both accept it. The limits cannot be set anywhere.
+
 The validator also checks that every text key is present in all languages and that every referenced graphic and every referenced sound exists.
 
 ### 5.4 Delivery of packs
@@ -278,7 +294,8 @@ A pack is provided with a release of the game and becomes active for all players
 
 Challenges are small voluntary goals spanning several days, for example "Collect 30 eggs", "Experience three rainbows" or "Have five chickens blissful at the same time".
 
-- **One at a time:** Exactly one challenge is active at any time. When it is completed, the player chooses the next one from two suggestions.
+- **One at a time:** Exactly one challenge is active at any time. When it is completed, the player chooses the next one from two suggestions. The first challenge is chosen from two suggestions in the same way. An open choice blocks nothing.
+- **Goal types:** Goals are composed from a fixed supply of goal types in the rules module: eggs collected, events experienced, moods at the same time, sessions completed, chickens visited, breeds in the flock. No goal type counts days in a row, and no goal depends on a hardship: a player who comes irregularly rarely meets one (section 2.7). A new challenge needs no code; only a new goal type would need an extension of the rules module.
 - **No deadline:** Challenges never expire, progress is never lost.
 - **Reward:** a badge in the album and a special farm detail.
 - **One-time:** Every challenge is completed once. When all are done, the display rests until the next pack.
@@ -300,13 +317,13 @@ One repository, TypeScript throughout.
 
 | Building block | Location | Responsibility | Depends on |
 |---|---|---|---|
-| Rules | `packages/rules` | Computes the new state from state, action and point in time. Knows neither network nor database nor clock. | Content |
-| Content | `packages/content` | Packs, language files, validator | – |
+| Rules | `packages/rules` | Computes the new state from state, action and point in time. Knows neither network nor database nor clock. Defines the feel-good limits and checks packs against them. | Content |
+| Content | `packages/content` | Packs, language files, validator for format, text keys and references | – |
 | Farm generator | `packages/farmgen` | Turns random number and generator version into layout, colors and details | Content |
 | Server | `apps/server` | Account, game state, runs the rules, stores, serves the website | Rules, Content |
 | Web app | `apps/web` | Draws the diorama on canvas, shows texts and controls as HTML, plays sound and music, talks to the server | Rules, Farm generator, Content |
 
-Tools: Vite for the web app, Hono on Node for the server, Vitest for tests, Playwright for browser runs. Sound is produced through the browser's Web Audio API, without an additional library.
+Tools: npm workspaces as package manager, Biome for lint and format, Vite for the web app, Hono on Node for the server, Vitest for tests, Playwright for browser runs. Sound is produced through the browser's Web Audio API, without an additional library.
 
 ### 6.2 Interface of the rules
 
@@ -322,11 +339,13 @@ advance(state: FarmState, context: RuleContext): RuleResult
 // Performs an action of the player.
 apply(state: FarmState, action: Action, context: RuleContext): RuleResult
 
-type RuleContext = { now: Date; timeZone: string; content: Content }
+type RuleContext = { now: Date; timeZone: string; language: string; content: Content }
 type RuleResult = { state: FarmState; happenings: Happening[] }
 ```
 
 The state of the random number generator is part of `FarmState`. Identical inputs therefore always produce identical outputs. `happenings` describes what happened (egg laid, mood risen, event appeared) so that the web app can animate it.
+
+`language` is the game language of the account. The rules module needs it for one thing only: to take name suggestions from the name list of that language. A name is fixed when a chicken moves in. `apply` catches up first, exactly as `advance` does. An action that does not fit the state returns the state unchanged.
 
 Actions: open the coop, feed, collect eggs, refill the water, visit a chicken, call in, close the coop, answer an event, choose a chicken, swap chickens, rename a chicken, choose a challenge.
 
@@ -446,7 +465,7 @@ Roadmap milestone "The rules of the game are set".
 - absence and catching up (2.8)
 - chickens, quirks, flock, holiday meadow, challenges (3, 5.5)
 - pack format and validator (5.1, 5.3)
-- base game content as data: 8 breeds, 10 quirks, a first event deck, about 15 challenges, texts in German and English
+- base game content as data: 8 breeds, 10 quirks, a first event deck, about 15 challenges, the first farm details (4.2), texts in German and English
 - long-run simulation (8)
 
 **Done when:**
@@ -583,3 +602,17 @@ Roadmap milestone "The first theme pack". Prerequisite: stage 6.
 | Sound and music | part of the first rounded version; generated in the project, individually replaceable | belongs to the feel of the game; same path as for the graphics |
 | Hosting | Google Cloud, dedicated project, EU region | requirement; data location EU |
 | Architecture | TypeScript throughout, the server runs the rules | rules exist only once and are easy to test |
+| Task order | the routine tasks of a session have a fixed order (2026-12-15) | a small ritual and a coherent picture; nothing can be tapped wrong |
+| Change of day | at most one step down per change of day; "dreamy" protects only at an ordinary change of day (2026-12-15) | the gentler reading, and easy to explain |
+| Hiding | the sessions of the calendar count (2026-12-15) | back after a day at the latest, also for players who come rarely |
+| Pleasant share | at least half in every situation and in every pack; a pleasant event has no lowering effect (2026-12-15) | the limit cannot be bypassed through weather conditions or through a label |
+| Limit check | the check of packs against the limits lives in the rules module; the content validator checks format, text keys and references (2026-12-15) | content depends on nothing, and the limits cannot be set anywhere |
+| Flock | never shrinks; a swap exchanges two chickens or fills a free slot (2026-12-15) | there is always a chicken to visit |
+| Challenges | the first one is chosen from two; goals come from a fixed supply of goal types, none of which counts days in a row or depends on a hardship (2026-12-15) | same pattern as the effects; no streaks; every goal can be reached in every rhythm of play that includes all three sessions |
+| First farm day | never counts as missed (2026-12-15) | a new player does not meet the absence rule without having been away |
+| Missed day and events | on a missed farm day a hardship shown but not answered lapses; a pleasant event still takes effect (2026-12-15) | a missed day costs one mood step and nothing else, and takes nothing nice away |
+| Days of rest | no hardship begins on the first farm day, after a hardship that took effect by default, or after a missed farm day until two sessions are completed (2026-12-15) | a first visit and a return are never met with a hardship; "breaks are allowed" holds without exception |
+| Farm details in stage 1 | the ten named details plus one per challenge as data, the rest with stage 5 (2026-12-15) | names follow the pictures |
+| Rain hardship | the first event deck has a downpour (2026-12-15) | the special trait of the Sussex needs a rain event |
+| Name suggestions | the rules module receives the game language (2026-12-15) | a name is fixed when a chicken moves in |
+| Tooling | npm workspaces and Biome (2026-12-15) | no extra installation; one tool for lint and format |
