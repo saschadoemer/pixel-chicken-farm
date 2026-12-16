@@ -1333,7 +1333,7 @@ export function decide(input: LandingInput): Refusal[];   // empty means: may la
 - `decide.test.ts`: a free change with a green check on top of `main` and the direct path on → no refusal; each single fault gives exactly its refusal: path off, not on top of `main`, dirty worktree, check pending, check failed, check missing, protected path, plan change, changed test; several faults are all reported; the configuration of the branch is never read (the input has only the one from `main`).
 - `audit` classification: a list of hand-made commits gives the expected rows and exit code.
 
-**Steps:** per `lib/` file: failing test, implementation, passing test, commit. Then the two wrappers and the two commands; a dry run on the slice's own branch, which must refuse with "directPathOff" and "protectedPath" (output into the pull request); an audit run since `5952116`, the commit that merged the harness (output into the pull request); the documents; `npm run verify`; code review by a fresh subagent with the question "how could a session get a protected change past this?"; pull request.
+**Steps:** per `lib/` file: failing test, implementation, passing test, commit. Then the two wrappers and the two commands; a dry run on the slice's own branch, which must refuse with "directPathOff" and "protectedPath" (output into the pull request); an audit run since `ac92487`, the commit that merged the harness (output into the pull request); the documents; `npm run verify`; code review by a fresh subagent with the question "how could a session get a protected change past this?"; pull request.
 
 **Done when** `npm run verify` passes, the dry run refuses for the right reasons, the audit lists the protected commits since the harness merge each with its pull request, and harness section 4.4 names the two commands.
 
@@ -1388,7 +1388,7 @@ The question (harness 3.6): does GitHub accept advancing `main` to a commit whos
 - [ ] `npm run test:coverage`, the figures for `packages/rules/src` into the report; go through the rule map and name the test file for every row.
 - [ ] `npm run simulate -- --seeds 50 --days 365 --player all`, output into the report.
 - [ ] `npm run validate`, and the test over the too harsh pack, output into the report.
-- [ ] `npm run landing-audit -- --since 5952116`, the unedited output into the report.
+- [ ] `npm run landing-audit -- --since ac92487`, the unedited output into the report.
 - [ ] Tick every "Done when" item of stage 1 with its evidence; list what is not done or not verified.
 - [ ] Update by pull request: roadmap status of milestone 1, the status lines in `README.md` and `CLAUDE.md`, harness section 7, and the "As of" line of the harness.
 - [ ] Hand the landing report to the user. The user declares the stage done.
