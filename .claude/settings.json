@@ -40,8 +40,8 @@
       "Bash(npm run test)",
       "Bash(npm run test *)",
       "Bash(npm run test:coverage)",
-      "Bash(npx vitest *)",
-      "Bash(npx biome *)",
+      "Bash(npx --no vitest *)",
+      "Bash(npx --no biome *)",
       "Bash(npm ci)"
     ],
     "ask": [
@@ -62,7 +62,17 @@
       "Bash(npm i *)",
       "Bash(npm add *)",
       "Bash(npm update *)",
-      "Bash(npm uninstall *)"
+      "Bash(npm uninstall *)",
+      "Bash(npm in *)",
+      "Bash(npm update)",
+      "Bash(npm up *)",
+      "Bash(npm upgrade *)",
+      "Bash(npm uninstall)",
+      "Bash(npm rm *)",
+      "Bash(npm remove *)",
+      "Bash(npm un *)",
+      "Bash(npm dedupe)",
+      "Bash(npm dedupe *)"
     ],
     "deny": [
       "Bash(git push --force*)",
@@ -83,7 +93,7 @@
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "Edit|MultiEdit|Write",
         "hooks": [
           {
             "type": "command",

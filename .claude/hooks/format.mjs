@@ -22,7 +22,7 @@ process.stdin.on("end", () => {
     spawnSync(
       biome,
       ["format", "--write", "--no-errors-on-unmatched", "--files-ignore-unknown=true", filePath],
-      { cwd: projectDir, stdio: "ignore" },
+      { cwd: projectDir, stdio: "ignore", timeout: 10_000 },
     );
   } catch {
     // Formatting is a convenience; the verification command catches what is left.
