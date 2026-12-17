@@ -1,0 +1,29 @@
+{
+  "name": "pixel-chicken-farm",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "verify": "npm run typecheck && biome ci . && npm run test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
+    "fast-check": "5.0.1",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

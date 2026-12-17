@@ -1,3 +1,7 @@
 # Claude Code: personal settings and session worktrees (see docs/HARNESS.md)
 .claude/settings.local.json
 .claude/worktrees/
+
+# Node
+node_modules/
+coverage/

@@ -1,0 +1,12 @@
+{
+  "name": "@pixel-chicken-farm/rules",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@pixel-chicken-farm/content": "*"
+  }
+}
