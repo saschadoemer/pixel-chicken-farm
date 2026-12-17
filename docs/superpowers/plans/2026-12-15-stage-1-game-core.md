@@ -353,13 +353,13 @@ If `noRestrictedImports` cannot express the direction, replace it with a test `t
 
 **Steps:**
 
-- [ ] Write `tools/smoke.test.ts`; it fails because nothing exists.
-- [ ] Create the files above; run `npm install` (asks the user: new dependencies).
-- [ ] `npm run verify` passes.
-- [ ] Show that the guards bite, without committing: an import of `@pixel-chicken-farm/rules` in `packages/content/src/index.ts` fails `npm run lint`; a badly formatted file fails `biome ci .`; a type error fails `npm run typecheck`.
-- [ ] Add the allow and ask rules and the formatting hook; show that the hook formats a file after an edit.
-- [ ] Write the section "Commands" in `CLAUDE.md` with exactly the scripts above.
-- [ ] Harness section 7: tick scaffold, scripts (with "build" moved to the stage 3 list), allow rules, ask rule, formatting hook, "Commands". Update harness 5.3 ("None for now") to name the hook.
+- [x] Write `tools/smoke.test.ts`; it fails because nothing exists.
+- [x] Create the files above; run `npm install` (asks the user: new dependencies).
+- [x] `npm run verify` passes.
+- [x] Show that the guards bite, without committing: an import of `@pixel-chicken-farm/rules` in `packages/content/src/index.ts` fails `npm run lint`; a badly formatted file fails `biome ci .`; a type error fails `npm run typecheck`.
+- [x] Add the allow and ask rules and the formatting hook; show that the hook formats a file after an edit.
+- [x] Write the section "Commands" in `CLAUDE.md` with exactly the scripts above.
+- [x] Harness section 7: tick scaffold, scripts (with "build" moved to the stage 3 list), allow rules, ask rule, formatting hook, "Commands". Update harness 5.3 ("None for now") to name the hook.
 - [ ] Commit, code review by a fresh subagent, pull request.
 
 **Done when** `npm run verify` passes on a fresh clone after `npm ci`, each of the three guards has been shown to fail on a violation, the hook formats, and `CLAUDE.md` lists the commands.

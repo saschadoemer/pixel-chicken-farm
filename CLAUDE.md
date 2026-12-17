@@ -91,7 +91,23 @@ Reasons and details are in `docs/HARNESS.md`. In short, every stage runs like th
 
 ## Commands
 
-None yet. Package manager, scripts for test, lint, format, type check and build, and the single verification command follow with stage 1. Until then, verification of a document change means: links resolve, and nothing contradicts README, roadmap or design document. Do not invent commands; list them here once they exist.
+Package manager: npm workspaces, Node 26 (`.nvmrc`). Node runs the TypeScript sources directly; there is no build step until stage 3.
+
+| Command | What it does |
+|---|---|
+| `npm ci` | install exactly what the lockfile says |
+| `npm run verify` | **the verification command:** type check, Biome check (lint and format), unit tests |
+| `npm run typecheck` | `tsc --noEmit` over packages and tools |
+| `npm run lint` | Biome lint, including the dependency direction between building blocks |
+| `npm run format` | Biome formats TypeScript and JSON in place |
+| `npm run format:check` | Biome reports formatting differences without writing |
+| `npm run test` | Vitest, once |
+| `npm run test:watch` | Vitest in watch mode |
+| `npm run test:coverage` | Vitest with the v8 coverage report |
+
+Biome covers TypeScript and JSON only; Markdown is not formatted by a tool. A hook formats every file Claude edits or writes (`docs/HARNESS.md`, section 5.3). Adding, updating or removing a dependency asks first and is a protected class.
+
+Verification of a pure document change still means: links resolve, and nothing contradicts README, roadmap or design document. Do not invent commands; list them here once they exist.
 
 ## Where things are
 
