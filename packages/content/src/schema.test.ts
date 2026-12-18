@@ -197,9 +197,7 @@ describe("pack schemas reject a faulty file with the path of the fault", () => {
   });
 
   it("rejects a mildDefault of 2", () => {
-    expect(faultPath(eventsSchema, [{ ...pleasantEvent, mildDefault: 2 }])).toBe(
-      "0.mildDefault",
-    );
+    expect(faultPath(eventsSchema, [{ ...pleasantEvent, mildDefault: 2 }])).toBe("0.mildDefault");
   });
 
   it("rejects an eggs effect with a count of 0", () => {
@@ -207,9 +205,7 @@ describe("pack schemas reject a faulty file with the path of the fault", () => {
       { ...hardship.answers[0], effects: [{ type: "eggs", direction: "out", count: 0 }] },
       hardship.answers[1],
     ];
-    expect(faultPath(eventsSchema, [{ ...hardship, answers }])).toBe(
-      "0.answers.0.effects.0.count",
-    );
+    expect(faultPath(eventsSchema, [{ ...hardship, answers }])).toBe("0.answers.0.effects.0.count");
   });
 
   it("rejects a goal that depends on hardships", () => {
