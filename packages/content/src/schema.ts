@@ -170,10 +170,15 @@ export const textsSchema = z.record(textKey, z.string()) satisfies z.ZodType<
   Record<string, string>
 >;
 
-const name = z.string().refine((value) => {
-  const length = Array.from(value.trim()).length;
-  return length >= 1 && length <= NAME_MAX_LENGTH;
-}, `a name has 1 to ${NAME_MAX_LENGTH} characters after trimming`);
+/** A name in a name list is offered as it is, so it is already trimmed and has no control characters. */
+const name = z
+  .string()
+  .refine((value) => {
+    const length = Array.from(value.trim()).length;
+    return length >= 1 && length <= NAME_MAX_LENGTH;
+  }, `a name has 1 to ${NAME_MAX_LENGTH} characters after trimming`)
+  .refine((value) => value === value.trim(), "a name has no leading or trailing whitespace")
+  .refine((value) => !/\p{Cc}/u.test(value), "a name has no control characters");
 
 export const namesSchema = z.strictObject({
   chickens: z.array(name),

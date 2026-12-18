@@ -99,7 +99,7 @@ const challenge = {
 
 const farmNames = { first: ["farm.first.sunny"], second: ["farm.second.meadow"] };
 const texts = { "breed.sussex.name": "Sussex", "event.fox.title": "{name} sees a fox" };
-const names = { chickens: ["Henrietta"], roosters: ["Gustav"] };
+const names = { chickens: ["Henrietta"], roosters: ["Gus"] };
 
 /** The path of the first issue, or "valid" if the input passes. */
 function faultPath(schema: z.ZodType, input: unknown): string {
@@ -238,12 +238,40 @@ describe("pack schemas reject a faulty file with the path of the fault", () => {
   });
 
   it("rejects a chicken name longer than 20 characters", () => {
-    const chickens = ["Henrietta von Hühnerstein"];
+    const chickens = ["Henrietta of Hen Hill Farm"];
     expect(faultPath(namesSchema, { ...names, chickens })).toBe("chickens.0");
   });
 
   it("rejects a name that is blank after trimming", () => {
     expect(faultPath(namesSchema, { ...names, roosters: ["  "] })).toBe("roosters.0");
+  });
+
+  it("rejects a name with leading or trailing whitespace", () => {
+    expect(faultPath(namesSchema, { ...names, chickens: [" Henrietta "] })).toBe("chickens.0");
+  });
+
+  it("rejects a name with a control character", () => {
+    expect(faultPath(namesSchema, { ...names, chickens: ["Hen\nrietta"] })).toBe("chickens.0");
+  });
+
+  it("rejects an unknown property, so a misspelled optional field cannot pass unnoticed", () => {
+    expect(faultPath(detailsSchema, [{ ...detail, nmeKey: "detail.bench.name" }])).toBe("0");
+  });
+
+  it("rejects a version that is not major.minor.patch", () => {
+    expect(faultPath(manifestSchema, { ...manifest, version: "1.0" })).toBe("version");
+  });
+
+  it("rejects an egg color that is not kebab-case", () => {
+    expect(faultPath(breedsSchema, [{ ...breed, eggColor: "Light Brown" }])).toBe("0.eggColor");
+  });
+
+  it("rejects an empty session condition", () => {
+    expect(faultPath(eventsSchema, [{ ...pleasantEvent, sessions: [] }])).toBe("0.sessions");
+  });
+
+  it("rejects a text key with spaces inside a content file", () => {
+    expect(faultPath(breedsSchema, [{ ...breed, nameKey: "breed sussex" }])).toBe("0.nameKey");
   });
 });
 
