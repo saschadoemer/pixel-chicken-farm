@@ -1,1 +1,2 @@
-export const PACKAGE = "@pixel-chicken-farm/content";
+export * from "./model.ts";
+export * from "./schema.ts";
