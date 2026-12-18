@@ -92,7 +92,7 @@ const events: EventDef[] = [
       "butterflies",
       [{ type: "mood", target: "all", direction: "up" }],
       [
-        { type: "mood", target: "one", direction: "up" },
+        { type: "mood", target: "all", direction: "up" },
         { type: "moment", momentKey: "moment.butterflies" },
       ],
     ),
@@ -144,7 +144,7 @@ const events: EventDef[] = [
     warningKey: "event.downpour.warning",
     answers: answers(
       "downpour",
-      [{ type: "mood", target: "all", direction: "down" }],
+      [{ type: "mood", target: "one", direction: "down" }],
       [{ type: "eggs", direction: "out", count: 1 }],
     ),
     mildDefault: 1,
