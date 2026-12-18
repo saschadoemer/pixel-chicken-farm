@@ -1,0 +1,13 @@
+{
+  "name": "@pixel-chicken-farm/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.23",
+    "zod": "4.6.7"
+  }
+}

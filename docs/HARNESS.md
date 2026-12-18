@@ -203,8 +203,8 @@ A raw push to `main` stays forbidden. Because `main` only ever advances to a com
 
 | Level | What |
 |---|---|
-| Without asking | Git read commands (status, diff, log, show), creating and switching branches, `git add`, `git commit`, `git fetch`; GitHub read commands (viewing pull requests, checks and runs). |
-| With asking | `git push`; creating, editing, commenting on, reviewing, closing or reopening a pull request; everything with `gcloud` and `firebase`. |
+| Without asking | Git read commands (status, diff, log, show), creating and switching branches, `git add`, `git commit`, `git fetch`; GitHub read commands (viewing pull requests, checks and runs); the project scripts for verification, type check, lint, format and tests, `npx --no vitest`, `npx --no biome` (`--no` never fetches a package that is not installed), `npm ci`. |
+| With asking | `git push`; creating, editing, commenting on, reviewing, closing or reopening a pull request; everything with `gcloud` and `firebase`; adding, updating or removing dependencies (`npm install`, `npm i`, `npm add`, `npm update`, `npm uninstall` and their aliases). |
 | Never | Force push, push to `main`, merging a pull request, reading secret files (`.env`, `.env.*`, key and certificate files, a `secrets/` folder). |
 
 Rules are evaluated in the order deny, ask, allow. A personal allow rule therefore cannot lift an ask or deny rule of this file.
@@ -238,7 +238,7 @@ The principle shifts with it. Today nothing leaves the machine unseen. With the 
 
 ### 5.3 Hooks
 
-None for now. With stage 1 exactly one hook is added: formatting after every file change, once the formatter is chosen.
+Exactly one: after every `Edit`, `MultiEdit` or `Write`, `.claude/hooks/format.mjs` runs Biome's formatter on the changed file. Files Biome does not format (Markdown, files outside the project) are left alone, and the hook never blocks a change. Hooks are read when a session starts, so a session that changes the hook sees the change only in its next session.
 
 **Reason:** Formatting is cheap and deterministic. Tests, type check and validation run as one verification command that is mandatory before every done report, which keeps every turn fast.
 
@@ -263,13 +263,13 @@ Tick an item off in the pull request that delivers it.
 
 **Stage 1**
 
-- [ ] package manager and project scaffold
-- [ ] scripts for test, lint, format, type check and build
+- [x] package manager and project scaffold
+- [x] scripts for test, lint, format and type check (the build script moved to stage 3)
 - [ ] the single verification command (type check, lint, format check, unit tests, validator over all packs)
-- [ ] allow rules for these scripts in `.claude/settings.json`
-- [ ] ask rule for adding dependencies
-- [ ] formatting hook
-- [ ] section "Commands" in `CLAUDE.md`
+- [x] allow rules for these scripts in `.claude/settings.json`
+- [x] ask rule for adding dependencies
+- [x] formatting hook
+- [x] section "Commands" in `CLAUDE.md`
 - [ ] balancing skill
 - [ ] check run on GitHub: the verification command on every pushed branch and every pull request
 - [ ] file with the protected paths, including the paths stage 1 adds
@@ -282,6 +282,7 @@ Tick an item off in the pull request that delivers it.
 
 **Stage 3**
 
+- [ ] build script: nothing is built before stage 3 (moved here from stage 1)
 - [ ] deployment to the environment real players use gets its own trigger that only the user pulls; `main` deploys automatically to a test environment at most. This changes design section 6.8 and stage 3 in design section 9 (scope and "Done when"). Both are changed in the pull request of the stage 3 plan, with the user's approval. Until then no deployment is set up.
 - [ ] exact ask and deny rules for Google Cloud and Firebase, including deployment and data deletion
 - [ ] emulator commands

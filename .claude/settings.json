@@ -30,7 +30,19 @@
       "Bash(gh run list *)",
       "Bash(gh run view *)",
       "Bash(gh issue list *)",
-      "Bash(gh issue view *)"
+      "Bash(gh issue view *)",
+      "Bash(npm run verify)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run lint)",
+      "Bash(npm run lint *)",
+      "Bash(npm run format)",
+      "Bash(npm run format:check)",
+      "Bash(npm run test)",
+      "Bash(npm run test *)",
+      "Bash(npm run test:coverage)",
+      "Bash(npx --no vitest *)",
+      "Bash(npx --no biome *)",
+      "Bash(npm ci)"
     ],
     "ask": [
       "Bash(git push)",
@@ -43,7 +55,24 @@
       "Bash(gh pr close *)",
       "Bash(gh pr reopen *)",
       "Bash(gcloud *)",
-      "Bash(firebase *)"
+      "Bash(firebase *)",
+      "Bash(npm install)",
+      "Bash(npm install *)",
+      "Bash(npm i)",
+      "Bash(npm i *)",
+      "Bash(npm add *)",
+      "Bash(npm update *)",
+      "Bash(npm uninstall *)",
+      "Bash(npm in *)",
+      "Bash(npm update)",
+      "Bash(npm up *)",
+      "Bash(npm upgrade *)",
+      "Bash(npm uninstall)",
+      "Bash(npm rm *)",
+      "Bash(npm remove *)",
+      "Bash(npm un *)",
+      "Bash(npm dedupe)",
+      "Bash(npm dedupe *)"
     ],
     "deny": [
       "Bash(git push --force*)",
@@ -59,6 +88,19 @@
       "Read(**/*.pem)",
       "Read(**/*.key)",
       "Read(./secrets/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.mjs\""
+          }
+        ]
+      }
     ]
   }
 }
