@@ -141,6 +141,47 @@ describe("at", () => {
     expect(context.language).toBe("en");
     expect(context.content).toBe(fixtureContent);
   });
+
+  it("refuses a local time that does not exist in the zone", () => {
+    expect(() => at("2027-03-28T02:30")).toThrow(/does not exist/);
+    expect(() => at("2027-03-14T02:30", { timeZone: "America/New_York" })).toThrow(
+      /does not exist/,
+    );
+  });
+
+  it("takes the earlier instant for a local time that exists twice", () => {
+    expect(at("2027-10-31T02:30").now.toISOString()).toBe("2027-10-31T00:30:00.000Z");
+    expect(at("2027-11-07T01:30", { timeZone: "America/New_York" }).now.toISOString()).toBe(
+      "2027-11-07T05:30:00.000Z",
+    );
+  });
+
+  it("refuses an impossible date or hour", () => {
+    expect(() => at("2027-02-30T07:00")).toThrow(/not a valid local time/);
+    expect(() => at("2027-03-10T24:00")).toThrow(/not a valid local time/);
+    expect(() => at("2027-03-10 07:00")).toThrow(/not a valid local time/);
+  });
+});
+
+describe("fixtureContent is frozen", () => {
+  it("cannot be changed by a test or by rule code", () => {
+    const context = at("2027-03-10T07:00");
+    const [firstEvent] = context.content.events;
+    expect(() => {
+      if (firstEvent) firstEvent.weight = 0;
+    }).toThrow(TypeError);
+    expect(() => context.content.events.push(context.content.events[0] as never)).toThrow(
+      TypeError,
+    );
+    expect(() => {
+      const [firstAnswer] = context.content.events[1]?.answers ?? [];
+      firstAnswer?.effects.push({ type: "moment", momentKey: "moment.extra" });
+    }).toThrow(TypeError);
+    expect(() => {
+      const english = context.content.texts.en;
+      if (english) english["extra.key"] = "extra";
+    }).toThrow(TypeError);
+  });
 });
 
 describe("aChicken and aFarm", () => {

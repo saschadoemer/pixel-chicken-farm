@@ -1,4 +1,7 @@
-/** Builders for rule tests. Every call returns fresh objects, so a test may change what it gets. */
+/**
+ * Builders for rule tests. Every call returns fresh objects, so a test may change what it gets.
+ * The one exception is the content of a context: it is the shared fixture content, which is frozen.
+ */
 import type { Chicken, FarmState, RuleContext } from "../types.ts";
 import { fixtureContent } from "./fixture-content.ts";
 
@@ -30,16 +33,46 @@ function zoneOffset(instant: number, timeZone: string): number {
   return wall - Math.floor(instant / 1000) * 1000;
 }
 
-/** The instant at which the wall clock of the zone shows localIso. */
-function instantOf(localIso: string, timeZone: string): Date {
+const HALF_DAY = 12 * 60 * 60 * 1000;
+
+/** The wall-clock time of localIso as if it were UTC, or null if no calendar has it. */
+function wallClock(localIso: string): number | null {
   const match = LOCAL_ISO.exec(localIso);
-  if (match === null) throw new Error(`not a local time like 2027-03-10T07:00: ${localIso}`);
+  if (match === null) return null;
   const [year, month, day, hour, minute, second] = match
     .slice(1)
     .map((part) => Number(part ?? 0)) as [number, number, number, number, number, number];
   const wall = Date.UTC(year, month - 1, day, hour, minute, second);
-  const firstGuess = wall - zoneOffset(wall, timeZone);
-  return new Date(wall - zoneOffset(firstGuess, timeZone));
+  const check = new Date(wall);
+  const sameFields =
+    check.getUTCFullYear() === year &&
+    check.getUTCMonth() === month - 1 &&
+    check.getUTCDate() === day &&
+    check.getUTCHours() === hour;
+  return sameFields ? wall : null;
+}
+
+/**
+ * The instant at which the wall clock of the zone shows localIso.
+ * A time that exists twice (clocks turned back) gives the earlier instant;
+ * a time that does not exist (clocks turned forward) is refused.
+ */
+function instantOf(localIso: string, timeZone: string): Date {
+  const wall = wallClock(localIso);
+  if (wall === null) {
+    throw new Error(`not a valid local time like 2027-03-10T07:00: ${localIso}`);
+  }
+  const offsets = new Set([
+    zoneOffset(wall - HALF_DAY, timeZone),
+    zoneOffset(wall + HALF_DAY, timeZone),
+  ]);
+  const instants = [...offsets]
+    .map((offset) => wall - offset)
+    .filter((instant) => instant + zoneOffset(instant, timeZone) === wall)
+    .sort((a, b) => a - b);
+  const [earliest] = instants;
+  if (earliest === undefined) throw new Error(`${localIso} does not exist in ${timeZone}`);
+  return new Date(earliest);
 }
 
 /** A context at a local wall-clock time, for example at("2027-03-10T07:00"). Default zone "Europe/Berlin", language "en". */

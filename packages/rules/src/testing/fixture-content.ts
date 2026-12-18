@@ -1,7 +1,8 @@
 /**
  * A small hand-written content that rule tests use instead of the base game.
- * It is not a game pack: its texts are placeholders, and the German texts are marked "[de]"
- * so that no German text lives outside the language files of a pack.
+ * It is not a game pack: its texts and names are placeholders, and the German ones are marked
+ * "[de]" so that no German text lives outside the language files and name lists of a pack.
+ * It is deeply frozen, so neither a test nor rule code can change it for the tests that follow.
  */
 import type {
   Breed,
@@ -75,8 +76,10 @@ function answers(id: string, first: EventDef["answers"][0]["effects"], second: t
 }
 
 /**
- * The pleasant share is at least half for every weather and every session:
- * butterflies (3) can always be drawn, and every hardship has weight 2.
+ * The pleasant share is at least half for every weather and every session. The tightest case is a
+ * rainy morning: butterflies (3) and rainbow (2) against downpour (2) and fox (2). Narrowing
+ * rainbow or butterflies breaks the share.
+ * The two answers of an event differ only slightly (design 2.7), and both are fine.
  */
 const events: EventDef[] = [
   {
@@ -88,7 +91,10 @@ const events: EventDef[] = [
     answers: answers(
       "butterflies",
       [{ type: "mood", target: "all", direction: "up" }],
-      [{ type: "moment", momentKey: "moment.butterflies" }],
+      [
+        { type: "mood", target: "one", direction: "up" },
+        { type: "moment", momentKey: "moment.butterflies" },
+      ],
     ),
     mildDefault: 0,
   },
@@ -102,7 +108,10 @@ const events: EventDef[] = [
     answers: answers(
       "rainbow",
       [{ type: "eggs", direction: "in", count: 2 }],
-      [{ type: "moment", momentKey: "moment.rainbow" }],
+      [
+        { type: "eggs", direction: "in", count: 1 },
+        { type: "moment", momentKey: "moment.rainbow" },
+      ],
     ),
     mildDefault: 1,
   },
@@ -116,7 +125,10 @@ const events: EventDef[] = [
     answers: answers(
       "circus",
       [{ type: "mood", target: "one", direction: "up" }],
-      [{ type: "moment", momentKey: "moment.circus" }],
+      [
+        { type: "eggs", direction: "in", count: 1 },
+        { type: "moment", momentKey: "moment.circus" },
+      ],
     ),
     mildDefault: 0,
   },
@@ -204,7 +216,10 @@ const names: Record<string, Names> = {
     chickens: ["Henrietta", "Clementine", "Dottie", "Mabel", "Pearl"],
     roosters: ["Gus", "Rufus"],
   },
-  de: { chickens: ["Berta", "Frieda", "Erna", "Hilde", "Lotte"], roosters: ["Gustav", "Kuno"] },
+  de: {
+    chickens: ["[de] Henrietta", "[de] Clementine", "[de] Dottie", "[de] Mabel", "[de] Pearl"],
+    roosters: ["[de] Gus", "[de] Rufus"],
+  },
 };
 
 /** Every text key the fixture refers to, in order of appearance. */
@@ -233,7 +248,15 @@ function placeholderTexts(prefix: string): Record<TextKey, string> {
   return Object.fromEntries(textKeys().map((key) => [key, `${prefix}${key}`]));
 }
 
-export const fixtureContent: Content = {
+function deepFreeze<T>(value: T): T {
+  if (value !== null && typeof value === "object" && !Object.isFrozen(value)) {
+    for (const inner of Object.values(value)) deepFreeze(inner);
+    Object.freeze(value);
+  }
+  return value;
+}
+
+export const fixtureContent: Content = deepFreeze({
   packs: [{ id: "fixture", version: "1.0.0", activatesOn: "2027-01-01" }],
   breeds,
   quirks,
@@ -243,4 +266,4 @@ export const fixtureContent: Content = {
   farmNames,
   texts: { en: placeholderTexts(""), de: placeholderTexts("[de] ") },
   names,
-};
+});
