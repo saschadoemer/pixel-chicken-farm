@@ -157,4 +157,5 @@ export type Happening =
   | { type: "challengeProgress"; challengeId: string; progress: number }
   | { type: "challengeCompleted"; challengeId: string }
   | { type: "challengeSuggested"; challengeIds: string[] }
+  /** For tests and the simulation. Never shown to the player: a tap that does not fit does nothing and shows no error (design 2.1). */
   | { type: "actionIgnored"; reason: IgnoredReason };
