@@ -48,7 +48,9 @@ function wallClock(localIso: string): number | null {
     check.getUTCFullYear() === year &&
     check.getUTCMonth() === month - 1 &&
     check.getUTCDate() === day &&
-    check.getUTCHours() === hour;
+    check.getUTCHours() === hour &&
+    check.getUTCMinutes() === minute &&
+    check.getUTCSeconds() === second;
   return sameFields ? wall : null;
 }
 

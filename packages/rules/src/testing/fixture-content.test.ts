@@ -160,6 +160,7 @@ describe("at", () => {
     expect(() => at("2027-02-30T07:00")).toThrow(/not a valid local time/);
     expect(() => at("2027-03-10T24:00")).toThrow(/not a valid local time/);
     expect(() => at("2027-03-10 07:00")).toThrow(/not a valid local time/);
+    expect(() => at("2027-03-10T07:30:60")).toThrow(/not a valid local time/);
   });
 });
 
