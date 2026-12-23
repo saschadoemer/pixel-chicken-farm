@@ -295,7 +295,7 @@ A pack is provided with a release of the game and becomes active for all players
 Challenges are small voluntary goals spanning several days, for example "Collect 30 eggs", "Experience three rainbows" or "Have five chickens blissful at the same time".
 
 - **One at a time:** Exactly one challenge is active at any time. When it is completed, the player chooses the next one from two suggestions. The first challenge is chosen from two suggestions in the same way. An open choice blocks nothing.
-- **Goal types:** Goals are composed from a fixed supply of goal types in the rules module: eggs collected, events experienced, moods at the same time, sessions completed, chickens visited, breeds in the flock. No goal type counts days in a row, and no goal depends on a hardship: a player who comes irregularly rarely meets one (section 2.7). A new challenge needs no code; only a new goal type would need an extension of the rules module.
+- **Goal types:** Goals are composed from a fixed supply of goal types in the rules module: eggs collected, events experienced, moods at the same time, sessions completed, chickens visited, breeds in the flock. No goal type counts days in a row, and no goal depends on a hardship: a player who comes irregularly rarely meets one (section 2.7). The validator rejects a goal that can never be reached, for example more chickens than the flock can hold or more breeds than exist. A new challenge needs no code; only a new goal type would need an extension of the rules module.
 - **No deadline:** Challenges never expire, progress is never lost.
 - **Reward:** a badge in the album and a special farm detail.
 - **One-time:** Every challenge is completed once. When all are done, the display rests until the next pack.
@@ -609,6 +609,7 @@ Roadmap milestone "The first theme pack". Prerequisite: stage 6.
 | Limit check | the check of packs against the limits lives in the rules module; the content validator checks format, text keys and references (2026-12-15) | content depends on nothing, and the limits cannot be set anywhere |
 | Flock | never shrinks; a swap exchanges two chickens or fills a free slot (2026-12-15) | there is always a chicken to visit |
 | Challenges | the first one is chosen from two; goals come from a fixed supply of goal types, none of which counts days in a row or depends on a hardship (2026-12-15) | same pattern as the effects; no streaks; every goal can be reached in every rhythm of play that includes all three sessions |
+| Reachable goals | the validator rejects a challenge goal that can never be reached (2026-12-23) | one challenge is active at a time and cannot be put aside; an unreachable one would end the challenges for that farm |
 | First farm day | never counts as missed (2026-12-15) | a new player does not meet the absence rule without having been away |
 | Missed day and events | on a missed farm day a hardship shown but not answered lapses; a pleasant event still takes effect (2026-12-15) | a missed day costs one mood step and nothing else, and takes nothing nice away |
 | Days of rest | no hardship begins on the first farm day, after a hardship that took effect by default, or after a missed farm day until two sessions are completed (2026-12-15) | a first visit and a return are never met with a hardship; "breaks are allowed" holds without exception |

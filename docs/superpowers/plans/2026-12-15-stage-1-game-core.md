@@ -85,7 +85,7 @@ packages/content/
   src/schema.ts                  zod schemas of the pack files                    S2
   src/merge.ts                   packs -> Content                                 S11
   src/load.ts                    pack folder -> Pack (node:fs)                    S11
-  src/format-check/              format, references, text keys, ICU               S11
+  src/format-check/              format, references, text keys, ICU, reachable goals  S11
   packs/base/                    the base game                                    S12
   test-packs/too-harsh/          the deliberately too harsh test event            S13
 
@@ -1164,6 +1164,7 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 **Tests:**
 
 - `validatePacks` over `packs/base` → no finding (design section 8: "the validator runs over all packs in the tests").
+- A copy of the base pack in which one `moodAtOnce` goal asks for `TUNING.flockSlotsMax + 1` chickens → one finding that names the challenge; this shows that the value reaches the format check.
 - The too harsh pack → findings name `too-harsh-storm` twice, once with `maxEggsOutPerEvent` and once with `maxHidingSessions`; `checkPackFormat` alone has no finding for it, which shows that the rejection comes from the limits.
 - The command, started as a child process: exit code 0 and "0 findings" for `packs/`; exit code 1 for the too harsh pack; exit code 1 and a readable message for a folder without a manifest.
 
@@ -1413,7 +1414,7 @@ The question (harness 3.6): does GitHub accept advancing `main` to a commit whos
 - **Run time of the simulation in the check run** is unknown until S15; the rule there is: fewer seeds, never weaker conditions.
 - **The level pace** is expected at about 4.6 days per level in the endless game (12 chickens, three sessions, 1.2 eggs each at "cheerful", 200 eggs per level). If the simulation disagrees, S16 goes first.
 - **The landing script is an agreement, not a lock** (harness 5.1). A session that edits the script on its branch is refused by the path check only if it runs the script; the landing audit is what notices a violation afterwards.
-- **Rules that carry a promise but are not limits** – the "okay" floor of absence, one step per change of day, the advance warning, one hardship per farm day, the days of rest, no goal that depends on a hardship – live outside `limits/` in free code. Their guards are their tests, which are protected once they are on `main`, and the hard conditions of S15.
+- **Rules that carry a promise but are not limits** – the "okay" floor of absence, one step per change of day, the advance warning, one hardship per farm day, the days of rest, no goal that depends on a hardship, no goal that can never be reached – live outside `limits/` in free code. Their guards are their tests, which are protected once they are on `main`, and the hard conditions of S15.
 - **Soft risks from the feel-good review of this plan that the plan does not resolve.** (1) A "right" answer can emerge: lowering a "cheerful" chicken is undone by completing the session, and "eggs out" costs nothing after the eggs are collected. (2) Neither check compares the two answers of an event, so a pack could mark the harsher one as the mild default. (3) One answer may combine a mood step, a hiding chicken and eggs, each within its limit; the base deck never does. (4) A challenge cannot be put aside, and some goals take months; since the days of rest, hardships are rare for players who come irregularly, which is why no goal may depend on them. A player who never plays past the morning session cannot reach "lunch-break", "evening-round", "good-company" and "circus-friend"; with one of them active the challenge display rests for that player. Letting a challenge be put aside with its progress kept, or always suggesting one goal that needs no later session, would answer this. (5) The story keeps the last 30 events, so a long-lived chicken forgets its oldest ones. (6) A chicken that hides late in the evening is away for the three sessions of the next day. Each is a possible tightening of the design and the user's decision; the feel-good reviews of S9 and S12 look at them again with real code and real texts.
 - **For the stage 4 plan:** a hardship that took effect by default at the start of an absence is reported in the catch-up of the return visit (`eventResolved`, `eggsRemoved`, `chickenHid`). How the web app shows this decides whether a return feels free of hardship; the welcome card comes first, and the result of the old event must not read as news of the return. An open event card must be impossible to overlook, because a session with an unanswered card does not complete and gives no mood step.
 - **Upgrading a dependency** counts as protected until the user decides (harness section 8). The landing configuration treats every change of a `package.json` or the lockfile as protected.
