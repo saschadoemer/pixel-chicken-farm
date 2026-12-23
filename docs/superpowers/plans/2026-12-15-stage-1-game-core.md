@@ -687,13 +687,13 @@ export function aFarm(overrides?: Partial<FarmState>): FarmState;
 
 **Steps:**
 
-- [ ] Write `schema.test.ts`; it fails.
-- [ ] Write `model.ts` and `schema.ts`; the test passes.
-- [ ] Write `fixture-content.test.ts`; it fails.
-- [ ] Write `types.ts`, `index.ts`, the fixture and the builders; the test passes.
-- [ ] Remove `tools/smoke.test.ts`.
-- [ ] `npm run verify` passes.
-- [ ] Commit, code review by a fresh subagent, feel-good review of `types.ts` and `model.ts` (can the format or the state express a loss that the promises forbid?), pull request.
+- [x] Write `schema.test.ts`; it fails.
+- [x] Write `model.ts` and `schema.ts`; the test passes.
+- [x] Write `fixture-content.test.ts`; it fails.
+- [x] Write `types.ts`, `index.ts`, the fixture and the builders; the test passes.
+- [x] Remove `tools/smoke.test.ts`.
+- [x] `npm run verify` passes.
+- [x] Commit, code review by a fresh subagent, feel-good review of `types.ts` and `model.ts` (can the format or the state express a loss that the promises forbid?), pull request.
 
 **Done when** `npm run verify` passes and both reviews have no open finding. After this slice a change to `model.ts`, `types.ts` or the signatures in `index.ts` is an interface change: the slice that needs it stops and reports it, and the change lands alone.
 
