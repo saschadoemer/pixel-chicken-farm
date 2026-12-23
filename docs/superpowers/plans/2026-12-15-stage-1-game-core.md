@@ -75,6 +75,7 @@ vitest.config.ts                                                                
 .github/workflows/verify.yml     the check run                                    S3
 .claude/settings.json            allow and ask rules, formatting hook             S1, S20
 .claude/skills/balancing/SKILL.md                                                 S17
+tools/base-pack.test.ts          the base game against both checks, and its counts S12
 tools/validate-packs.ts          validator command: format check + limit check    S13
 tools/landing/                   landing config, landing script, landing audit    S18
 
@@ -86,6 +87,7 @@ packages/content/
   src/merge.ts                   packs -> Content                                 S11
   src/load.ts                    pack folder -> Pack (node:fs)                    S11
   src/format-check/              format, references, text keys, ICU, reachable goals  S11
+  src/testing/minimal-pack.ts    the smallest valid pack, for content tests       S11
   packs/base/                    the base game                                    S12
   test-packs/too-harsh/          the deliberately too harsh test event            S13
 
@@ -126,8 +128,8 @@ Class: **P** = protected (approval path always), **F** = free (direct path once 
 | S8 | Levels, flock and holiday meadow | F | S7 | `packages/rules/src/level/`, `packages/rules/src/flock/` |
 | S9 | Events | F | S8 | `packages/rules/src/events/` |
 | S10 | Challenges | F | S9 | `packages/rules/src/challenges/` |
-| S11 | Pack loader and format check | F | S2 | `packages/content/src/{merge,load}.ts`, `packages/content/src/format-check/` |
-| S12 | Base game content | F | S4, S11 | `packages/content/packs/base/` |
+| S11 | Pack loader and format check | F | S2 | `packages/content/src/{merge,load}.ts`, `packages/content/src/format-check/`, `packages/content/src/testing/`, the exports in `packages/content/package.json` |
+| S12 | Base game content | F | S4, S11 | `packages/content/packs/base/`, `tools/base-pack.test.ts` |
 | S13 | Validator command and the too harsh test event | P | S4, S11, S12 | `tools/validate-packs.ts`, `packages/content/test-packs/`, the `validate` script and its place in `verify` |
 | S14 | Long-run simulation: runner and report | F | S10, S12 | `packages/rules/simulation/` except the conditions, the `simulate` script |
 | S15 | Long-run simulation: hard conditions | P | S14 | `packages/rules/simulation/conditions.ts` and its test |
@@ -161,7 +163,7 @@ S18 writes these into the landing configuration. Until then the classes of harne
 | Security and data | `package.json`, `packages/*/package.json` and `package-lock.json` (dependencies; an upgrade counts until the user decides otherwise) |
 | Decisions | `docs/superpowers/specs/**`; `docs/ROADMAP.md`; `packages/rules/src/tuning.ts` |
 | Plans | `docs/superpowers/plans/**`, except a change that only ticks checkboxes |
-| Existing tests | `**/*.test.ts`; `packages/rules/src/testing/**`; `packages/content/test-packs/**`; `**/__snapshots__/**` – protected against removed or changed lines once the file is on `main` |
+| Existing tests | `**/*.test.ts`; `packages/content/src/testing/**`; `packages/rules/src/testing/**`; `packages/content/test-packs/**`; `**/__snapshots__/**` – protected against removed or changed lines once the file is on `main` |
 
 Free by path, but reviewed by the feel-good reviewer before every landing: `packages/content/packs/**` and all rule code outside `limits/`.
 
@@ -1016,7 +1018,7 @@ export function runRule(state: FarmState, ctx: RuleContext, body: (run: Run) => 
 
 **Class:** free. **Needs:** S2. **Track C, parallel to track R.**
 
-**Files:** Create `packages/content/src/merge.ts`, `load.ts`, `format-check/index.ts`, `format-check/finding.ts`, `format-check/format.ts`, `format-check/references.ts`, `format-check/texts.ts`, `format-check/rules-of-form.ts`, `format-check/reachable-goals.ts`, with tests and with small invalid packs written inline in the tests. Modify `packages/content/package.json`: add the exports `./node` (loader) and `./format-check`. The word "validator" is kept for the combination of this check and the limit check (S13).
+**Files:** Create `packages/content/src/merge.ts`, `load.ts`, `format-check/index.ts`, `format-check/finding.ts`, `format-check/format.ts`, `format-check/references.ts`, `format-check/texts.ts`, `format-check/rules-of-form.ts`, `format-check/reachable-goals.ts`, with tests, and `packages/content/src/testing/minimal-pack.ts`. The invalid packs of the tests are written inline as overrides of the minimal pack. Modify `packages/content/package.json`: add the exports `./node` (loader) and `./format-check`. The word "validator" is kept for the combination of this check and the limit check (S13).
 
 **Produces:**
 
@@ -1040,6 +1042,15 @@ export function loadPack(directory: string): LoadResult;
 export function checkPackFormat(packs: Pack[], flockSlotsMax: number): Finding[];
 ```
 
+**`packages/content/src/testing/minimal-pack.ts`** exports the pack that the tests of this slice start from. The fixture content of S2 cannot serve here: it lives in the rules package, which content must not import, it is a merged `Content` without a manifest of its own, and it has fewer names than the format check asks for.
+
+```ts
+/** The smallest pack without a finding from checkPackFormat, overridable part by part. Every call returns fresh objects. */
+export function minimalPack(overrides?: Partial<Pack>): Pack;
+```
+
+It has three breeds with `unlockLevel` 1, one quirk, one pleasant event, one hardship, one supply detail, one challenge with its reward detail, one first and one second farm name word, and the languages `en` and `de` with 20 chicken names and 3 rooster names each. Texts and names are placeholders, the German ones marked "[de]", as in the fixture of S2.
+
 **What the format check covers:**
 
 - Format: every file against its schema; a missing or unreadable file is a finding, not an exception.
@@ -1057,7 +1068,7 @@ export function checkPackFormat(packs: Pack[], flockSlotsMax: number): Finding[]
 
 Design 5.3 also asks for referenced graphics and sounds. The format has neither yet; the checks arrive with stages 5 and 6.
 
-**Tests:** one case per check above, each with the smallest pack that violates it and the expected `where`; for the reachable goals with `flockSlotsMax` 12 also the edges: `moodAtOnce` with 12 → no finding, with 13 → a finding; `breedsInFlock` with as many as there are breeds → no finding, with one more → a finding; `breedsInFlock` with 13 and 13 breeds → a finding; a goal that needs a breed or an event of a pack with a later `activatesOn` → a finding, of a pack with the same date → no finding; the fixture pack of S2 written to a temporary folder loads and has no finding from `checkPackFormat`; `mergePacks` leaves out a pack with a later `activatesOn`, includes it on the day itself, and keeps the order.
+**Tests:** one case per check above, each with the smallest pack that violates it and the expected `where`; for the reachable goals with `flockSlotsMax` 12 also the edges: `moodAtOnce` with 12 → no finding, with 13 → a finding; `breedsInFlock` with as many as there are breeds → no finding, with one more → a finding; `breedsInFlock` with 13 and 13 breeds → a finding; a goal that needs a breed or an event of a pack with a later `activatesOn` → a finding, of a pack with the same date → no finding; `minimalPack()` has no finding from `checkPackFormat`; written to a temporary folder it loads, equals the original and has no finding; `mergePacks` leaves out a pack with a later `activatesOn`, includes it on the day itself, and keeps the order.
 
 **Steps:** per file: failing test, implementation, passing test, commit. Then `npm run verify`, code review, pull request.
 
@@ -1069,7 +1080,7 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 
 **Class:** free; pure content data, covered by the validator. **Needs:** S4 and S11, so that the limit check runs on the pack before it lands.
 
-**Files:** Create everything under `packages/content/packs/base/`, and `packages/content/src/base-pack.test.ts` (loads the folder, expects no finding from `checkPackFormat` with 12 flock slots and from `checkPackAgainstLimits`, and the counts below).
+**Files:** Create everything under `packages/content/packs/base/`, and `tools/base-pack.test.ts` (loads the folder, expects no finding from `checkPackFormat` with `TUNING.flockSlotsMax` and from `checkPackAgainstLimits`, and the counts below). The test lives in `tools/` because it needs both building blocks, and content must not import the rules.
 
 **Content:**
 
@@ -1140,7 +1151,7 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 
 **Steps:**
 
-- [ ] Write `base-pack.test.ts` with the counts (8 breeds, 10 quirks, 14 events, 15 challenges, 25 details, 2 languages); it fails.
+- [ ] Write `tools/base-pack.test.ts` with the counts (8 breeds, 10 quirks, 14 events, 15 challenges, 25 details, 2 languages); it fails.
 - [ ] Write the data files, then the English texts, then the German texts and the name lists; commit after each.
 - [ ] The test passes; `npm run verify` passes.
 - [ ] Feel-good review of the whole pack in both languages. Findings are fixed in new commits.
@@ -1307,7 +1318,7 @@ The conditions, from design section 8 and 5.3:
   "checkName": "verify",
   "protectedPaths": ["README.md", "CLAUDE.md", "docs/HARNESS.md", "docs/ROADMAP.md", "docs/superpowers/specs/**", ".claude/**", ".github/**", "package.json", "packages/*/package.json", "package-lock.json", ".nvmrc", "tsconfig.json", "biome.json", "vitest.config.ts", "tools/landing/**", "tools/validate-packs.ts", "packages/rules/src/limits/**", "packages/rules/src/index.ts", "packages/rules/src/tuning.ts", "packages/rules/simulation/conditions.ts"],
   "planPaths": ["docs/superpowers/plans/**"],
-  "testPaths": ["**/*.test.ts", "packages/rules/src/testing/**", "packages/content/test-packs/**", "**/__snapshots__/**"]
+  "testPaths": ["**/*.test.ts", "packages/content/src/testing/**", "packages/rules/src/testing/**", "packages/content/test-packs/**", "**/__snapshots__/**"]
 }
 ```
 
