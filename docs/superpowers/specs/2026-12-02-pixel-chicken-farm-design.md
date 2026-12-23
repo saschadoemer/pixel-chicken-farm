@@ -153,7 +153,7 @@ Starting from "okay", two completed sessions bring the flock back to "cheerful".
 | Brahma | level 12 | brown | predator events do not lower its mood |
 | Padovana | level 15 | white | feather crest, its own animations |
 
-The choice of three at a level-up is drawn from all unlocked breeds. Breeds from packs bring their own unlock level.
+The choice of three at a level-up is drawn from all unlocked breeds. Breeds from packs bring their own unlock level. A farm that has already passed it unlocks the breed at its next level-up.
 
 ### 3.3 Quirks in the base game
 
