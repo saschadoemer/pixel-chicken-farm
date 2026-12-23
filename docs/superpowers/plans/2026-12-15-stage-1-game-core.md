@@ -84,7 +84,7 @@ tools/landing/                   landing config, landing script, landing audit  
 
 packages/content/
   package.json                   @pixel-chicken-farm/content                      S1
-  src/index.ts                   public interface                                 S2
+  src/index.ts                   public interface                                 S2, S11
   src/model.ts                   types of the pack format                         S2
   src/schema.ts                  zod schemas of the pack files                    S2
   src/merge.ts                   packs -> Content                                 S11
@@ -129,7 +129,7 @@ Class: **P** = protected (approval path always), **F** = free (direct path once 
 | S8 | Levels, flock and holiday meadow | F | S7 | `packages/rules/src/level/`, `packages/rules/src/flock/` |
 | S9 | Events | F | S8 | `packages/rules/src/events/` |
 | S10 | Challenges | F | S9 | `packages/rules/src/challenges/` |
-| S11 | Pack loader and format check | F | S2 | `packages/content/src/{merge,load}.ts`, `packages/content/src/format-check/`, `packages/content/src/testing/`, the exports in `packages/content/package.json` |
+| S11 | Pack loader and format check | F | S2 | `packages/content/src/{merge,load}.ts`, `packages/content/src/format-check/`, `packages/content/src/testing/`, the export of `mergePacks` in `packages/content/src/index.ts`, the exports in `packages/content/package.json` |
 | S12 | Base game content | F | S4, S11 | `packages/content/packs/base/`, `tools/base-pack.test.ts` |
 | S13 | Validator command and the too harsh test event | P | S4, S11, S12 | `tools/validate-packs.ts`, `packages/content/test-packs/`, the `validate` script and its place in `verify` |
 | S14 | Long-run simulation: runner and report | F | S10, S12 | `tools/simulation/` except the conditions, the `simulate` script |
@@ -1019,7 +1019,7 @@ export function runRule(state: FarmState, ctx: RuleContext, body: (run: Run) => 
 
 **Class:** free. **Needs:** S2. **Track C, parallel to track R.**
 
-**Files:** Create `packages/content/src/merge.ts`, `load.ts`, `format-check/index.ts`, `format-check/finding.ts`, `format-check/format.ts`, `format-check/references.ts`, `format-check/texts.ts`, `format-check/rules-of-form.ts`, `format-check/reachable-goals.ts`, with tests, and `packages/content/src/testing/minimal-pack.ts`. The invalid packs of the tests are written inline as overrides of the minimal pack. Modify `packages/content/package.json`: add the exports `./node` (loader) and `./format-check`. The word "validator" is kept for the combination of this check and the limit check (S13).
+**Files:** Create `packages/content/src/merge.ts`, `load.ts`, `format-check/index.ts`, `format-check/finding.ts`, `format-check/format.ts`, `format-check/references.ts`, `format-check/texts.ts`, `format-check/rules-of-form.ts`, `format-check/reachable-goals.ts`, with tests, and `packages/content/src/testing/minimal-pack.ts`. The invalid packs of the tests are written inline as overrides of the minimal pack. Modify `packages/content/package.json`: add the exports `./node` (loader) and `./format-check`. Modify `packages/content/src/index.ts`: export `mergePacks`, which the simulation of S14 and later the server need; it touches no file system. The word "validator" is kept for the combination of this check and the limit check (S13).
 
 **Produces:**
 
@@ -1192,7 +1192,7 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 
 **Files:** Create `tools/simulation/players.ts`, `runner.ts`, `report.ts`, `cli.ts`, with tests. Modify `package.json` (`"simulate": "node tools/simulation/cli.ts"`), `.claude/settings.json` (allow `Bash(npm run simulate)`, `Bash(npm run simulate *)`), `CLAUDE.md` "Commands".
 
-The simulation lives in `tools/` because it loads the base game with `loadPack` from `@pixel-chicken-farm/content/node`, which the rules package may not import. It plays a farm only through the public interface of the rules: `createFarm`, `advance` and `apply`. Helpers that this interface does not offer, such as `weekdayOf` in `time.ts` and `flockSlots` in `level/requirement.ts`, it imports by relative path from `packages/rules/src/`, because `index.ts` does not change after S4.
+The simulation lives in `tools/` because it loads the base game with `loadPack` from `@pixel-chicken-farm/content/node`, which the rules package may not import, and turns it into a `Content` with `mergePacks`. It plays a farm only through the public interface of the rules: `createFarm`, `advance` and `apply`. Helpers that this interface does not offer, such as `weekdayOf` in `time.ts` and `flockSlots` in `level/requirement.ts`, it imports by relative path from `packages/rules/src/`, because `index.ts` does not change after S4.
 
 **Produces:**
 
