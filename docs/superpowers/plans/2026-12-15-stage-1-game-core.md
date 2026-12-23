@@ -750,7 +750,7 @@ Both actions are pinned to a full commit id, looked up in the slice with `gh api
 **Files:**
 - Create: `packages/rules/src/limits/limits.ts`, `check-pack.ts`, `enforce.ts`, `loss-guard.ts`, `index.ts`, each with its `*.test.ts`
 - Create: `packages/rules/src/tuning.ts`, `packages/rules/src/tuning.test.ts`
-- Modify: `packages/rules/src/index.ts` (export `checkPackAgainstLimits`; wrap `advance` and `apply` in the loss guard). This is the last change to that file in the stage.
+- Modify: `packages/rules/src/index.ts` (export `checkPackAgainstLimits` and `TUNING`, from which the validator command of S13 takes `flockSlotsMax`; wrap `advance` and `apply` in the loss guard). This is the last change to that file in the stage.
 
 **Produces:**
 
@@ -1016,7 +1016,7 @@ export function runRule(state: FarmState, ctx: RuleContext, body: (run: Run) => 
 
 **Class:** free. **Needs:** S2. **Track C, parallel to track R.**
 
-**Files:** Create `packages/content/src/merge.ts`, `load.ts`, `format-check/index.ts`, `format-check/finding.ts`, `format-check/format.ts`, `format-check/references.ts`, `format-check/texts.ts`, `format-check/rules-of-form.ts`, with tests and with small invalid packs written inline in the tests. Modify `packages/content/package.json`: add the exports `./node` (loader) and `./format-check`. The word "validator" is kept for the combination of this check and the limit check (S13).
+**Files:** Create `packages/content/src/merge.ts`, `load.ts`, `format-check/index.ts`, `format-check/finding.ts`, `format-check/format.ts`, `format-check/references.ts`, `format-check/texts.ts`, `format-check/rules-of-form.ts`, `format-check/reachable-goals.ts`, with tests and with small invalid packs written inline in the tests. Modify `packages/content/package.json`: add the exports `./node` (loader) and `./format-check`. The word "validator" is kept for the combination of this check and the limit check (S13).
 
 **Produces:**
 
@@ -1033,8 +1033,11 @@ export type LoadResult = { pack: Pack | null; findings: Finding[] };
 export function loadPack(directory: string): LoadResult;
 
 // format-check/index.ts (entry "@pixel-chicken-farm/content/format-check")
-/** Format, references and texts of every pack on its own and of all of them together. It does not check the feel-good limits; only the validator command of S13 does both. */
-export function checkPackFormat(packs: Pack[]): Finding[];
+/**
+ * Format, references and texts of every pack on its own and of all of them together. It does not check the feel-good limits; only the validator command of S13 does both.
+ * flockSlotsMax is a starting value of the rules module, which content must not import. It has no default, so no caller can forget it.
+ */
+export function checkPackFormat(packs: Pack[], flockSlotsMax: number): Finding[];
 ```
 
 **What the format check covers:**
@@ -1042,13 +1045,19 @@ export function checkPackFormat(packs: Pack[]): Finding[];
 - Format: every file against its schema; a missing or unreadable file is a finding, not an exception.
 - Ids: unique per kind within a pack and across packs.
 - References: `rewardDetailId` names a detail with source "challenge", and every such detail belongs to exactly one challenge; `eventId` in a goal names a pleasant event, so that no challenge waits for a hardship, which a player who never plays two days in a row does not meet; a hardship has a theme and a `warningKey` and names only "morning" and "midday" as sessions; a pleasant event has neither theme nor `warningKey`.
+- Reachable goals: exactly one challenge is active at a time and it cannot be put aside, so a goal that can never be met would block the challenges for good. Each goal is measured against the packs that are active when its own pack becomes active, that is every pack whose `activatesOn` is not later:
+  - `moodAtOnce`: `count` is at most `flockSlotsMax`.
+  - `breedsInFlock`: `count` is at most `flockSlotsMax` and at most the number of breeds in these packs.
+  - `eventsExperienced` with an `eventId`: the event is in one of these packs.
+
+  The other goals add up over time and need no bound.
 - Texts: every text key used in the content exists in every language of the pack; all languages have the same keys; every message parses as ICU; the placeholders of a key are the same in all languages; every language has a name list with at least 20 chicken names and 3 rooster names.
 - Form of rules (design 3.3, "neutral or positive"): an `eggChance` quirk has at least as many "double" as "never" sessions.
 - Across all packs: at least three breeds with `unlockLevel` 1.
 
 Design 5.3 also asks for referenced graphics and sounds. The format has neither yet; the checks arrive with stages 5 and 6.
 
-**Tests:** one case per check above, each with the smallest pack that violates it and the expected `where`; the fixture pack of S2 written to a temporary folder loads and has no finding from `checkPackFormat`; `mergePacks` leaves out a pack with a later `activatesOn`, includes it on the day itself, and keeps the order.
+**Tests:** one case per check above, each with the smallest pack that violates it and the expected `where`; for the reachable goals with `flockSlotsMax` 12 also the edges: `moodAtOnce` with 12 → no finding, with 13 → a finding; `breedsInFlock` with as many as there are breeds → no finding, with one more → a finding; `breedsInFlock` with 13 and 13 breeds → a finding; a goal that needs a breed or an event of a pack with a later `activatesOn` → a finding, of a pack with the same date → no finding; the fixture pack of S2 written to a temporary folder loads and has no finding from `checkPackFormat`; `mergePacks` leaves out a pack with a later `activatesOn`, includes it on the day itself, and keeps the order.
 
 **Steps:** per file: failing test, implementation, passing test, commit. Then `npm run verify`, code review, pull request.
 
@@ -1060,7 +1069,7 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 
 **Class:** free; pure content data, covered by the validator. **Needs:** S4 and S11, so that the limit check runs on the pack before it lands.
 
-**Files:** Create everything under `packages/content/packs/base/`, and `packages/content/src/base-pack.test.ts` (loads the folder, expects no finding from `checkPackFormat` and from `checkPackAgainstLimits`, and the counts below).
+**Files:** Create everything under `packages/content/packs/base/`, and `packages/content/src/base-pack.test.ts` (loads the folder, expects no finding from `checkPackFormat` with 12 flock slots and from `checkPackAgainstLimits`, and the counts below).
 
 **Content:**
 
@@ -1150,7 +1159,7 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 - Create: `packages/content/test-packs/too-harsh/` – a complete, otherwise valid pack with one event `too-harsh-storm` whose first answer takes 5 eggs and hides a chicken for 4 sessions
 - Modify: `package.json` (`"validate": "node tools/validate-packs.ts"`, and `verify` ends with `&& npm run validate`), `.claude/settings.json` (allow `Bash(npm run validate)`), `CLAUDE.md` "Commands", `docs/HARNESS.md` section 7
 
-**Behavior:** `tools/validate-packs.ts` exports `validatePacks(packs: Pack[]): Finding[]`, which runs `checkPackFormat` over all packs and `checkPackAgainstLimits` over each and returns both kinds of finding in one list. This function is "the validator" of the design; nothing else may call a pack valid. The command loads every folder under `packages/content/packs/`, calls it, prints every finding with pack, file and place, and exits with 1 if there is any. A folder can be given as an argument instead; that is how the test runs it against the test pack. The limits are not an argument.
+**Behavior:** `tools/validate-packs.ts` exports `validatePacks(packs: Pack[]): Finding[]`, which runs `checkPackFormat` over all packs, with `TUNING.flockSlotsMax` from the rules module, and `checkPackAgainstLimits` over each and returns both kinds of finding in one list. This function is "the validator" of the design; nothing else may call a pack valid. The command loads every folder under `packages/content/packs/`, calls it, prints every finding with pack, file and place, and exits with 1 if there is any. A folder can be given as an argument instead; that is how the test runs it against the test pack. The limits are not an argument.
 
 **Tests:**
 
