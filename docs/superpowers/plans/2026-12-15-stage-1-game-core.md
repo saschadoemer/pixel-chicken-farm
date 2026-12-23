@@ -1049,7 +1049,7 @@ export function checkPackFormat(packs: Pack[], flockSlotsMax: number): Finding[]
 export function minimalPack(overrides?: Partial<Pack>): Pack;
 ```
 
-It has three breeds with `unlockLevel` 1, one quirk, one pleasant event, one hardship, one supply detail, one challenge with its reward detail, one first and one second farm name word, and the languages `en` and `de` with 20 chicken names and 3 rooster names each. Texts and names are placeholders, the German ones marked "[de]", as in the fixture of S2.
+It has a manifest (id `minimal`, version `1.0.0`, `activatesOn` `2027-01-01`), three breeds with `unlockLevel` 1, one quirk, one pleasant event, one hardship with the sessions "morning" and "midday", one supply detail, one challenge with its reward detail, one first and one second farm name word, and the languages `en` and `de` with 20 chicken names and 3 rooster names each. Texts and names are placeholders, the German ones marked "[de]", as in the fixture of S2. A test with two packs gives the second one its own ids, or empty lists for the parts it does not need, because ids are unique across packs.
 
 **What the format check covers:**
 
