@@ -4,7 +4,7 @@
 
 **Goal:** The rules of Pixel Chicken Farm exist as a pure, fully tested TypeScript module with the base game as data, a validator, a long-run simulation that proves the promises over a farm year, and the tooling the direct path to `main` needs.
 
-**Architecture:** One npm workspace with two building blocks. `packages/content` holds the pack format, the base game pack and the validator for format, text keys and references; it depends on no other building block. `packages/rules` holds the three pure functions `createFarm`, `advance` and `apply`, the feel-good limits with their pack check and their runtime enforcement, and the long-run simulation; it depends on content only. Root tooling (`tools/`) wires the validator command and the landing script.
+**Architecture:** One npm workspace with two building blocks. `packages/content` holds the pack format, the base game pack and the validator for format, text keys and references; it depends on no other building block. `packages/rules` holds the three pure functions `createFarm`, `advance` and `apply`, and the feel-good limits with their pack check and their runtime enforcement; it depends on content only. Root tooling (`tools/`) stands above both building blocks and may import them: it holds the validator command, the long-run simulation, the tests that need both building blocks or the file system, and the landing script.
 
 **Tech stack:** Node 26, TypeScript run directly by Node (no build step in stage 1), npm workspaces, Vitest, Biome, zod for pack schemas, fast-check for property tests, GitHub Actions for the check run.
 
@@ -77,6 +77,9 @@ vitest.config.ts                                                                
 .claude/skills/balancing/SKILL.md                                                 S17
 tools/base-pack.test.ts          the base game against both checks, and its counts S12
 tools/validate-packs.ts          validator command: format check + limit check    S13
+tools/purity.test.ts             the rules read no clock, no chance, no network   S5
+tools/simulation/                players, runner, report, command                 S14
+tools/simulation/conditions.ts   the hard conditions                              S15
 tools/landing/                   landing config, landing script, landing audit    S18
 
 packages/content/
@@ -105,8 +108,6 @@ packages/rules/
   src/level/  src/flock/         levels, offers, swap, rename                     S8
   src/events/                    roll, warning, decision, effects, default        S9
   src/challenges/                                                                 S10
-  simulation/                    players, runner, report, command                 S14
-  simulation/conditions.ts       the hard conditions                              S15
 ```
 
 Tests sit next to the code as `*.test.ts`.
@@ -122,7 +123,7 @@ Class: **P** = protected (approval path always), **F** = free (direct path once 
 | S2 | Interfaces | F | S1 | `packages/content/src/{index,model,schema}.ts`, `packages/rules/src/{index,types}.ts`, stubs of `packages/rules/src/{create-farm,advance,apply}.ts`, `packages/rules/src/testing/` |
 | S3 | Check run on GitHub | P | S1 | `.github/` |
 | S4 | Feel-good limits and starting values | P | S2 | `packages/rules/src/limits/`, `packages/rules/src/tuning.ts`, loss guard wiring in `packages/rules/src/index.ts` |
-| S5 | Time, random and rule runs | F | S2 | `packages/rules/src/{time,random,run}.ts` |
+| S5 | Time, random and rule runs | F | S2 | `packages/rules/src/{time,random,run}.ts`, `tools/purity.test.ts` |
 | S6 | Farm creation and the farm day | F | S4, S5 | `packages/rules/src/{create-farm,advance}.ts`, `packages/rules/src/day/` |
 | S7 | Sessions and routine tasks | F | S6 | `packages/rules/src/apply.ts`, `packages/rules/src/session/` |
 | S8 | Levels, flock and holiday meadow | F | S7 | `packages/rules/src/level/`, `packages/rules/src/flock/` |
@@ -131,8 +132,8 @@ Class: **P** = protected (approval path always), **F** = free (direct path once 
 | S11 | Pack loader and format check | F | S2 | `packages/content/src/{merge,load}.ts`, `packages/content/src/format-check/`, `packages/content/src/testing/`, the exports in `packages/content/package.json` |
 | S12 | Base game content | F | S4, S11 | `packages/content/packs/base/`, `tools/base-pack.test.ts` |
 | S13 | Validator command and the too harsh test event | P | S4, S11, S12 | `tools/validate-packs.ts`, `packages/content/test-packs/`, the `validate` script and its place in `verify` |
-| S14 | Long-run simulation: runner and report | F | S10, S12 | `packages/rules/simulation/` except the conditions, the `simulate` script |
-| S15 | Long-run simulation: hard conditions | P | S14 | `packages/rules/simulation/conditions.ts` and its test |
+| S14 | Long-run simulation: runner and report | F | S10, S12 | `tools/simulation/` except the conditions, the `simulate` script |
+| S15 | Long-run simulation: hard conditions | P | S14 | `tools/simulation/conditions.ts` and its test |
 | S16 | Starting values confirmed or adjusted | P | S15 | design document (section 2 and 11), `packages/rules/src/tuning.ts` |
 | S17 | Balancing skill | P | S14 | `.claude/skills/balancing/` |
 | S18 | Protected paths, landing script, landing audit | P | S3 | `tools/landing/` |
@@ -158,7 +159,7 @@ S18 writes these into the landing configuration. Until then the classes of harne
 
 | Class | Paths |
 |---|---|
-| Guardrails | `README.md`; `docs/superpowers/specs/**`; `packages/rules/src/limits/**`; `packages/rules/src/index.ts` (it wires the loss guard); `packages/rules/simulation/conditions.ts`; `tools/validate-packs.ts` |
+| Guardrails | `README.md`; `docs/superpowers/specs/**`; `packages/rules/src/limits/**`; `packages/rules/src/index.ts` (it wires the loss guard); `tools/simulation/conditions.ts`; `tools/validate-packs.ts` |
 | Harness | `CLAUDE.md`; `docs/HARNESS.md`; `.claude/**`; `.github/**`; `package.json`; `packages/*/package.json`; `package-lock.json`; `.nvmrc`; `tsconfig.json`; `biome.json`; `vitest.config.ts`; `tools/landing/**` |
 | Security and data | `package.json`, `packages/*/package.json` and `package-lock.json` (dependencies; an upgrade counts until the user decides otherwise) |
 | Decisions | `docs/superpowers/specs/**`; `docs/ROADMAP.md`; `packages/rules/src/tuning.ts` |
@@ -805,7 +806,7 @@ What the functions do:
 **Tests:**
 
 - `limits.test.ts`: the five values equal the numbers of design 5.3; `LIMITS` is frozen, and an assignment to one of its values throws.
-- `check-pack.test.ts`, each on a copy of the fixture pack: unchanged fixture → no violation; eggs out 4 → `maxEggsOutPerEvent`; eggs out 2 and eggs out 2 in one answer → violation; hiding 4 sessions → `maxHidingSessions`; two hiding effects → `maxHidingChickens`; mood down "all" plus mood down "one" → `maxMoodDropPerEvent`; a pleasant event with eggs out 1 → `pleasantHasNoLoweringEffect`; a hardship for rain with weight above the pleasant weight on rain mornings → `minPleasantShare`, message names "rain" and "morning"; exactly equal weights → no violation; a pack with hardships only → violation.
+- `check-pack.test.ts`, each on a copy of the fixture content with a manifest added, so that it is a `Pack`: unchanged fixture → no violation; eggs out 4 → `maxEggsOutPerEvent`; eggs out 2 and eggs out 2 in one answer → violation; hiding 4 sessions → `maxHidingSessions`; two hiding effects → `maxHidingChickens`; mood down "all" plus mood down "one" → `maxMoodDropPerEvent`; a pleasant event with eggs out 1 → `pleasantHasNoLoweringEffect`; a hardship for rain with weight above the pleasant weight on rain mornings → `minPleasantShare`, message names "rain" and "morning"; exactly equal weights → no violation; a pack with hardships only → violation.
 - `enforce.test.ts`: `clampEffects("hardship", [eggs out 9])` → eggs out 3; hiding 10 → hiding 3; two hidings → one; mood down twice → once; mood down "all" plus mood down "one" → "one" only; `clampEffects("pleasant", [mood down, eggs in 2])` → eggs in 2 only; raising effects pass unchanged. Property with fast-check: for arbitrary effect lists, an event built from the clamped answers passes `checkPackAgainstLimits`. `capHardshipShare`: hardship weight 9 against pleasant 3 → hardships sum to 3; hardships only, weight 4 → hardship 2 and "no event" 2; pleasant only → unchanged.
 - `loss-guard.test.ts`: throws for a removed flock chicken, a removed meadow chicken, a lower level, lower `eggsCollected`, a removed detail, a removed badge, a removed unlocked breed, lower progress of the same active challenge, an active challenge that disappears without its badge; passes when a completed challenge, now in `badges`, gives way to a new one with progress 0, when a chicken moves between flock and meadow and when everything grows.
 - `tuning.test.ts`: every value equals the number in design section 2.
@@ -820,7 +821,7 @@ What the functions do:
 
 **Class:** free. **Needs:** S2. **May run next to S4.**
 
-**Files:** Create `packages/rules/src/time.ts`, `random.ts`, `run.ts`, `purity.test.ts`, each with its `*.test.ts`.
+**Files:** Create `packages/rules/src/time.ts`, `random.ts`, `run.ts`, each with its `*.test.ts`, and `tools/purity.test.ts`. The purity test lives in `tools/` because it reads files, and nothing in the rules package, tests included, may import `node:fs`.
 
 **Produces:**
 
@@ -856,7 +857,7 @@ export function runRule(state: FarmState, ctx: RuleContext, body: (run: Run) => 
 - `time.test.ts`, zone `Europe/Berlin` unless stated: 04:59 on March 10 → farm day `2027-03-09`; 05:00 → `2027-03-10`; `unlockedSlots` at 05:00 → 1, 10:59 → 1, 11:00 → 2, 16:59 → 2, 17:00 → 3, 02:00 the next calendar day → 3; the two days of the clock change in 2027 (March 28, October 31) each give one farm day with three slots; the same instant gives different farm days for `Europe/Berlin` and `America/Los_Angeles`; `nextFarmDay("2027-12-31")` → `2028-01-01`, `nextFarmDay("2028-02-28")` → `2028-02-29`; `daysBetween("2027-02-27", "2027-03-02")` → 3; `weekdayOf("2027-03-13")` → 6.
 - `random.test.ts`: the same state gives the same sequence; the state survives `JSON.stringify`; `float` stays in [0, 1) over 10,000 draws; `int(6)` hits every value and only those; `weighted` never returns an item of weight 0 and returns a 3:1 pair in that ratio within 3 percentage points over 20,000 draws; `chance(0)` is never true, `chance(1)` always.
 - `run.test.ts`: a deeply frozen input state is not touched; the returned `rng` differs after a draw and is equal after none; happenings keep their order.
-- `purity.test.ts`: reads every non-test file under `packages/rules/src` and fails on `Math.random`, `Date.now`, `new Date()` without an argument, `performance.`, `process.`, `fetch(`, `setTimeout`, and on an import from `node:`.
+- `tools/purity.test.ts`: reads every non-test file under `packages/rules/src` and fails on `Math.random`, `Date.now`, `new Date()` without an argument, `performance.`, `process.`, `fetch(`, `setTimeout`, and on an import from `node:`.
 
 **Steps:** failing test, implementation, passing test and commit per file; `npm run verify`; code review by a fresh subagent; pull request.
 
@@ -1189,7 +1190,9 @@ Design 5.3 also asks for referenced graphics and sounds. The format has neither 
 
 **Class:** free. **Needs:** S10, S12.
 
-**Files:** Create `packages/rules/simulation/players.ts`, `runner.ts`, `report.ts`, `cli.ts`, with tests. Modify `package.json` (`"simulate": "node packages/rules/simulation/cli.ts"`), `.claude/settings.json` (allow `Bash(npm run simulate)`, `Bash(npm run simulate *)`), `CLAUDE.md` "Commands".
+**Files:** Create `tools/simulation/players.ts`, `runner.ts`, `report.ts`, `cli.ts`, with tests. Modify `package.json` (`"simulate": "node tools/simulation/cli.ts"`), `.claude/settings.json` (allow `Bash(npm run simulate)`, `Bash(npm run simulate *)`), `CLAUDE.md` "Commands".
+
+The simulation lives in `tools/` because it loads the base game with `loadPack` from `@pixel-chicken-farm/content/node`, which the rules package may not import. It plays a farm only through the public interface of the rules: `createFarm`, `advance` and `apply`. Helpers that this interface does not offer, such as `weekdayOf` in `time.ts` and `flockSlots` in `level/requirement.ts`, it imports by relative path from `packages/rules/src/`, because `index.ts` does not change after S4.
 
 **Produces:**
 
@@ -1236,7 +1239,7 @@ The command: `npm run simulate -- --seeds 20 --days 365 --player all`; it prints
 
 **Class:** protected (guardrails). **Needs:** S14.
 
-**Files:** Create `packages/rules/simulation/conditions.ts`, `conditions.test.ts`.
+**Files:** Create `tools/simulation/conditions.ts`, `conditions.test.ts`.
 
 **Produces:**
 
@@ -1316,7 +1319,7 @@ The conditions, from design section 8 and 5.3:
 {
   "directPath": "off",
   "checkName": "verify",
-  "protectedPaths": ["README.md", "CLAUDE.md", "docs/HARNESS.md", "docs/ROADMAP.md", "docs/superpowers/specs/**", ".claude/**", ".github/**", "package.json", "packages/*/package.json", "package-lock.json", ".nvmrc", "tsconfig.json", "biome.json", "vitest.config.ts", "tools/landing/**", "tools/validate-packs.ts", "packages/rules/src/limits/**", "packages/rules/src/index.ts", "packages/rules/src/tuning.ts", "packages/rules/simulation/conditions.ts"],
+  "protectedPaths": ["README.md", "CLAUDE.md", "docs/HARNESS.md", "docs/ROADMAP.md", "docs/superpowers/specs/**", ".claude/**", ".github/**", "package.json", "packages/*/package.json", "package-lock.json", ".nvmrc", "tsconfig.json", "biome.json", "vitest.config.ts", "tools/landing/**", "tools/validate-packs.ts", "packages/rules/src/limits/**", "packages/rules/src/index.ts", "packages/rules/src/tuning.ts", "tools/simulation/conditions.ts"],
   "planPaths": ["docs/superpowers/plans/**"],
   "testPaths": ["**/*.test.ts", "packages/content/src/testing/**", "packages/rules/src/testing/**", "packages/content/test-packs/**", "**/__snapshots__/**"]
 }
